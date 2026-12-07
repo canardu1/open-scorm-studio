@@ -27,7 +27,7 @@ delete env.ELECTRON_RUN_AS_NODE;
 const electron = path.join(root, 'node_modules', '.bin', 'electron');
 await new Promise((resolve, reject) => {
   const child = process.env.RQ_APP
-    ? spawn(process.env.RQ_APP, [], { cwd: work, env, stdio: ['ignore', 'ignore', 'pipe'] })
+    ? spawn(path.resolve(process.env.RQ_APP), [], { cwd: work, env, stdio: ['ignore', 'ignore', 'pipe'] })
     : spawn(electron, ['.'], { cwd: root, env, stdio: ['ignore', 'ignore', 'pipe'] });
   const timer = setTimeout(() => { child.kill(); reject(new Error('Electron non ha finito entro 60 secondi')); }, 60000);
   child.on('exit', () => { clearTimeout(timer); resolve(); });
