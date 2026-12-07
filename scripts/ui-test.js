@@ -2,7 +2,7 @@
  * Gate della fase 2: apre l'editor vero (Electron) su una copia del corso di esempio,
  * lo usa con test/ui/editor-flow.js, poi controlla i file salvati su disco e li esporta.
  * Uso: npm run test:ui            (sorgenti)
- *      RQ_APP=<eseguibile> npm run test:ui   (app impacchettata, es. dist/mac-universal/RQ Studio.app/Contents/MacOS/RQ Studio)
+ *      RQ_APP=<eseguibile> npm run test:ui   (app impacchettata, es. dist/mac-universal/Open SCORM Studio.app/Contents/MacOS/Open SCORM Studio)
  */
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -17,8 +17,8 @@ import { exportCourse } from '../src/export/package.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const work = await fs.mkdtemp(path.join(os.tmpdir(), 'rq-ui-'));
-const dir = path.join(work, 'corso.rqcourse');
-await fs.cp(path.join(root, 'examples', 'sicurezza-base.rqcourse'), dir, { recursive: true });
+const dir = path.join(work, 'corso.scormstudio');
+await fs.cp(path.join(root, 'examples', 'sicurezza-base.scormstudio'), dir, { recursive: true });
 const shot = path.join(work, 'editor.png');
 const resultFile = path.join(work, 'result.json');
 

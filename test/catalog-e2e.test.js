@@ -11,7 +11,7 @@ import { ROOT, tempDir, unzipTo } from './helpers.js';
 import { exportCourse } from '../src/export/package.js';
 import { createFakeLms } from '../src/fake-lms/fake-lms.js';
 
-const CATALOG = path.join(ROOT, 'examples', 'catalogo-completo.rqcourse');
+const CATALOG = path.join(ROOT, 'examples', 'catalogo-completo.scormstudio');
 
 function quietConsole() {
   const virtualConsole = new VirtualConsole();
@@ -43,7 +43,7 @@ async function openPlayer(target, version) {
 
 /** Risponde a tutte le domande visibili della verifica: giuste oppure sbagliate. */
 function answerTest(window, block, right) {
-  for (const fieldset of window.document.querySelectorAll('.rq-test-question')) {
+  for (const fieldset of window.document.querySelectorAll('.oss-test-question')) {
     const question = block.questions.find((q) => q.id === fieldset.dataset.question);
     const correct = question.answers.filter((a) => a.correct).map((a) => a.id);
     const chosen = right ? correct : [question.answers.find((a) => !a.correct).id];
@@ -58,63 +58,63 @@ for (const [target, version] of [['scorm12', '1.2'], ['scorm2004', '2004']]) {
       const media = (await fs.readdir(path.join(root, 'media'))).sort();
       assert.deepEqual(media, ['clip.en.vtt', 'clip.it.vtt', 'clip.mp4', 'copertina.jpg', 'suono.mp3']);
       const { runtime } = window.RQ_PLAYER;
-      assert.equal($('.rq-overlay'), null, 'lingua predefinita senza domanda');
+      assert.equal($('.oss-overlay'), null, 'lingua predefinita senza domanda');
 
       // Lezione 1: il video va visto fino alla fine
-      assert.ok($('.rq-callout--warning'));
-      assert.ok($('.rq-video video').getAttribute('poster').endsWith('copertina.jpg'));
-      const tracks = $$('.rq-video video track');
+      assert.ok($('.oss-callout--warning'));
+      assert.ok($('.oss-video video').getAttribute('poster').endsWith('copertina.jpg'));
+      const tracks = $$('.oss-video video track');
       assert.deepEqual(tracks.map((t) => [t.getAttribute('srclang'), t.hasAttribute('default')]), [['it', true], ['en', false]]);
-      assert.match($('.rq-video-frame iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/aqz-KE-bpKQ/);
-      assert.ok($('.rq-transcript'));
+      assert.match($('.oss-video-frame iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/aqz-KE-bpKQ/);
+      assert.ok($('.oss-transcript'));
       assert.equal(runtime.lessonProgress('media').complete, false);
-      assert.ok($$('.rq-lesson-item')[1].disabled, 'lezione 2 bloccata');
-      $('.rq-video video').dispatchEvent(new window.Event('ended'));
+      assert.ok($$('.oss-lesson-item')[1].disabled, 'lezione 2 bloccata');
+      $('.oss-video video').dispatchEvent(new window.Event('ended'));
       assert.equal(runtime.lessonProgress('media').complete, true);
 
-      // Lezione 2: accordion e flashcard vanno aperti tutti, HTML libero chiama RQ.complete()
-      $$('.rq-lesson-item')[1].click();
-      $$('.rq-accordion-head')[0].click();
+      // Lezione 2: accordion e flashcard vanno aperti tutti, HTML libero chiama OSS.complete()
+      $$('.oss-lesson-item')[1].click();
+      $$('.oss-accordion-head')[0].click();
       assert.equal(runtime.lessonProgress('interattivi').complete, false);
-      assert.equal($$('.rq-accordion-panel')[0].hidden, false);
-      $$('.rq-accordion-head')[1].click();
-      $$('.rq-flashcard').forEach((card) => card.click());
-      assert.ok($('.rq-flashcard').classList.contains('is-flipped'));
-      $$('.rq-tab')[2].click();
-      assert.match($('.rq-tab-panel').textContent, /prevenzione/);
-      const quiz = $('.rq-quiz');
-      assert.ok(quiz.classList.contains('rq-quiz-layout--list'));
+      assert.equal($$('.oss-accordion-panel')[0].hidden, false);
+      $$('.oss-accordion-head')[1].click();
+      $$('.oss-flashcard').forEach((card) => card.click());
+      assert.ok($('.oss-flashcard').classList.contains('is-flipped'));
+      $$('.oss-tab')[2].click();
+      assert.match($('.oss-tab-panel').textContent, /prevenzione/);
+      const quiz = $('.oss-quiz');
+      assert.ok(quiz.classList.contains('oss-quiz-layout--list'));
       quiz.querySelector('[data-answer="a-casco"]').click();
       quiz.querySelector('[data-answer="a-guanti"]').click();
-      quiz.querySelector('.rq-quiz-submit').click();
-      assert.ok(quiz.querySelector('.rq-feedback.is-correct'));
+      quiz.querySelector('.oss-quiz-submit').click();
+      assert.ok(quiz.querySelector('.oss-feedback.is-correct'));
       assert.equal(runtime.lessonProgress('interattivi').complete, false, 'manca il blocco HTML');
-      const frame = $('.rq-html-frame');
-      assert.match(frame.getAttribute('srcdoc'), /window\.RQ = /);
+      const frame = $('.oss-html-frame');
+      assert.match(frame.getAttribute('srcdoc'), /window\.OSS = /);
       assert.equal(frame.getAttribute('sandbox').includes('allow-same-origin'), false, 'iframe isolato');
       window.dispatchEvent(new window.MessageEvent('message', { data: { rq: 'html', type: 'complete' }, source: frame.contentWindow }));
       assert.equal(runtime.lessonProgress('interattivi').complete, true);
 
       // Lezione 3: verifica finale sbagliata, poi solo le sbagliate
-      $$('.rq-lesson-item')[2].click();
+      $$('.oss-lesson-item')[2].click();
       const block = runtime.course.lessons[2].blocks[0];
-      assert.match($('.rq-test-info').textContent, /4 domande · Soglia di superamento 75% · Tentativi: 3/);
-      $('.rq-test-start').click();
-      assert.equal($$('.rq-test-question').length, 4);
-      assert.ok($('.rq-test-submit').disabled, 'consegna solo con tutte le risposte');
+      assert.match($('.oss-test-info').textContent, /4 domande · Soglia di superamento 75% · Tentativi: 3/);
+      $('.oss-test-start').click();
+      assert.equal($$('.oss-test-question').length, 4);
+      assert.ok($('.oss-test-submit').disabled, 'consegna solo con tutte le risposte');
       answerTest(window, block, false);
-      $('.rq-test-submit').click();
-      assert.equal($('.rq-test-score').textContent, '0%');
-      assert.ok($('.rq-test-result.is-failed'));
+      $('.oss-test-submit').click();
+      assert.equal($('.oss-test-score').textContent, '0%');
+      assert.ok($('.oss-test-result.is-failed'));
       assert.equal(runtime.status().completed, false);
-      assert.match($('.rq-test-retry').textContent, /\(4\)/);
+      assert.match($('.oss-test-retry').textContent, /\(4\)/);
 
-      $('.rq-test-retry').click();
+      $('.oss-test-retry').click();
       answerTest(window, block, true);
-      $('.rq-test-submit').click();
-      assert.equal($('.rq-test-score').textContent, '100%');
-      assert.ok($('.rq-test-result.is-passed'));
-      assert.equal($$('.rq-test-review .is-correct').length, 4);
+      $('.oss-test-submit').click();
+      assert.equal($('.oss-test-score').textContent, '100%');
+      assert.ok($('.oss-test-result.is-passed'));
+      assert.equal($$('.oss-test-review .is-correct').length, 4);
 
       const st = runtime.status();
       assert.equal(st.completed, true);

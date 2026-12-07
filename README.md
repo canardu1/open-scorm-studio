@@ -1,4 +1,4 @@
-# RQ Studio
+# Open SCORM Studio
 
 **English** · [Italiano](README.it.md)
 
@@ -11,17 +11,17 @@ The editor is available in English and Italian.
 ## Download
 
 The macOS app (Apple Silicon and Intel) and the sample courses are on the
-[Releases](https://github.com/canardu1/scorminator/releases) page.
+[Releases](https://github.com/canardu1/open-scorm-studio/releases) page.
 
 The app is **not signed by Apple**. The first time you open it macOS blocks it: close the warning,
-open *System Settings → Privacy & Security*, scroll down and click **Open Anyway** next to RQ Studio.
+open *System Settings → Privacy & Security*, scroll down and click **Open Anyway** next to Open SCORM Studio.
 You only need to do this once (and again after each update). Alternatively, in Terminal:
 
 ```sh
-xattr -dr com.apple.quarantine "/Applications/RQ Studio.app"
+xattr -dr com.apple.quarantine "/Applications/Open SCORM Studio.app"
 ```
 
-Ideas and votes: [roadmap issues](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap) (vote with 👍).
+Ideas and votes: [roadmap issues](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) (vote with 👍).
 
 ## Features
 

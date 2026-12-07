@@ -48,7 +48,7 @@ function scriptSafeJson(data) {
 export function courseData(project, scormVersion, { preview = false, previewLanguage } = {}) {
   const { course, lessons } = project;
   const data = {
-    format: 'rq-course-data@1',
+    format: 'oss-course-data@1',
     id: course.id,
     title: course.title,
     description: course.description || {},
@@ -106,7 +106,7 @@ async function listFiles(root, current = root) {
 
 /**
  * Esporta il corso.
- *   projectDir  cartella .rqcourse
+ *   projectDir  cartella .scormstudio
  *   target      scorm12 | scorm2004 | html
  *   outputPath  file .zip da creare
  *   project     progetto già in memoria (facoltativo; altrimenti viene letto da projectDir)
@@ -131,7 +131,7 @@ export async function exportCourse({ projectDir, target, outputPath, project, pl
   for (const rel of media) if (!(await exists(path.join(projectDir, rel)))) missing.push(rel);
   if (missing.length) throw new Error(_('File media mancanti:') + '\n- ' + missing.join('\n- '));
 
-  const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'rq-export-'));
+  const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'oss-export-'));
   try {
     for (const file of ['player.html', 'player.css', 'player.js']) {
       await fs.copyFile(path.join(playerDir, file), path.join(staging, file));

@@ -1,7 +1,7 @@
 {
-  "name": "scorminator",
-  "productName": "RQ Studio",
-  "version": "1.0.0",
+  "name": "open-scorm-studio",
+  "productName": "Open SCORM Studio",
+  "version": "1.0.1",
   "private": true,
   "description": "Open source desktop editor for block-based SCORM courses",
   "type": "module",
@@ -35,14 +35,14 @@
   },
   "dependencies": {},
   "main": "src/app/main.js",
-  "homepage": "https://github.com/canardu1/scorminator",
+  "homepage": "https://github.com/canardu1/open-scorm-studio",
   "repository": {
     "type": "git",
-    "url": "https://github.com/canardu1/scorminator.git"
+    "url": "https://github.com/canardu1/open-scorm-studio.git"
   },
   "build": {
-    "appId": "io.github.canardu1.rqstudio",
-    "productName": "RQ Studio",
+    "appId": "io.github.canardu1.openscormstudio",
+    "productName": "Open SCORM Studio",
     "copyright": "Copyright © 2026 canardu1",
     "directories": {
       "output": "dist",
@@ -90,16 +90,16 @@
       "identity": "-"
     },
     "dmg": {
-      "title": "RQ Studio ${version}"
+      "title": "Open SCORM Studio ${version}"
     },
     "publish": [
       {
         "provider": "github",
         "owner": "canardu1",
-        "repo": "scorminator",
+        "repo": "open-scorm-studio",
         "releaseType": "draft"
       }
     ],
-    "artifactName": "RQ-Studio-${version}-${arch}.${ext}"
+    "artifactName": "Open-SCORM-Studio-${version}-${arch}.${ext}"
   }
 }

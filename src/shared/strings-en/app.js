@@ -42,7 +42,7 @@ export default {
   'Nuovo corso': 'New course',
   'Nome del corso:': 'Course name:',
   'Apri corso': 'Open course',
-  'Scegli la cartella del corso (.rqcourse)': 'Choose the course folder (.rqcourse)',
+  'Scegli la cartella del corso (.scormstudio)': 'Choose the course folder (.scormstudio)',
   'Esempio sicurezza': 'Safety sample',
   'Impossibile aprire il corso': 'Could not open the course',
   'Nessun progetto aperto': 'No course is open',

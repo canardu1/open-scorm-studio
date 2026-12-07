@@ -21,7 +21,7 @@ await build({
   target: ['es2017'],
   legalComments: 'inline',
   banner: {
-    js: '/*! RQ Studio player. Copyright (C) 2026 canardu1. GPLv3 con Output Exception: vedi RUNTIME-LICENSE.txt (LICENSE-output-exception). Conserva questa nota. */'
+    js: '/*! Open SCORM Studio player. Copyright (C) 2026 canardu1. GPLv3 con Output Exception: vedi RUNTIME-LICENSE.txt (LICENSE-output-exception). Conserva questa nota. */'
   },
   minify: false,
   logLevel: 'warning'

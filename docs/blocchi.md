@@ -61,7 +61,7 @@ Un blocco che fa da verifica finale dichiara anche `finalTest: true` e `isPassed
 import { h } from '../../player/dom.js';
 
 export function render(container, block, ctx) {
-  container.appendChild(h('div', { class: 'rq-callout', html: ctx.t(block.html) }));
+  container.appendChild(h('div', { class: 'oss-callout', html: ctx.t(block.html) }));
 }
 ```
 

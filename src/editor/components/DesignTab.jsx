@@ -81,11 +81,11 @@ export function DesignTab({ store, state, windowKey, revision }) {
         <section class="card panel page-section">
           <div class="kicker">{_('CSS personalizzato')}</div>
           <textarea class="code" rows={9} spellcheck={false} value={theme.customCss}
-            placeholder={'.rq-block--callout { border-width: 3px; }\n.evidenza { outline: 2px solid var(--rq-accent); }'}
+            placeholder={'.oss-block--callout { border-width: 3px; }\n.evidenza { outline: 2px solid var(--oss-accent); }'}
             onInput={(e) => setTheme({ customCss: e.currentTarget.value }, { coalesce: 'custom-css' })} />
           <p class="field-hint">
             {withCode(_('Vale per tutto il corso. Per un solo blocco: dagli una «Classe CSS» nelle sue proprietà e usala qui (es. {example}), oppure {selector}. Ogni tipo ha la classe {typeClass}; i colori del tema sono variabili come {variable}. Anche il file theme/custom.css nella cartella del corso viene incluso.'), {
-              example: '.evidenza', selector: '[data-block-id="…"]', typeClass: _('.rq-block--<tipo>'), variable: 'var(--rq-primary)'
+              example: '.evidenza', selector: '[data-block-id="…"]', typeClass: _('.oss-block--<tipo>'), variable: 'var(--oss-primary)'
             })}
           </p>
         </section>

@@ -1,6 +1,6 @@
 /*
- * RQ Studio player. Copyright (C) 2026 canardu1.
- * Parte di RQ Studio, distribuito con licenza GPLv3. Copiato in un pacchetto
+ * Open SCORM Studio player. Copyright (C) 2026 canardu1.
+ * Parte di Open SCORM Studio, distribuito con licenza GPLv3. Copiato in un pacchetto
  * generato dall'app, questo file può essere distribuito alle condizioni scelte
  * dall'autore del corso secondo la Output Exception (RUNTIME-LICENSE.txt).
  * Conserva questa nota.
@@ -14,7 +14,7 @@
 const KEEP = ['cmi.suspend_data', 'cmi.location', 'cmi.completion_status', 'cmi.success_status', 'cmi.score.raw', 'cmi.learner_preference.language'];
 
 export function storageKey(courseId) {
-  return 'rq-course:' + courseId;
+  return 'oss-course:' + courseId;
 }
 
 function safeStorage(win) {

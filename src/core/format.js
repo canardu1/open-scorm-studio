@@ -3,7 +3,7 @@
  * predefiniti e validazione. Codice senza Node e senza DOM (usato anche dall'editor).
  *
  * Cartella del progetto:
- *   mio-corso.rqcourse/
+ *   mio-corso.scormstudio/
  *     course.json          metadati, lingue, tema, regole SCORM, ordine delle lezioni
  *     lessons/<id>.json    una lezione per file
  *     media/               immagini, video, audio, sottotitoli
@@ -15,7 +15,7 @@ import { missingLanguages, isLocalized } from '../shared/i18n.js';
 import { _ } from '../shared/ui-i18n.js';
 
 export const SCHEMA_VERSION = 3;
-export const PROJECT_EXTENSION = '.rqcourse';
+export const PROJECT_EXTENSION = '.scormstudio';
 export const LESSON_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export const LANGUAGE_PATTERN = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 

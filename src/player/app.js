@@ -18,25 +18,25 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
   const tr = (value) => t(value, runtime.language, course.defaultLanguage);
 
   const els = {};
-  root.className = 'rq-app';
+  root.className = 'oss-app';
   clear(root);
   root.appendChild(
-    h('header', { class: 'rq-header' },
-      course.logo ? h('img', { class: 'rq-logo', src: course.logo, alt: '' }) : null,
-      els.courseTitle = h('div', { class: 'rq-course-title' }),
-      els.progress = h('div', { class: 'rq-progress' }),
-      els.lang = course.languages.length > 1 ? h('select', { class: 'rq-lang', 'aria-label': 'Language' }) : null)
+    h('header', { class: 'oss-header' },
+      course.logo ? h('img', { class: 'oss-logo', src: course.logo, alt: '' }) : null,
+      els.courseTitle = h('div', { class: 'oss-course-title' }),
+      els.progress = h('div', { class: 'oss-progress' }),
+      els.lang = course.languages.length > 1 ? h('select', { class: 'oss-lang', 'aria-label': 'Language' }) : null)
   );
   root.appendChild(
-    h('div', { class: 'rq-layout' },
-      els.nav = h('nav', { class: 'rq-nav' }),
-      els.stage = h('main', { class: 'rq-stage', tabindex: '-1' }))
+    h('div', { class: 'oss-layout' },
+      els.nav = h('nav', { class: 'oss-nav' }),
+      els.stage = h('main', { class: 'oss-stage', tabindex: '-1' }))
   );
-  if (noLms) root.appendChild(els.noLms = h('div', { class: 'rq-banner' }));
+  if (noLms) root.appendChild(els.noLms = h('div', { class: 'oss-banner' }));
   if (localSave) {
-    root.appendChild(els.local = h('div', { class: 'rq-banner rq-banner--local' }, [
+    root.appendChild(els.local = h('div', { class: 'oss-banner oss-banner--local' }, [
       els.localText = h('span', {}),
-      els.localReset = h('button', { type: 'button', class: 'rq-link-button' })
+      els.localReset = h('button', { type: 'button', class: 'oss-link-button' })
     ]));
     els.localReset.addEventListener('click', () => {
       if (win.confirm(ui('localResetConfirm'))) localSave();
@@ -54,10 +54,10 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     doc.title = tr(course.title);
     const pct = Math.round((100 * st.lessonsDone) / Math.max(1, st.lessonsTotal));
     clear(els.progress).appendChild(
-      h('div', { class: 'rq-progress-label' }, `${ui('progress')} ${pct}%`,
-        st.score !== null && runtime.hasAnyAnswer() ? h('span', { class: 'rq-score', text: ' · ' + ui('score', { score: st.score }) }) : null)
+      h('div', { class: 'oss-progress-label' }, `${ui('progress')} ${pct}%`,
+        st.score !== null && runtime.hasAnyAnswer() ? h('span', { class: 'oss-score', text: ' · ' + ui('score', { score: st.score }) }) : null)
     );
-    els.progress.appendChild(h('div', { class: 'rq-progress-track' }, h('div', { class: 'rq-progress-bar', style: `width:${pct}%` })));
+    els.progress.appendChild(h('div', { class: 'oss-progress-track' }, h('div', { class: 'oss-progress-bar', style: `width:${pct}%` })));
     if (els.lang) els.lang.value = runtime.language;
     if (els.noLms) els.noLms.textContent = ui('noLms');
     if (els.local) {
@@ -68,8 +68,8 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
 
   function renderNav() {
     clear(els.nav);
-    els.nav.appendChild(h('div', { class: 'rq-kicker', text: ui('lessons') }));
-    const list = h('ol', { class: 'rq-lesson-list' });
+    els.nav.appendChild(h('div', { class: 'oss-kicker', text: ui('lessons') }));
+    const list = h('ol', { class: 'oss-lesson-list' });
     course.lessons.forEach((lesson, index) => {
       const locked = runtime.isLocked(lesson.id);
       const progress = runtime.lessonProgress(lesson.id);
@@ -78,15 +78,15 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
       list.appendChild(h('li', {},
         h('button', {
           type: 'button',
-          class: ['rq-lesson-item', current && 'is-current', locked && 'is-locked', progress.complete && 'is-done'].filter(Boolean).join(' '),
+          class: ['oss-lesson-item', current && 'is-current', locked && 'is-locked', progress.complete && 'is-done'].filter(Boolean).join(' '),
           disabled: locked,
           'aria-current': current ? 'step' : null,
           onclick: () => go(lesson.id)
         },
-          h('span', { class: 'rq-lesson-number', text: String(index + 1).padStart(2, '0') }),
-          h('span', { class: 'rq-lesson-text' },
-            h('span', { class: 'rq-lesson-title', text: tr(lesson.title) }),
-            h('span', { class: 'rq-lesson-state', text: stateLabel })))));
+          h('span', { class: 'oss-lesson-number', text: String(index + 1).padStart(2, '0') }),
+          h('span', { class: 'oss-lesson-text' },
+            h('span', { class: 'oss-lesson-title', text: tr(lesson.title) }),
+            h('span', { class: 'oss-lesson-state', text: stateLabel })))));
     });
     els.nav.appendChild(list);
   }
@@ -112,12 +112,12 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     clear(els.stage);
     if (!lesson) return;
 
-    els.stage.appendChild(h('div', { class: 'rq-kicker', text: `${ui('lesson')} ${String(index + 1).padStart(2, '0')}` }));
-    els.stage.appendChild(h('h1', { class: 'rq-lesson-heading', text: tr(lesson.title) }));
-    els.time = h('div', { class: 'rq-time', role: 'status' });
+    els.stage.appendChild(h('div', { class: 'oss-kicker', text: `${ui('lesson')} ${String(index + 1).padStart(2, '0')}` }));
+    els.stage.appendChild(h('h1', { class: 'oss-lesson-heading', text: tr(lesson.title) }));
+    els.time = h('div', { class: 'oss-time', role: 'status' });
     if (lesson.minTimeSeconds) els.stage.appendChild(els.time);
 
-    const blocks = h('div', { class: 'rq-blocks' });
+    const blocks = h('div', { class: 'oss-blocks' });
     els.stage.appendChild(blocks);
     observer = typeof win.IntersectionObserver === 'function'
       ? new win.IntersectionObserver((entries) => {
@@ -133,7 +133,7 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     for (const block of lesson.blocks) {
       const render = renderers[block.type];
       const wrapper = h('section', {
-        class: ['rq-block', `rq-block--${block.type}`, block.cssClass].filter(Boolean).join(' '),
+        class: ['oss-block', `oss-block--${block.type}`, block.cssClass].filter(Boolean).join(' '),
         'data-block-id': block.id
       });
       blocks.appendChild(wrapper);
@@ -142,16 +142,16 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
       else runtime.markViewed(block.id);
     }
 
-    const nav = h('div', { class: 'rq-lesson-nav' });
+    const nav = h('div', { class: 'oss-lesson-nav' });
     const prev = course.lessons[index - 1];
     const next = course.lessons[index + 1];
-    if (prev) nav.appendChild(h('button', { type: 'button', class: 'rq-button', onclick: () => go(prev.id) }, ui('prev')));
+    if (prev) nav.appendChild(h('button', { type: 'button', class: 'oss-button', onclick: () => go(prev.id) }, ui('prev')));
     if (next) {
-      els.next = h('button', { type: 'button', class: 'rq-button rq-button--primary', onclick: () => go(next.id) }, ui('next'));
+      els.next = h('button', { type: 'button', class: 'oss-button oss-button--primary', onclick: () => go(next.id) }, ui('next'));
       nav.appendChild(els.next);
     } else {
       els.next = null;
-      els.summary = h('div', { class: 'rq-summary' });
+      els.summary = h('div', { class: 'oss-summary' });
       nav.appendChild(els.summary);
     }
     els.stage.appendChild(nav);
@@ -196,13 +196,13 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
   }
 
   function showLanguageChoice() {
-    const overlay = h('div', { class: 'rq-overlay', role: 'dialog', 'aria-modal': 'true' },
-      h('div', { class: 'rq-dialog' },
+    const overlay = h('div', { class: 'oss-overlay', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'oss-dialog' },
         h('h2', { text: ui('chooseLanguage') }),
-        h('div', { class: 'rq-lang-choices' },
+        h('div', { class: 'oss-lang-choices' },
           course.languages.map((code) => h('button', {
             type: 'button',
-            class: 'rq-button',
+            class: 'oss-button',
             'data-lang': code,
             onclick: () => {
               overlay.remove();

@@ -2,11 +2,11 @@ import { h } from '../../player/dom.js';
 import { withOpened } from '../sections.js';
 
 export function render(container, block, ctx) {
-  const grid = h('div', { class: 'rq-flashcards' });
+  const grid = h('div', { class: 'oss-flashcards' });
   for (const card of block.cards || []) {
     const button = h('button', {
       type: 'button',
-      class: 'rq-flashcard',
+      class: 'oss-flashcard',
       'aria-pressed': 'false',
       'data-item': card.id,
       onclick: () => {
@@ -19,11 +19,11 @@ export function render(container, block, ctx) {
         }
       }
     },
-      h('span', { class: 'rq-flashcard-inner' },
-        h('span', { class: 'rq-flashcard-face rq-flashcard-front' },
-          h('span', { class: 'rq-flashcard-text', text: ctx.t(card.front) }),
-          h('span', { class: 'rq-flashcard-hint', text: ctx.ui('flipHint') })),
-        h('span', { class: 'rq-flashcard-face rq-flashcard-back', html: ctx.t(card.back) })));
+      h('span', { class: 'oss-flashcard-inner' },
+        h('span', { class: 'oss-flashcard-face oss-flashcard-front' },
+          h('span', { class: 'oss-flashcard-text', text: ctx.t(card.front) }),
+          h('span', { class: 'oss-flashcard-hint', text: ctx.ui('flipHint') })),
+        h('span', { class: 'oss-flashcard-face oss-flashcard-back', html: ctx.t(card.back) })));
     grid.appendChild(button);
   }
   container.appendChild(grid);

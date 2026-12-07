@@ -46,38 +46,38 @@ for (const [target, version] of [['scorm12', '1.2'], ['scorm2004', '2004']]) {
     const { window, lms, $, $$, close } = await openPlayer(target, version);
     try {
       // Scelta della lingua
-      assert.ok($('.rq-overlay'), 'selettore della lingua visibile');
-      $('.rq-overlay [data-lang="en"]').click();
-      assert.equal($('.rq-overlay'), null);
-      assert.equal($('.rq-lesson-heading').textContent, 'Introduction and regulations');
+      assert.ok($('.oss-overlay'), 'selettore della lingua visibile');
+      $('.oss-overlay [data-lang="en"]').click();
+      assert.equal($('.oss-overlay'), null);
+      assert.equal($('.oss-lesson-heading').textContent, 'Introduction and regulations');
       assert.equal(window.document.documentElement.lang, 'en');
 
       // Lezione 1: senza IntersectionObserver i blocchi contano come visti appena disegnati
-      const items = $$('.rq-lesson-item');
+      const items = $$('.oss-lesson-item');
       assert.equal(items.length, 2);
       assert.ok(items[0].classList.contains('is-done'));
       assert.equal(items[1].disabled, false, 'lezione 2 sbloccata dopo la 1');
-      assert.equal($('.rq-image img').getAttribute('src'), 'media/cartello.svg');
+      assert.equal($('.oss-image img').getAttribute('src'), 'media/cartello.svg');
 
       // Lezione 2
       items[1].click();
-      assert.equal($('.rq-lesson-heading').textContent, 'PPE and specific risks');
-      assert.match($('.rq-time').textContent, /Minimum time/);
+      assert.equal($('.oss-lesson-heading').textContent, 'PPE and specific risks');
+      assert.match($('.oss-time').textContent, /Minimum time/);
 
-      const [quiz, tf] = $$('.rq-quiz');
+      const [quiz, tf] = $$('.oss-quiz');
       quiz.querySelector('[data-answer="a-ce"]').click();
-      quiz.querySelector('.rq-quiz-submit').click();
-      assert.ok(quiz.querySelector('.rq-feedback.is-correct'));
+      quiz.querySelector('.oss-quiz-submit').click();
+      assert.ok(quiz.querySelector('.oss-feedback.is-correct'));
       assert.ok(quiz.querySelector('[data-answer="a-ce"]').classList.contains('is-correct'));
 
       tf.querySelector('[data-answer="true"]').click();
-      tf.querySelector('.rq-quiz-submit').click();
+      tf.querySelector('.oss-quiz-submit').click();
 
       const { runtime } = window.RQ_PLAYER;
       assert.equal(runtime.lessonProgress('dpi').complete, false, 'manca ancora il tempo minimo');
       runtime.addTime({ open: 61, active: 61 });
-      assert.match($('.rq-time').textContent, /reached/);
-      assert.match($('.rq-summary').textContent, /Course completed/);
+      assert.match($('.oss-time').textContent, /reached/);
+      assert.match($('.oss-summary').textContent, /Course completed/);
 
       // Chiusura della pagina
       window.dispatchEvent(new window.Event('pagehide'));
@@ -101,17 +101,17 @@ for (const [target, version] of [['scorm12', '1.2'], ['scorm2004', '2004']]) {
 
 test('player: riprende dove l\'utente aveva lasciato', async () => {
   const first = await openPlayer('scorm2004', '2004');
-  first.$('.rq-overlay [data-lang="it"]').click();
-  first.$$('.rq-lesson-item')[1].click();
+  first.$('.oss-overlay [data-lang="it"]').click();
+  first.$$('.oss-lesson-item')[1].click();
   first.window.dispatchEvent(new first.window.Event('pagehide'));
   const resume = first.lms.resumeData();
   first.close();
 
   const second = await openPlayer('scorm2004', '2004', resume);
   try {
-    assert.equal(second.$('.rq-overlay'), null, 'la lingua scelta è nello stato salvato');
-    assert.equal(second.$('.rq-lesson-heading').textContent, 'DPI e rischi specifici');
-    assert.ok(second.$$('.rq-lesson-item')[0].classList.contains('is-done'));
+    assert.equal(second.$('.oss-overlay'), null, 'la lingua scelta è nello stato salvato');
+    assert.equal(second.$('.oss-lesson-heading').textContent, 'DPI e rischi specifici');
+    assert.ok(second.$$('.oss-lesson-item')[0].classList.contains('is-done'));
   } finally {
     second.close();
   }
@@ -127,8 +127,8 @@ test('player senza LMS: avviso e corso navigabile', async () => {
   window.eval(await fs.readFile(path.join(root, 'course-data.js'), 'utf8'));
   window.eval(await fs.readFile(path.join(root, 'player.js'), 'utf8'));
   try {
-    assert.match(window.document.querySelector('.rq-banner').textContent, /Nessun LMS|No LMS/);
-    assert.ok(window.document.querySelector('.rq-lesson-heading'));
+    assert.match(window.document.querySelector('.oss-banner').textContent, /Nessun LMS|No LMS/);
+    assert.ok(window.document.querySelector('.oss-lesson-heading'));
   } finally {
     window.RQ_PLAYER.player.destroy();
     window.close();

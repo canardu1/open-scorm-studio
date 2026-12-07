@@ -99,7 +99,7 @@ Aggiungere un tipo di blocco significa aggiungere un modulo, senza toccare il co
 Un progetto è una cartella, non un file unico: ogni lezione è un file JSON, i media stanno in una sottocartella. Così il salvataggio scrive solo ciò che è cambiato e git mostra differenze leggibili.
 
 ```
-mio-corso.rqcourse/
+mio-corso.scormstudio/
   course.json        metadati, lingue, tema, regole SCORM
   lessons/
     01-introduzione.json

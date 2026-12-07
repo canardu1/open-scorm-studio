@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { exportCourse } from '../src/export/package.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const courses = { esempio: 'sicurezza-base.rqcourse', catalogo: 'catalogo-completo.rqcourse' };
+const courses = { esempio: 'sicurezza-base.scormstudio', catalogo: 'catalogo-completo.scormstudio' };
 for (const [name, folder] of Object.entries(courses)) {
   const projectDir = path.join(root, 'examples', folder);
   for (const target of ['scorm12', 'scorm2004', 'html']) {

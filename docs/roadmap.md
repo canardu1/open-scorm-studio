@@ -7,7 +7,7 @@ Le decisioni prese lungo la strada sono in [decisioni.md](decisioni.md).
 
 Fissa ciò che è costoso cambiare dopo: formato del progetto e registro dei blocchi.
 
-- [x] Formato a cartella `.rqcourse`: `course.json` + un file per lezione + `media/` + `theme/` ([formato-progetto.md](formato-progetto.md))
+- [x] Formato a cartella `.scormstudio`: `course.json` + un file per lezione + `media/` + `theme/` ([formato-progetto.md](formato-progetto.md))
 - [x] `schemaVersion` e migrazioni automatiche, con errore chiaro per i file di versioni più recenti
 - [x] Salvataggio incrementale e atomico (riscrive solo i file cambiati)
 - [x] Registro dei blocchi con `schema`, `isComplete`, `score` e renderer del player ([blocchi.md](blocchi.md))
@@ -36,7 +36,7 @@ Verifica manuale consigliata prima della fase 2: caricare `out/esempio-scorm12.z
 L'app Electron e la schermata Contenuti del mockup.
 
 - [x] Guscio Electron: `main.js` e `preload.js` sottili, tutto il resto in moduli riusabili (per un eventuale passaggio a Tauri)
-- [x] Apri / nuovo progetto (cartella `.rqcourse`), progetti recenti
+- [x] Apri / nuovo progetto (cartella `.scormstudio`), progetti recenti
 - [x] Stile del mockup: Archivo Black per i titoli, etichette monospazio in maiuscoletto, giallo primario, turchese accento, card grandi con numero in filigrana
 - [x] Barra in alto: nome progetto, schede, stato salvataggio, annulla/ripristina, lingua, Anteprima, Export SCORM
 - [x] Colonna lezioni: card numerate e trascinabili, scheda dati del corso, «+ Nuova lezione»
@@ -72,7 +72,7 @@ Da fare a mano: ricreare tutto il corso di esempio nell'app e caricarlo su SCORM
 **Gate 3** — Un corso con tutti i blocchi, caricato su SCORM Cloud in 1.2 e 2004, registra
 completamento, punteggio e interactions come previsto.
 
-Parte automatica superata: `examples/catalogo-completo.rqcourse` contiene tutti gli undici blocchi;
+Parte automatica superata: `examples/catalogo-completo.scormstudio` contiene tutti gli undici blocchi;
 `test/catalog-e2e.test.js` lo esporta in 1.2 e 2004 e lo completa nel browser simulato con l'LMS
 finto (verifica sbagliata, poi ripetizione delle sole domande sbagliate, 9 interactions, passed).
 Da fare a mano: caricare `out/catalogo-scorm12.zip` e `out/catalogo-scorm2004.zip`
@@ -101,7 +101,7 @@ corso e l'export HTML su Safari iOS in modalità aereo.
 - [x] ~~Firma e notarizzazione~~: scartata, l'app ha solo la firma ad-hoc e si distribuisce su GitHub (vedi decisioni)
 - [x] Release automatica su GitHub con i tag `v*` (in bozza, con i corsi di esempio allegati)
 - [x] Controllo delle nuove release all'avvio (al massimo una volta al giorno, solo un avviso)
-- [x] Roadmap pubblica su GitHub: [issue con l'etichetta `roadmap`](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap), voto con 👍
+- [x] Roadmap pubblica su GitHub: [issue con l'etichetta `roadmap`](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap), voto con 👍
 - [x] Guida utente ([guida.md](guida.md)) e corso di esempio scaricabile dalla release
 - [ ] Checklist manuale: Moodle, SCORM Cloud, Chrome, Safari, Firefox, Edge, Safari iOS ([checklist-rilascio.md](checklist-rilascio.md))
 

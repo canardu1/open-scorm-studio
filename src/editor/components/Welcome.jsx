@@ -7,7 +7,7 @@ export function Welcome({ recent, onNew, onOpen, onExample, error }) {
       <div class="welcome-drag" />
       <div class="welcome-inner">
         <div class="kicker accent">SCORM // Editor</div>
-        <h1 class="display welcome-title">RQ Studio</h1>
+        <h1 class="display welcome-title">Open SCORM Studio</h1>
         <p class="welcome-lead">{_('Corsi a blocchi per qualsiasi LMS. Più lingue in un solo pacchetto, tempo di fruizione credibile, progetti versionabili.')}</p>
         <div class="welcome-actions">
           <button type="button" class="btn btn-primary btn-lg" onClick={onNew}>{_('Nuovo corso')}</button>

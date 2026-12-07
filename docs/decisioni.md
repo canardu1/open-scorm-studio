@@ -5,8 +5,11 @@ Ogni voce dice cosa si è deciso e perché; si possono rimettere in discussione.
 
 ## Fase 1
 
-**Nome.** Il pacchetto npm si chiama `scorminator` (come la cartella), il nome mostrato nell'app è
-«RQ Studio», come nel mockup. Si cambia in `package.json` (`productName`) e in `src/player/`.
+**Nome.** L'app si chiama «Open SCORM Studio» (repository e pacchetto npm `open-scorm-studio`); fino
+alla 1.0.0 si chiamava «RQ Studio». I corsi sono cartelle `.scormstudio` (prima `.rqcourse`, mai usate
+per corsi veri), le classi CSS del player hanno il prefisso `oss-` e l'HTML libero usa `OSS.complete()`.
+Il nome si cambia in `package.json` (`productName`) e in `src/player/`. Al primo avvio l'app copia le
+preferenze dalla cartella dati di «RQ Studio».
 
 **File delle lezioni con il nome dell'id, non numerati.** Il documento mostrava `01-introduzione.json`.
 Con il numero nel nome, riordinare le lezioni rinominerebbe molti file e sporcherebbe le differenze
@@ -80,7 +83,7 @@ file cambiati). Alla chiusura della finestra l'editor salva prima di uscire.
 della lingua predefinita («IT: …»), invece di copiarlo: il file resta onesto su cosa è tradotto.
 
 **Corso di esempio dall'app.** «Apri il corso di esempio» ne crea una copia in
-`~/Documents/RQ Studio/`, così l'originale nel repository non viene modificato.
+`~/Documents/Open SCORM Studio/`, così l'originale nel repository non viene modificato.
 
 **Prove dell'interfaccia.** Con le variabili `RQ_OPEN`, `RQ_SCREENSHOT`, `RQ_COMMANDS`,
 `RQ_SCRIPT` e `RQ_USER_DATA` l'app si apre su un progetto, esegue comandi o uno script nella
@@ -113,7 +116,7 @@ player ha segnalato la fine. YouTube può rifiutarsi di funzionare dentro pagine
 avanti oltre il punto già visto torna indietro. La posizione raggiunta resta nello stato salvato.
 
 **HTML libero.** iframe `srcdoc` con `sandbox="allow-scripts …"` ma senza `allow-same-origin`:
-il codice non vede il corso né l'API SCORM. Parla solo con `RQ.complete()` e `RQ.score(0..1)`;
+il codice non vede il corso né l'API SCORM. Parla solo con `OSS.complete()` e `OSS.score(0..1)`;
 i clic dentro il riquadro tengono attivo il tempo. Conta nel punteggio solo se l'autore lo chiede.
 
 **Import CSV.** Una riga per domanda (`domanda; tipo; corrette; risposte…`), separatore
@@ -139,7 +142,7 @@ il tema li usa. Nessun font da Google o da altri server: il corso deve funzionar
 tracciamenti. Il font dei titoli è separato dal testo; «Come il testo» mantiene l'aspetto di prima.
 
 **Export HTML.** Il player usa un piccolo LMS locale con la forma di SCORM 2004 che scrive nel
-localStorage (chiave `rq-course:<id corso>`): il runtime resta uno solo. Le interactions non vengono
+localStorage (chiave `oss-course:<id corso>`): il runtime resta uno solo. Le interactions non vengono
 conservate. Se il browser non concede lo storage (navigazione privata di alcuni browser) il corso
 funziona come prima, senza salvare.
 

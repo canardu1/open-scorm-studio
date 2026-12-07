@@ -15,7 +15,7 @@ body:
   - type: input
     id: versione
     attributes:
-      label: Versione di RQ Studio e di macOS
+      label: Versione di Open SCORM Studio e di macOS
     validations:
       required: true
   - type: input

@@ -14,7 +14,7 @@ export function PlayerFrame({ windowKey, revision, selection, className = '', sc
   selectionRef.current = selection;
   const focus = () => {
     const sel = selectionRef.current;
-    ref.current?.contentWindow?.postMessage({ type: 'rq-preview-focus', lessonId: sel.lessonId, blockId: sel.blockId }, '*');
+    ref.current?.contentWindow?.postMessage({ type: 'oss-preview-focus', lessonId: sel.lessonId, blockId: sel.blockId }, '*');
   };
   useEffect(focus, [selection.lessonId, selection.blockId]);
   // La selezione non fa parte dell'indirizzo: cambiarla non deve ricaricare il player.

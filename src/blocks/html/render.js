@@ -4,7 +4,7 @@ import { listenToFrame } from '../../player/media.js';
 const API = `<script>
 (function () {
   var send = function (message) { message.rq = 'html'; parent.postMessage(message, '*'); };
-  window.RQ = {
+  window.OSS = {
     lang: document.documentElement.lang,
     complete: function () { send({ type: 'complete' }); },
     score: function (fraction) { send({ type: 'score', value: Number(fraction) }); }
@@ -25,7 +25,7 @@ export function frameDocument(block, lang) {
 
 export function render(container, block, ctx) {
   const iframe = h('iframe', {
-    class: 'rq-html-frame',
+    class: 'oss-html-frame',
     title: block.label || 'HTML',
     sandbox: 'allow-scripts allow-forms allow-popups allow-modals',
     style: `height:${Math.max(80, block.height || 360)}px`,
@@ -42,5 +42,5 @@ export function render(container, block, ctx) {
       ctx.update(block.graded ? { completed: true, fraction, attempts: (state.attempts || 0) + 1 } : { completed: true });
     }
   });
-  container.appendChild(h('div', { class: 'rq-html' }, iframe));
+  container.appendChild(h('div', { class: 'oss-html' }, iframe));
 }

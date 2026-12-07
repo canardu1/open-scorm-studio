@@ -167,7 +167,7 @@
       "cssClass": "",
       "html": "<div class=\"box\"><p id=\"msg\">Premi il pulsante per completare l'esercizio.</p><button id=\"ok\">Fatto</button></div>",
       "css": ".box{padding:24px;font-size:18px}button{font:inherit;padding:10px 18px;border-radius:10px;border:0;background:#ffb320;cursor:pointer}",
-      "js": "document.getElementById(\"ok\").addEventListener(\"click\", function () { RQ.complete(); document.getElementById(\"msg\").textContent = RQ.lang === \"en\" ? \"Done!\" : \"Fatto!\"; });",
+      "js": "document.getElementById(\"ok\").addEventListener(\"click\", function () { OSS.complete(); document.getElementById(\"msg\").textContent = OSS.lang === \"en\" ? \"Done!\" : \"Fatto!\"; });",
       "height": 200,
       "completeWhen": "api",
       "graded": false,

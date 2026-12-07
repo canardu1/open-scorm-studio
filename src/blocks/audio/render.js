@@ -5,13 +5,13 @@ export function render(container, block, ctx) {
   const src = ctx.t(block.src);
   const title = ctx.t(block.title);
   const transcript = ctx.t(block.transcript);
-  const audio = h('audio', { controls: true, preload: 'metadata', src: src || null, class: 'rq-audio-player' });
+  const audio = h('audio', { controls: true, preload: 'metadata', src: src || null, class: 'oss-audio-player' });
   trackMediaElement(audio, ctx, { requireFull: block.requireFull });
   container.appendChild(
-    h('div', { class: 'rq-audio' },
-      title ? h('div', { class: 'rq-media-title', text: title }) : null,
+    h('div', { class: 'oss-audio' },
+      title ? h('div', { class: 'oss-media-title', text: title }) : null,
       audio,
-      block.requireFull ? h('div', { class: 'rq-media-note', text: ctx.ui('listenToEnd') }) : null,
-      transcript ? h('details', { class: 'rq-transcript' }, h('summary', { text: ctx.ui('transcript') }), h('div', { html: transcript })) : null)
+      block.requireFull ? h('div', { class: 'oss-media-note', text: ctx.ui('listenToEnd') }) : null,
+      transcript ? h('details', { class: 'oss-transcript' }, h('summary', { text: ctx.ui('transcript') }), h('div', { html: transcript })) : null)
   );
 }

@@ -18,7 +18,7 @@ function shuffled(list, seed) {
 }
 
 export function render(container, block, ctx) {
-  const root = h('div', { class: `rq-quiz rq-quiz--${block.variant} rq-quiz-layout--${block.layout || 'grid'}` });
+  const root = h('div', { class: `oss-quiz oss-quiz--${block.variant} oss-quiz-layout--${block.layout || 'grid'}` });
   container.appendChild(root);
   const multiple = block.variant === 'multiple';
   const answers = block.shuffle ? shuffled(block.answers, block.id) : block.answers;
@@ -31,11 +31,11 @@ export function render(container, block, ctx) {
     if (!selection.length && state.selected) selection = state.selected.slice();
     clear(root);
 
-    root.appendChild(h('div', { class: 'rq-quiz-question', html: ctx.t(block.question) }));
-    const list = h('div', { class: 'rq-quiz-answers', role: multiple ? 'group' : 'radiogroup' });
+    root.appendChild(h('div', { class: 'oss-quiz-question', html: ctx.t(block.question) }));
+    const list = h('div', { class: 'oss-quiz-answers', role: multiple ? 'group' : 'radiogroup' });
     answers.forEach((answer) => {
       const selected = selection.includes(answer.id);
-      const classes = ['rq-answer'];
+      const classes = ['oss-answer'];
       if (selected) classes.push('is-selected');
       if (final) {
         if (answer.correct) classes.push('is-correct');
@@ -56,16 +56,16 @@ export function render(container, block, ctx) {
             else selection = [answer.id];
             draw();
           }
-        }, h('span', { class: 'rq-answer-mark', 'aria-hidden': 'true' }), h('span', { class: 'rq-answer-text', text: label }))
+        }, h('span', { class: 'oss-answer-mark', 'aria-hidden': 'true' }), h('span', { class: 'oss-answer-text', text: label }))
       );
     });
     root.appendChild(list);
 
-    const footer = h('div', { class: 'rq-quiz-footer' });
+    const footer = h('div', { class: 'oss-quiz-footer' });
     if (!final) {
       footer.appendChild(h('button', {
         type: 'button',
-        class: 'rq-button rq-button--primary rq-quiz-submit',
+        class: 'oss-button oss-button--primary oss-quiz-submit',
         disabled: !selection.length,
         onclick: () => {
           const correct = isCorrectSelection(block, selection);
@@ -77,12 +77,12 @@ export function render(container, block, ctx) {
     if (answered) {
       const ok = Boolean(state.correct);
       const feedback = ctx.t(ok ? block.feedbackCorrect : block.feedbackWrong);
-      footer.appendChild(h('div', { class: `rq-feedback ${ok ? 'is-correct' : 'is-wrong'}`, role: 'status' },
+      footer.appendChild(h('div', { class: `oss-feedback ${ok ? 'is-correct' : 'is-wrong'}`, role: 'status' },
         h('strong', { text: ctx.ui(ok ? 'correct' : 'wrong') }),
         feedback ? h('div', { html: feedback }) : null));
       if (!ok && block.attempts) {
         const left = attemptsLeft(block, state);
-        footer.appendChild(h('div', { class: 'rq-quiz-attempts', text: left ? ctx.ui('attemptsLeft', { n: left }) : ctx.ui('noAttempts') }));
+        footer.appendChild(h('div', { class: 'oss-quiz-attempts', text: left ? ctx.ui('attemptsLeft', { n: left }) : ctx.ui('noAttempts') }));
       }
     }
     root.appendChild(footer);

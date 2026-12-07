@@ -32,8 +32,8 @@ test('export HTML: progressi salvati nel browser e ripresi', async () => {
   const first = await open(root, {});
   const { runtime } = first.RQ_PLAYER;
   assert.ok(first.RQ_PLAYER.scorm.initialized, 'il salvataggio locale fa da LMS');
-  assert.match(first.document.querySelector('.rq-banner--local').textContent, /salvati in questo browser/);
-  assert.equal(first.document.querySelector('.rq-banner:not(.rq-banner--local)'), null, 'niente avviso «nessun LMS»');
+  assert.match(first.document.querySelector('.oss-banner--local').textContent, /salvati in questo browser/);
+  assert.equal(first.document.querySelector('.oss-banner:not(.oss-banner--local)'), null, 'niente avviso «nessun LMS»');
   const firstLesson = runtime.course.lessons[0];
   for (const block of firstLesson.blocks) runtime.markViewed(block.id);
   runtime.commit('test');
@@ -43,7 +43,7 @@ test('export HTML: progressi salvati nel browser e ripresi', async () => {
     const k = first.localStorage.key(i);
     saved[k] = first.localStorage.getItem(k);
   }
-  const key = 'rq-course:' + runtime.course.id;
+  const key = 'oss-course:' + runtime.course.id;
   assert.ok(saved[key], 'stato nel localStorage');
   const stored = JSON.parse(saved[key]);
   assert.ok(stored['cmi.suspend_data']);

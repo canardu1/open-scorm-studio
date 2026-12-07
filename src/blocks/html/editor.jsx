@@ -15,7 +15,7 @@ export function HtmlEditor({ block, ctx }) {
         rows={10}
         spellcheck={false}
         aria-label={TABS[tab]}
-        placeholder={tab === 'js' ? _('RQ.complete();   // segna il blocco come completato\nRQ.score(0.8);   // punteggio da 0 a 1 (se il blocco conta nel punteggio)\nRQ.lang          // lingua del corso') : ''}
+        placeholder={tab === 'js' ? _('OSS.complete();   // segna il blocco come completato\nOSS.score(0.8);   // punteggio da 0 a 1 (se il blocco conta nel punteggio)\nOSS.lang          // lingua del corso') : ''}
         value={block[tab] || ''}
         onInput={(e) => ctx.set([tab], e.currentTarget.value)}
       />

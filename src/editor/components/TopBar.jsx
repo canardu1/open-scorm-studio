@@ -24,7 +24,7 @@ export function TopBar({ store, state, tab, setTab, saveStatus, onPreview, onExp
     <div class="topbar-wrap">
     <header class="topbar">
       <div class="brand">
-        <span class="display brand-name">RQ Studio</span>
+        <span class="display brand-name">Open SCORM Studio</span>
         <span class="kicker accent">SCORM // Editor</span>
       </div>
       <nav class="tabs" role="tablist">

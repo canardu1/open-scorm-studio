@@ -17,7 +17,7 @@ test('il corso di esempio si carica ed è valido', async () => {
 });
 
 test('nuovo progetto: cartelle e file previsti', async () => {
-  const dir = path.join(await tempDir(), 'nuovo.rqcourse');
+  const dir = path.join(await tempDir(), 'nuovo.scormstudio');
   const { project } = await createProject(dir, { title: 'Corso antincendio', language: 'it' });
   const entries = (await fs.readdir(dir)).sort();
   assert.deepEqual(entries, ['course.json', 'lessons', 'media', 'theme']);
@@ -148,8 +148,8 @@ test('migrazione 1 → 2: il quiz riceve il layout predefinito', async () => {
 });
 
 test('migrazione 2 → 3: il video riceve i sottotitoli vuoti', async () => {
-  const dir = path.join(await tempDir(), 'catalogo.rqcourse');
-  await fs.cp(path.join(path.dirname(EXAMPLE), 'catalogo-completo.rqcourse'), dir, { recursive: true });
+  const dir = path.join(await tempDir(), 'catalogo.scormstudio');
+  await fs.cp(path.join(path.dirname(EXAMPLE), 'catalogo-completo.scormstudio'), dir, { recursive: true });
   const lessonPath = path.join(dir, 'lessons', 'media.json');
   const v2 = JSON.parse(await fs.readFile(lessonPath, 'utf8'));
   v2.schemaVersion = 2;

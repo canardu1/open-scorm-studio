@@ -5,15 +5,15 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const EXAMPLE = path.join(ROOT, 'examples', 'sicurezza-base.rqcourse');
+export const EXAMPLE = path.join(ROOT, 'examples', 'sicurezza-base.scormstudio');
 
-export async function tempDir(prefix = 'rq-test-') {
+export async function tempDir(prefix = 'oss-test-') {
   return fs.mkdtemp(path.join(os.tmpdir(), prefix));
 }
 
 /** Copia il corso di esempio in una cartella temporanea, per i test che lo modificano. */
 export async function copyExample() {
-  const dir = path.join(await tempDir(), 'corso.rqcourse');
+  const dir = path.join(await tempDir(), 'corso.scormstudio');
   await fs.cp(EXAMPLE, dir, { recursive: true });
   return dir;
 }

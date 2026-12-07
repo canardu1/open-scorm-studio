@@ -93,8 +93,8 @@ export default {
   JavaScript: 'JavaScript',
   'Altezza (px)': 'Height (px)',
   Visualizzato: 'Viewed',
-  'Lo segnala il codice (RQ.complete)': 'The code reports it (RQ.complete)',
-  'Conta nel punteggio (RQ.score)': 'Counts toward the score (RQ.score)',
+  'Lo segnala il codice (OSS.complete)': 'The code reports it (OSS.complete)',
+  'Conta nel punteggio (OSS.score)': 'Counts toward the score (OSS.score)',
 
   // Card dell'editor
   Sezione: 'Section',
@@ -131,8 +131,8 @@ export default {
   'Titolo del box': 'Callout title',
   'Testo del box': 'Callout text',
   Codice: 'Code',
-  'RQ.complete();   // segna il blocco come completato\nRQ.score(0.8);   // punteggio da 0 a 1 (se il blocco conta nel punteggio)\nRQ.lang          // lingua del corso':
-    'RQ.complete();   // marks the block as complete\nRQ.score(0.8);   // score from 0 to 1 (if the block counts toward the score)\nRQ.lang          // course language',
+  'OSS.complete();   // segna il blocco come completato\nOSS.score(0.8);   // punteggio da 0 a 1 (se il blocco conta nel punteggio)\nOSS.lang          // lingua del corso':
+    'OSS.complete();   // marks the block as complete\nOSS.score(0.8);   // score from 0 to 1 (if the block counts toward the score)\nOSS.lang          // course language',
   'Il codice gira in un riquadro isolato: non può leggere né modificare il resto del corso.': 'The code runs in a sandboxed frame: it can’t read or change the rest of the course.',
   'Con punteggio': 'Scored',
   "Scegli un'immagine": 'Choose an image',

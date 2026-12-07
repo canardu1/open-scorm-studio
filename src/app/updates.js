@@ -5,8 +5,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export const RELEASES_API = 'https://api.github.com/repos/canardu1/scorminator/releases/latest';
-export const RELEASES_PAGE = 'https://github.com/canardu1/scorminator/releases';
+export const RELEASES_API = 'https://api.github.com/repos/canardu1/open-scorm-studio/releases/latest';
+export const RELEASES_PAGE = 'https://github.com/canardu1/open-scorm-studio/releases';
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Confronta due versioni "1.2.3" (anche con la v davanti). >0 se a è più recente. */

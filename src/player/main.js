@@ -1,6 +1,6 @@
 /*
- * RQ Studio player. Copyright (C) 2026 canardu1.
- * Parte di RQ Studio, distribuito con licenza GPLv3. Copiato in un pacchetto
+ * Open SCORM Studio player. Copyright (C) 2026 canardu1.
+ * Parte di Open SCORM Studio, distribuito con licenza GPLv3. Copiato in un pacchetto
  * generato dall'app, questo file può essere distribuito alle condizioni scelte
  * dall'autore del corso secondo la Output Exception (RUNTIME-LICENSE.txt).
  * Conserva questa nota.
@@ -15,7 +15,7 @@ import { createLocalLms } from './local-lms.js';
 
 function boot() {
   const course = window.COURSE_DATA;
-  const root = document.getElementById('rq-player');
+  const root = document.getElementById('oss-player');
   if (!course || !root) {
     if (root) root.textContent = 'Dati del corso mancanti (course-data.js).';
     return;
@@ -46,7 +46,7 @@ function listenToEditor(runtime, player) {
   const focus = (lessonId, blockId) => {
     if (lessonId && runtime.state.current !== lessonId && runtime.setCurrentLesson(lessonId)) player.rerender();
     const el = blockId && document.querySelector(`[data-block-id="${blockId}"]`);
-    document.querySelectorAll('.rq-block.is-focused').forEach((b) => b.classList.remove('is-focused'));
+    document.querySelectorAll('.oss-block.is-focused').forEach((b) => b.classList.remove('is-focused'));
     if (el) {
       el.classList.add('is-focused');
       el.scrollIntoView({ block: 'center' });
@@ -54,7 +54,7 @@ function listenToEditor(runtime, player) {
   };
   window.addEventListener('message', (event) => {
     const data = event.data || {};
-    if (data.type === 'rq-preview-focus') focus(data.lessonId, data.blockId);
+    if (data.type === 'oss-preview-focus') focus(data.lessonId, data.blockId);
   });
   const initial = new URLSearchParams(window.location.search);
   focus(initial.get('lesson'), initial.get('block'));

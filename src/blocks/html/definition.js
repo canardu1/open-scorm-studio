@@ -1,6 +1,6 @@
 /**
  * Blocco HTML libero: codice HTML, CSS e JS in un iframe isolato (sandbox senza accesso al corso).
- * Il codice parla al corso con una piccola API: RQ.complete() e RQ.score(frazione 0..1).
+ * Il codice parla al corso con una piccola API: OSS.complete() e OSS.score(frazione 0..1).
  * Stato nel player: { viewed, completed, fraction, attempts }
  */
 export default {
@@ -17,10 +17,10 @@ export default {
       kind: 'enum',
       label: 'Completato quando',
       values: ['viewed', 'api'],
-      options: { viewed: 'Visualizzato', api: 'Lo segnala il codice (RQ.complete)' },
+      options: { viewed: 'Visualizzato', api: 'Lo segnala il codice (OSS.complete)' },
       default: 'viewed'
     },
-    graded: { kind: 'boolean', default: false, label: 'Conta nel punteggio (RQ.score)' },
+    graded: { kind: 'boolean', default: false, label: 'Conta nel punteggio (OSS.score)' },
     weight: { kind: 'number', min: 0, max: 100, default: 1, label: 'Peso nel punteggio' }
   },
   /** Solo i blocchi con «conta nel punteggio» partecipano al punteggio del corso. */

@@ -4,6 +4,7 @@
  * anche con un altro guscio (per esempio Tauri).
  */
 
+import { existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { app, BrowserWindow, dialog, ipcMain, net, protocol, shell, Menu } from 'electron';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -23,8 +24,8 @@ import { _, setUiLanguage, uiLanguage, uiLanguageFromLocale } from '../shared/ui
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const EDITOR_DIR = path.join(ROOT, 'build', 'editor');
-const EXAMPLE_DIR = path.join(ROOT, 'examples', 'sicurezza-base.rqcourse');
-const PRODUCT = 'RQ Studio';
+const EXAMPLE_DIR = path.join(ROOT, 'examples', 'sicurezza-base.scormstudio');
+const PRODUCT = 'Open SCORM Studio';
 
 protocol.registerSchemesAsPrivileged([
   { scheme: 'rq', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }
@@ -33,6 +34,17 @@ protocol.registerSchemesAsPrivileged([
 app.setName(PRODUCT);
 // Gli screenshot e le prove automatiche non toccano i dati dell'utente (progetti recenti).
 if (process.env.RQ_SCREENSHOT && process.env.RQ_USER_DATA) app.setPath('userData', process.env.RQ_USER_DATA);
+// Fino alla 1.0.0 l'app si chiamava «RQ Studio»: la prima volta riprende le sue preferenze.
+if (!process.env.RQ_USER_DATA) {
+  const settingsFile = path.join(app.getPath('userData'), 'settings.json');
+  const old = path.join(app.getPath('appData'), 'RQ Studio', 'settings.json');
+  try {
+    if (!existsSync(settingsFile) && existsSync(old)) {
+      mkdirSync(path.dirname(settingsFile), { recursive: true });
+      copyFileSync(old, settingsFile);
+    }
+  } catch { /* preferenze perse: si riparte da quelle predefinite */ }
+}
 const recent = createRecent(app.getPath('userData'));
 
 /** Finestre aperte: chiave dell'host rq:// → contesto della finestra. */
@@ -235,15 +247,15 @@ async function sendOpen(ctx, payload) {
 async function chooseNewProject(parent) {
   const result = await dialog.showSaveDialog(parent, {
     title: _('Nuovo corso'),
-    defaultPath: path.join(app.getPath('documents'), _('Nuovo corso') + '.rqcourse'),
+    defaultPath: path.join(app.getPath('documents'), _('Nuovo corso') + '.scormstudio'),
     buttonLabel: 'Crea',
     nameFieldLabel: _('Nome del corso:'),
     properties: ['createDirectory']
   });
   if (result.canceled || !result.filePath) return null;
   let dir = result.filePath;
-  if (!dir.endsWith('.rqcourse')) dir += '.rqcourse';
-  const title = path.basename(dir, '.rqcourse');
+  if (!dir.endsWith('.scormstudio')) dir += '.scormstudio';
+  const title = path.basename(dir, '.scormstudio');
   const created = await createProject(dir, { title, language: 'it' });
   return { dir, ...created };
 }
@@ -251,7 +263,7 @@ async function chooseNewProject(parent) {
 async function chooseExistingProject(parent) {
   const result = await dialog.showOpenDialog(parent, {
     title: _('Apri corso'),
-    message: _('Scegli la cartella del corso (.rqcourse)'),
+    message: _('Scegli la cartella del corso (.scormstudio)'),
     defaultPath: app.getPath('documents'),
     properties: ['openDirectory', 'treatPackageAsDirectory']
   });
@@ -259,13 +271,13 @@ async function chooseExistingProject(parent) {
   return result.filePaths[0];
 }
 
-/** Il corso di esempio viene copiato in Documenti/RQ Studio, così l'originale resta intatto. */
+/** Il corso di esempio viene copiato in Documenti/Open SCORM Studio, così l'originale resta intatto. */
 async function exampleCopy() {
   const base = path.join(app.getPath('documents'), PRODUCT);
   await fs.mkdir(base, { recursive: true });
   for (let n = 1; ; n += 1) {
     const name = _('Esempio sicurezza');
-    const dir = path.join(base, n === 1 ? `${name}.rqcourse` : `${name} ${n}.rqcourse`);
+    const dir = path.join(base, n === 1 ? `${name}.scormstudio` : `${name} ${n}.scormstudio`);
     try {
       await fs.access(dir);
     } catch {
@@ -461,7 +473,7 @@ async function notifyUpdate(ctx) {
   if (!app.isPackaged && !process.env.RQ_UPDATE_CHECK) return;
   ctx.updateChecked = true;
   const fetchJson = async (url) => {
-    const response = await net.fetch(url, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'RQ-Studio' } });
+    const response = await net.fetch(url, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'Open-SCORM-Studio' } });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();
   };
@@ -472,6 +484,8 @@ async function notifyUpdate(ctx) {
 /** Per lo sviluppo: RQ_OPEN=<cartella> RQ_SCREENSHOT=<png> salva una schermata e chiude l'app. */
 async function screenshot(ctx) {
   const delay = Number(process.env.RQ_SCREENSHOT_DELAY || 1800);
+  const size = /^(\d+)x(\d+)$/.exec(process.env.RQ_WINDOW_SIZE || '');
+  if (size) ctx.win.setSize(Number(size[1]), Number(size[2]));
   if (process.env.RQ_COMMANDS) {
     for (const command of process.env.RQ_COMMANDS.split(',')) {
       await new Promise((r) => setTimeout(r, 300));

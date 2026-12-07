@@ -23,4 +23,4 @@ al nome del certificato, `hardenedRuntime: true` con le entitlements di Electron
 ## In locale
 
 `npm run dist:mac` crea l'app in `dist/`. Per provarla:
-`RQ_APP="dist/mac-universal/RQ Studio.app/Contents/MacOS/RQ Studio" npm run test:ui`.
+`RQ_APP="dist/mac-universal/Open SCORM Studio.app/Contents/MacOS/Open SCORM Studio" npm run test:ui`.

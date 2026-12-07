@@ -45,11 +45,11 @@ jobs:
           npx electron-builder --mac --universal --publish "$PUBLISH"
 
       - name: L'app impacchettata supera la prova dell'interfaccia
-        run: RQ_APP="dist/mac-universal/RQ Studio.app/Contents/MacOS/RQ Studio" node scripts/ui-test.js
+        run: RQ_APP="dist/mac-universal/Open SCORM Studio.app/Contents/MacOS/Open SCORM Studio" node scripts/ui-test.js
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rq-studio-mac
+          name: open-scorm-studio-mac
           path: |
             dist/*.dmg
             dist/*.zip
@@ -61,6 +61,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           npm run export:example
-          (cd examples && zip -qr ../out/sample-courses.rqcourse.zip sicurezza-base.rqcourse catalogo-completo.rqcourse)
+          (cd examples && zip -qr ../out/sample-courses.scormstudio.zip sicurezza-base.scormstudio catalogo-completo.scormstudio)
           for t in scorm2004 scorm12 html; do cp "out/catalogo-$t.zip" "out/sample-all-blocks-$t.zip"; done
-          gh release upload "${GITHUB_REF_NAME}" out/sample-all-blocks-scorm2004.zip out/sample-all-blocks-scorm12.zip out/sample-all-blocks-html.zip out/sample-courses.rqcourse.zip --clobber
+          gh release upload "${GITHUB_REF_NAME}" out/sample-all-blocks-scorm2004.zip out/sample-all-blocks-scorm12.zip out/sample-all-blocks-html.zip out/sample-courses.scormstudio.zip --clobber

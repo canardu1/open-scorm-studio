@@ -111,6 +111,10 @@ textarea { resize: vertical; }
 .topbar button, .topbar select { -webkit-app-region: no-drag; }
 .brand { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
 .brand-name { font-size: 24px; }
+/* Il nome è lungo: sotto i 1500px va su due righe più piccole, così le schede restano in una riga. */
+@media (max-width: 1500px) {
+  .brand-name { font-size: 15px; line-height: 1.05; white-space: normal; max-width: 7.5em; }
+}
 .brand .kicker { font-size: 10px; }
 .tabs { display: flex; gap: 6px; }
 .tab { padding: 9px 16px; border-radius: 12px; border: 1px solid var(--line-strong); background: transparent; font-weight: 600; }
@@ -424,6 +428,15 @@ textarea.code-large { min-height: 220px; }
 @media (max-width: 1560px) {
   .tab { padding: 8px 12px; }
   .topbar .save-status { display: none; }
+}
+/* Finestre strette (fino al minimo di 1100px): barra in alto compatta, tutto su una riga. */
+@media (max-width: 1280px) {
+  .topbar { gap: 8px; padding-left: 84px; }
+  .tabs { gap: 4px; }
+  .tab { padding: 7px 9px; font-size: 14px; }
+  .topbar-end { gap: 4px; }
+  .topbar-end .btn { padding-left: 12px; padding-right: 12px; font-size: 14px; }
+  .brand-name { font-size: 13px; }
 }
 
 /* ---------- fase 4: test SCORM ---------- */

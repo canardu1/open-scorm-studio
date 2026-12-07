@@ -13,7 +13,7 @@ test('confronto delle versioni', () => {
 test('controllo aggiornamenti: avviso, cache di un giorno, «non ora», offline', async () => {
   const userData = await tempDir();
   let calls = 0;
-  const release = { tag_name: 'v1.1.0', html_url: 'https://github.com/canardu1/scorminator/releases/tag/v1.1.0', body: 'novità' };
+  const release = { tag_name: 'v1.1.0', html_url: 'https://github.com/canardu1/open-scorm-studio/releases/tag/v1.1.0', body: 'novità' };
   const fetchJson = async () => { calls += 1; return release; };
   const t0 = Date.UTC(2026, 11, 7);
   const update = await checkForUpdate({ currentVersion: '1.0.0', userData, fetchJson, now: t0 });
@@ -28,5 +28,5 @@ test('controllo aggiornamenti: avviso, cache di un giorno, «non ora», offline'
   const offline = async () => { throw new Error('offline'); };
   assert.equal(await checkForUpdate({ currentVersion: '1.0.0', userData: other, fetchJson: offline }), null);
   const evil = async () => ({ tag_name: 'v9.0.0', html_url: 'https://evil.example/x' });
-  assert.equal((await checkForUpdate({ currentVersion: '1.0.0', userData: other, fetchJson: evil })).url, 'https://github.com/canardu1/scorminator/releases', 'solo link alle release del progetto');
+  assert.equal((await checkForUpdate({ currentVersion: '1.0.0', userData: other, fetchJson: evil })).url, 'https://github.com/canardu1/open-scorm-studio/releases', 'solo link alle release del progetto');
 });

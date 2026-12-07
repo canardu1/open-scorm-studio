@@ -1,10 +1,10 @@
 # Formato del progetto (schema 1)
 
-Un progetto è una cartella con estensione `.rqcourse`. È pensata per essere versionata con git
+Un progetto è una cartella con estensione `.scormstudio`. È pensata per essere versionata con git
 o sincronizzata (Dropbox, iCloud): ogni lezione è un file e il salvataggio scrive solo ciò che cambia.
 
 ```
-mio-corso.rqcourse/
+mio-corso.scormstudio/
   course.json            metadati, lingue, tema, regole SCORM, ordine delle lezioni
   lessons/
     introduzione.json    una lezione per file; il nome è l'id della lezione

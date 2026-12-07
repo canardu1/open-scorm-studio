@@ -1,18 +1,18 @@
-# Guida di RQ Studio
+# Guida di Open SCORM Studio
 
-RQ Studio crea corsi e-learning a blocchi e li esporta in SCORM 1.2, SCORM 2004 o HTML.
-Un corso è una cartella `.rqcourse` sul tuo computer: puoi copiarla, metterla in un cloud o in git.
+Open SCORM Studio crea corsi e-learning a blocchi e li esporta in SCORM 1.2, SCORM 2004 o HTML.
+Un corso è una cartella `.scormstudio` sul tuo computer: puoi copiarla, metterla in un cloud o in git.
 L'editor è in italiano e in inglese (*Vista → Lingua dell'interfaccia*). [English](guide.md)
 
 ## Installazione
 
-1. Scarica `RQ-Studio-<versione>-universal.dmg` dalla pagina
-   [Releases](https://github.com/canardu1/scorminator/releases) (va bene per Mac Apple Silicon e Intel).
-2. Apri il file .dmg e trascina RQ Studio nella cartella Applicazioni.
+1. Scarica `Open-SCORM-Studio-<versione>-universal.dmg` dalla pagina
+   [Releases](https://github.com/canardu1/open-scorm-studio/releases) (va bene per Mac Apple Silicon e Intel).
+2. Apri il file .dmg e trascina Open SCORM Studio nella cartella Applicazioni.
 3. **Primo avvio.** L'app non è firmata con un certificato Apple, quindi macOS la blocca la prima volta
    («Apple non può verificare…»). Chiudi l'avviso, poi apri *Impostazioni di Sistema → Privacy e sicurezza*,
-   scorri in fondo e scegli **Apri comunque** accanto a RQ Studio. Serve una volta sola.
-   In alternativa, dal Terminale: `xattr -dr com.apple.quarantine "/Applications/RQ Studio.app"`.
+   scorri in fondo e scegli **Apri comunque** accanto a Open SCORM Studio. Serve una volta sola.
+   In alternativa, dal Terminale: `xattr -dr com.apple.quarantine "/Applications/Open SCORM Studio.app"`.
 4. Quando esce una nuova versione, l'app lo segnala all'avvio con un link per scaricarla.
    Per aggiornare basta sostituire l'app (e ripetere il passo 3): i corsi non cambiano.
 
@@ -39,7 +39,7 @@ L'editor è in italiano e in inglese (*Vista → Lingua dell'interfaccia*). [Eng
 | Accordion, Tab, Flashcard | Contenuti da aprire o girare; possono richiedere di aprirli tutti |
 | Quiz | Risposta singola, multipla o vero/falso, con feedback e tentativi |
 | Verifica finale | Archivio di domande, estrazione casuale, soglia, tentativi, «ripeti solo le sbagliate» |
-| HTML libero | Codice tuo in un riquadro isolato; `RQ.complete()` e `RQ.score(0..1)` per l'LMS |
+| HTML libero | Codice tuo in un riquadro isolato; `OSS.complete()` e `OSS.score(0..1)` per l'LMS |
 
 Le domande della verifica finale si possono importare da CSV (**Importa da CSV…**): il modello è
 `docs/domande-esempio.csv` (colonne `domanda; tipo; corrette; risposte…`).

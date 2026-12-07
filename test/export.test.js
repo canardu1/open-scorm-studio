@@ -52,7 +52,7 @@ for (const [target, version] of [['scorm12', '1.2'], ['scorm2004', '2004']]) {
     assert.ok(data.lessons.every((l) => l.blocks.every((b) => !('label' in b))), "le etichette interne dell'editor non finiscono nel pacchetto");
 
     const theme = unzipText(out, 'theme.css');
-    assert.match(theme, /--rq-primary: #ffb320;/);
+    assert.match(theme, /--oss-primary: #ffb320;/);
     assert.match(theme, /CSS personalizzato del corso di esempio/);
     for (const name of ['player.html', 'player.css', 'player.js']) {
       assert.match(unzipText(out, name), /Output Exception|RUNTIME-LICENSE/, `${name}: nota di licenza mancante`);

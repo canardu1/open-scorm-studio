@@ -1,18 +1,18 @@
-# RQ Studio user guide
+# Open SCORM Studio user guide
 
-RQ Studio builds block-based e-learning courses and exports them to SCORM 1.2, SCORM 2004 or HTML.
-A course is a `.rqcourse` folder on your computer: you can copy it, put it in a cloud drive or in git.
+Open SCORM Studio builds block-based e-learning courses and exports them to SCORM 1.2, SCORM 2004 or HTML.
+A course is a `.scormstudio` folder on your computer: you can copy it, put it in a cloud drive or in git.
 The editor speaks English and Italian (*View → Interface Language*). [Italiano](guida.md)
 
 ## Installation
 
-1. Download `RQ-Studio-<version>-universal.dmg` from the
-   [Releases](https://github.com/canardu1/scorminator/releases) page (works on Apple Silicon and Intel Macs).
-2. Open the .dmg and drag RQ Studio to the Applications folder.
+1. Download `Open-SCORM-Studio-<version>-universal.dmg` from the
+   [Releases](https://github.com/canardu1/open-scorm-studio/releases) page (works on Apple Silicon and Intel Macs).
+2. Open the .dmg and drag Open SCORM Studio to the Applications folder.
 3. **First launch.** The app is not signed with an Apple certificate, so macOS blocks it the first time
    (“Apple could not verify…”). Close the warning, open *System Settings → Privacy & Security*,
-   scroll down and click **Open Anyway** next to RQ Studio. You only need to do this once.
-   Alternatively, in Terminal: `xattr -dr com.apple.quarantine "/Applications/RQ Studio.app"`.
+   scroll down and click **Open Anyway** next to Open SCORM Studio. You only need to do this once.
+   Alternatively, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Open SCORM Studio.app"`.
 4. When a new version comes out, the app shows a notice at startup with a download link.
    To update, replace the app (and repeat step 3): your courses are not affected.
 
@@ -39,7 +39,7 @@ The editor speaks English and Italian (*View → Interface Language*). [Italiano
 | Accordion, Tabs, Flashcards | Content to open or flip; can require opening all of it |
 | Quiz | Single answer, multiple answers or true/false, with feedback and attempts |
 | Final test | Question bank, random draw, pass threshold, attempts, “retry only the wrong answers” |
-| Custom HTML | Your own code in an isolated frame; `RQ.complete()` and `RQ.score(0..1)` report to the LMS |
+| Custom HTML | Your own code in an isolated frame; `OSS.complete()` and `OSS.score(0..1)` report to the LMS |
 
 Final test questions can be imported from CSV (**Import from CSV…**): see the template
 [docs/domande-esempio.csv](domande-esempio.csv) (columns `question; type; correct; answers…`, type is
@@ -83,4 +83,4 @@ after how many idle minutes time stops counting, and how lessons unlock.
 - YouTube and Vimeo do not allow preventing skipping ahead; in the HTML export opened by double-click
   YouTube may not play (inside an LMS it works).
 - macOS only for now. Windows and Linux are on the
-  [roadmap](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap).
+  [roadmap](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap).

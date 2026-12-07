@@ -37,13 +37,13 @@ function embed(container, block, ctx, parsed) {
       else if (data.event === 'ended' || data.event === 'finish') ended();
     });
   }
-  container.appendChild(h('div', { class: 'rq-video-frame' }, iframe));
+  container.appendChild(h('div', { class: 'oss-video-frame' }, iframe));
 }
 
 export function render(container, block, ctx) {
-  const root = h('div', { class: 'rq-video' });
+  const root = h('div', { class: 'oss-video' });
   const title = ctx.t(block.title);
-  if (title) root.appendChild(h('div', { class: 'rq-media-title', text: title }));
+  if (title) root.appendChild(h('div', { class: 'oss-media-title', text: title }));
   if (block.source === 'file') {
     const video = h('video', { controls: true, playsinline: true, preload: 'metadata', src: ctx.t(block.src) || null, poster: block.poster || null });
     // Una traccia per ogni lingua che ha i sottotitoli; attiva quella della lingua del corso.
@@ -52,12 +52,12 @@ export function render(container, block, ctx) {
       video.appendChild(h('track', { kind: 'subtitles', src: file, srclang: lang, label: ctx.languageName ? ctx.languageName(lang) : lang.toUpperCase(), default: lang === ctx.lang }));
     }
     trackMediaElement(video, ctx, { requireFull: block.requireFull });
-    root.appendChild(h('div', { class: 'rq-video-frame' }, video));
+    root.appendChild(h('div', { class: 'oss-video-frame' }, video));
   } else {
     const parsed = parseVideoUrl(ctx.t(block.url));
     if (parsed) embed(root, block, ctx, parsed);
-    else root.appendChild(h('div', { class: 'rq-media-note', text: ctx.ui('videoMissing') }));
+    else root.appendChild(h('div', { class: 'oss-media-note', text: ctx.ui('videoMissing') }));
   }
-  if (block.requireFull) root.appendChild(h('div', { class: 'rq-media-note', text: ctx.ui('watchToEnd') }));
+  if (block.requireFull) root.appendChild(h('div', { class: 'oss-media-note', text: ctx.ui('watchToEnd') }));
   container.appendChild(root);
 }

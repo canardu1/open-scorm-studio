@@ -154,35 +154,35 @@ export function buildThemeCss(inputTheme, extraCss = '', { fontBase = 'fonts/' }
   const { primary, accent, background, surface, text } = theme.colors;
   const radius = RADIUS_VALUES[theme.radius].value;
   const vars = {
-    '--rq-primary': primary,
-    '--rq-on-primary': bestTextOn(primary),
-    '--rq-accent': accent,
-    '--rq-on-accent': bestTextOn(accent),
-    '--rq-bg': background,
-    '--rq-surface': surface,
-    '--rq-surface-strong': mixColors(surface, text, 0.92),
-    '--rq-recessed': mixColors(background, surface, 0.62),
-    '--rq-text': text,
-    '--rq-muted': mixColors(text, background, 0.62),
-    '--rq-line': rgba(text, 0.16),
-    '--rq-primary-soft': rgba(primary, 0.12),
-    '--rq-accent-soft': rgba(accent, 0.12),
-    '--rq-success': '#3fb760',
-    '--rq-success-soft': 'rgba(63, 183, 96, 0.14)',
-    '--rq-danger': '#df4b55',
-    '--rq-danger-soft': 'rgba(223, 75, 85, 0.14)',
-    '--rq-font': FONT_STACKS[theme.font].stack,
-    '--rq-heading-font': heading.stack || FONT_STACKS[theme.font].stack,
-    '--rq-heading-weight': String(heading.weight),
-    '--rq-radius': Math.min(radius, 28) + 'px',
-    '--rq-radius-small': (radius >= 999 ? 999 : Math.max(6, radius - 4)) + 'px'
+    '--oss-primary': primary,
+    '--oss-on-primary': bestTextOn(primary),
+    '--oss-accent': accent,
+    '--oss-on-accent': bestTextOn(accent),
+    '--oss-bg': background,
+    '--oss-surface': surface,
+    '--oss-surface-strong': mixColors(surface, text, 0.92),
+    '--oss-recessed': mixColors(background, surface, 0.62),
+    '--oss-text': text,
+    '--oss-muted': mixColors(text, background, 0.62),
+    '--oss-line': rgba(text, 0.16),
+    '--oss-primary-soft': rgba(primary, 0.12),
+    '--oss-accent-soft': rgba(accent, 0.12),
+    '--oss-success': '#3fb760',
+    '--oss-success-soft': 'rgba(63, 183, 96, 0.14)',
+    '--oss-danger': '#df4b55',
+    '--oss-danger-soft': 'rgba(223, 75, 85, 0.14)',
+    '--oss-font': FONT_STACKS[theme.font].stack,
+    '--oss-heading-font': heading.stack || FONT_STACKS[theme.font].stack,
+    '--oss-heading-weight': String(heading.weight),
+    '--oss-radius': Math.min(radius, 28) + 'px',
+    '--oss-radius-small': (radius >= 999 ? 999 : Math.max(6, radius - 4)) + 'px'
   };
   const body = Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n') +
     `\n  color-scheme: ${luminance(background) < 0.3 ? 'dark' : 'light'};`;
   const custom = [theme.customCss, extraCss].filter((css) => css && css.trim()).join('\n\n');
   const faces = usedEmbeddedFonts(theme).flatMap((font) => font.files.map((f) =>
     `@font-face {\n  font-family: "${font.family}";\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${font.weight};\n  src: url("${fontBase}${f.file}") format("woff2");\n  unicode-range: ${f.range};\n}\n`)).join('');
-  return `/* Tema generato da RQ Studio. Vedi RUNTIME-LICENSE.txt (LICENSE-output-exception). */
+  return `/* Tema generato da Open SCORM Studio. Vedi RUNTIME-LICENSE.txt (LICENSE-output-exception). */
 ${faces}:root {
 ${body}
 }

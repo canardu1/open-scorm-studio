@@ -1,4 +1,4 @@
-# RQ Studio
+# Open SCORM Studio
 
 [English](README.md) · **Italiano**
 
@@ -11,9 +11,9 @@ Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, 
 ## Scaricare
 
 L'app per macOS (Apple Silicon e Intel) e i corsi di esempio sono nella pagina
-[Releases](https://github.com/canardu1/scorminator/releases). L'app non è firmata da Apple: al primo
+[Releases](https://github.com/canardu1/open-scorm-studio/releases). L'app non è firmata da Apple: al primo
 avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque* ([guida](docs/guida.md)). Idee e voti nelle
-[issue della roadmap](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap) (vota con 👍).
+[issue della roadmap](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) (vota con 👍).
 
 ## Cosa fa già
 

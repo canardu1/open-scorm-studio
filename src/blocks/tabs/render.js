@@ -3,9 +3,9 @@ import { withOpened } from '../sections.js';
 
 export function render(container, block, ctx) {
   const items = block.items || [];
-  const root = h('div', { class: 'rq-tabs' });
-  const list = h('div', { class: 'rq-tab-list', role: 'tablist' });
-  const panel = h('div', { class: 'rq-tab-panel', role: 'tabpanel', tabindex: '0' });
+  const root = h('div', { class: 'oss-tabs' });
+  const list = h('div', { class: 'oss-tab-list', role: 'tablist' });
+  const panel = h('div', { class: 'oss-tab-panel', role: 'tabpanel', tabindex: '0' });
   const buttons = [];
   const select = (index, focus = false) => {
     const item = items[index];
@@ -25,7 +25,7 @@ export function render(container, block, ctx) {
       type: 'button',
       role: 'tab',
       id: `${block.id}-tab-${index}`,
-      class: 'rq-tab',
+      class: 'oss-tab',
       'data-item': item.id,
       onclick: () => select(index),
       onkeydown: (e) => {
