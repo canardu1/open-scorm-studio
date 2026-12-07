@@ -46,7 +46,7 @@ Ideas and votes: [roadmap issues](https://github.com/canardu1/open-scorm-studio/
 
 Planned for the next versions. There are no dates yet: the order follows the votes, so give a 👍
 to the [issue](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) of the features you want most.
-New ideas are welcome as issues.
+New ideas are welcome as issues. Game elements have their own roadmap: [gamification](docs/gamification.md).
 
 - [ ] Windows and Linux builds ([#1](https://github.com/canardu1/open-scorm-studio/issues/1))
 - [ ] Automatic subtitles, generated locally with Whisper ([#2](https://github.com/canardu1/open-scorm-studio/issues/2))

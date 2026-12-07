@@ -38,7 +38,7 @@ avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri
 
 Previsto per le prossime versioni. Non ci sono ancora date: l'ordine segue i voti, quindi metti un 👍
 alle [issue](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) delle funzioni che ti servono di più.
-Le idee nuove si propongono aprendo una issue.
+Le idee nuove si propongono aprendo una issue. Gli elementi di gioco hanno una roadmap a parte: [gamification](docs/gamification.it.md).
 
 - [ ] Versioni per Windows e Linux ([#1](https://github.com/canardu1/open-scorm-studio/issues/1))
 - [ ] Sottotitoli generati in automatico, in locale con Whisper ([#2](https://github.com/canardu1/open-scorm-studio/issues/2))
