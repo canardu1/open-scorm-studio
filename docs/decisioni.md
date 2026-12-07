@@ -146,3 +146,17 @@ funziona come prima, senza salvare.
 **Test SCORM integrato.** Una pagina servita da `rq://` installa l'LMS finto e apre il player in un
 iframe dello stesso indirizzo, come fa un LMS; le chiamate arrivano all'editor con `postMessage`.
 Usa i dati del corso come nel pacchetto (regole di sblocco vere), non quelli dell'anteprima.
+
+## Fase 5 — Rilascio
+
+**Niente aggiornamento automatico.** L'app controlla l'ultima release su GitHub (al massimo una volta al
+giorno, nessun dato inviato oltre alla richiesta) e mostra un avviso con il link. Un aggiornamento
+automatico (Squirrel) richiederebbe l'app firmata e un canale di distribuzione in più da mantenere; il
+salto si può fare dopo la 1.0 se servirà.
+
+**Release in bozza.** Il workflow crea la release come bozza: la pubblicazione, che fa partire gli avvisi
+nelle app installate, resta una scelta manuale dopo aver letto la checklist.
+
+**Pacchetti npm solo per lo sviluppo.** Il processo principale usa solo Node ed Electron, il renderer e il
+player sono bundle: l'app impacchettata non contiene `node_modules` (≈ 490 MB l'app universale, quasi tutto
+Electron per le due architetture).

@@ -16,6 +16,7 @@ import { t } from '../shared/i18n.js';
 import { createRecent } from './recent.js';
 import { importMedia } from './media.js';
 import { buildMenu } from './menu.js';
+import { checkForUpdate, dismissUpdate, RELEASES_PAGE } from './updates.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const EDITOR_DIR = path.join(ROOT, 'build', 'editor');
@@ -385,7 +386,8 @@ function registerIpc() {
     const ctx = contextOf(event);
     const names = { scorm12: 'scorm12', scorm2004: 'scorm2004', html: 'html' };
     const title = t(project.course.title, project.course.defaultLanguage);
-    const result = await dialog.showSaveDialog(ctx.win, {
+    // Solo per le prove automatiche (con RQ_SCREENSHOT): esporta senza chiedere dove.
+    const result = process.env.RQ_SCREENSHOT && process.env.RQ_EXPORT_TO ? { filePath: process.env.RQ_EXPORT_TO } : await dialog.showSaveDialog(ctx.win, {
       title: 'Esporta il corso',
       defaultPath: path.join(path.dirname(ctx.dir), `${slugify(title)}-${names[target]}.zip`),
       filters: [{ name: 'Pacchetto ZIP', extensions: ['zip'] }]
@@ -401,10 +403,34 @@ function registerIpc() {
   });
 
   ipcMain.on('shell:reveal', (_event, target) => shell.showItemInFolder(target));
+  ipcMain.handle('update:dismiss', async (_event, version) => dismissUpdate(app.getPath('userData'), String(version)));
+  ipcMain.on('update:open', (_event, url) => {
+    const target = typeof url === 'string' && url.startsWith(RELEASES_PAGE) ? url : RELEASES_PAGE;
+    shell.openExternal(target);
+  });
+
   ipcMain.on('app:ready', (event) => {
     const ctx = contextOf(event);
     if (process.env.RQ_SCREENSHOT) screenshot(ctx);
+    else notifyUpdate(ctx);
   });
+}
+
+/**
+ * Avviso di nuova versione, una volta per finestra. Solo nell'app installata
+ * (o con RQ_UPDATE_CHECK=1 per provarlo); RQ_NO_UPDATE_CHECK=1 lo disattiva.
+ */
+async function notifyUpdate(ctx) {
+  if (ctx.updateChecked || process.env.RQ_NO_UPDATE_CHECK) return;
+  if (!app.isPackaged && !process.env.RQ_UPDATE_CHECK) return;
+  ctx.updateChecked = true;
+  const fetchJson = async (url) => {
+    const response = await net.fetch(url, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'RQ-Studio' } });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  };
+  const update = await checkForUpdate({ currentVersion: app.getVersion(), userData: app.getPath('userData'), fetchJson });
+  if (update && !ctx.win.isDestroyed()) ctx.win.webContents.send('app:update', update);
 }
 
 /** Per lo sviluppo: RQ_OPEN=<cartella> RQ_SCREENSHOT=<png> salva una schermata e chiude l'app. */

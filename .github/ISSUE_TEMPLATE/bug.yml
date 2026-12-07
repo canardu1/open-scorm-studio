@@ -1,0 +1,24 @@
+name: Problema
+description: Qualcosa non funziona nell'app o nel pacchetto esportato.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa succede e cosa ti aspettavi
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Come riprodurlo
+  - type: input
+    id: versione
+    attributes:
+      label: Versione di RQ Studio e di macOS
+    validations:
+      required: true
+  - type: input
+    id: lms
+    attributes:
+      label: LMS e browser (per i problemi del pacchetto)

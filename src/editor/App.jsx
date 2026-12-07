@@ -16,6 +16,7 @@ import { DesignTab } from './components/DesignTab.jsx';
 import { TranslationsTab } from './components/TranslationsTab.jsx';
 import { ExportTab, ExportResult } from './components/ExportTab.jsx';
 import { LmsTest } from './components/LmsTest.jsx';
+import { UpdateNotice } from './components/UpdateNotice.jsx';
 
 const SAVE_DELAY = 700;
 const PREVIEW_DELAY = 600;
@@ -222,6 +223,8 @@ export function App() {
   if (!boot) return null;
   if (!opened) {
     return (
+      <>
+      <UpdateNotice />
       <Welcome
         recent={boot.recent}
         error={error}
@@ -229,7 +232,13 @@ export function App() {
         onOpen={async (dir) => open(await window.rq.openProject(dir))}
         onExample={async () => open(await window.rq.openExample())}
       />
+      </>
     );
   }
-  return <ProjectEditor store={opened.store} windowKey={opened.key} key={opened.dir} />;
+  return (
+    <>
+      <UpdateNotice />
+      <ProjectEditor store={opened.store} windowKey={opened.key} key={opened.dir} />
+    </>
+  );
 }

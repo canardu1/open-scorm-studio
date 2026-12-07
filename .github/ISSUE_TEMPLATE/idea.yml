@@ -1,0 +1,19 @@
+name: Idea o richiesta
+description: Proponi una funzione. Per votare le idee già proposte usa la reazione 👍.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Cosa vorresti fare
+      description: Il problema o il tipo di corso che oggi non riesci a creare.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Come te lo immagini
+  - type: input
+    id: lms
+    attributes:
+      label: LMS usato (se c'entra)

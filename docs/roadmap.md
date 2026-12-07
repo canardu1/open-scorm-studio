@@ -97,15 +97,19 @@ corso e l'export HTML su Safari iOS in modalità aereo.
 
 ## Fase 5 — Rilascio 1.0
 
-- [ ] Build macOS universale (Apple Silicon e Intel)
-- [ ] Firma e notarizzazione con account Apple Developer
-- [ ] Release automatica su GitHub con i tag `v*`
-- [ ] Controllo delle nuove release all'avvio
-- [ ] Roadmap pubblica su GitHub (issue con etichette, voto con le reazioni)
-- [ ] Guida utente e corso di esempio scaricabile
-- [ ] Checklist manuale: Moodle, SCORM Cloud, Chrome, Safari, Firefox, Edge, Safari iOS
+- [x] Build macOS universale (Apple Silicon e Intel): `npm run dist:mac`, electron-builder, icona
+- [ ] Firma e notarizzazione con account Apple Developer: configurate nel workflow, mancano certificato e secret (vedi [rilascio.md](rilascio.md))
+- [x] Release automatica su GitHub con i tag `v*` (in bozza, con i corsi di esempio allegati)
+- [x] Controllo delle nuove release all'avvio (al massimo una volta al giorno, solo un avviso)
+- [x] Roadmap pubblica su GitHub: [issue con l'etichetta `roadmap`](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap), voto con 👍
+- [x] Guida utente ([guida.md](guida.md)) e corso di esempio scaricabile dalla release
+- [ ] Checklist manuale: Moodle, SCORM Cloud, Chrome, Safari, Firefox, Edge, Safari iOS ([checklist-rilascio.md](checklist-rilascio.md))
 
 **Gate 5** — L'app scaricata da GitHub si apre senza avvisi di macOS e la checklist è completa.
+
+Parte automatica superata: l'app universale impacchettata supera la prova dell'interfaccia
+(`RQ_APP=… npm run test:ui`) e l'export dall'app installata produce il pacchetto completo. Restano la
+firma (serve l'account Apple Developer) e la checklist manuale.
 
 ## Dopo la 1.0
 

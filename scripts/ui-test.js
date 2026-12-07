@@ -1,7 +1,8 @@
 /**
  * Gate della fase 2: apre l'editor vero (Electron) su una copia del corso di esempio,
  * lo usa con test/ui/editor-flow.js, poi controlla i file salvati su disco e li esporta.
- * Uso: npm run test:ui
+ * Uso: npm run test:ui            (sorgenti)
+ *      RQ_APP=<eseguibile> npm run test:ui   (app impacchettata, es. dist/mac-universal/RQ Studio.app/Contents/MacOS/RQ Studio)
  */
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -25,7 +26,9 @@ const env = { ...process.env, RQ_OPEN: dir, RQ_SCREENSHOT: shot, RQ_SCRIPT: path
 delete env.ELECTRON_RUN_AS_NODE;
 const electron = path.join(root, 'node_modules', '.bin', 'electron');
 await new Promise((resolve, reject) => {
-  const child = spawn(electron, ['.'], { cwd: root, env, stdio: ['ignore', 'ignore', 'pipe'] });
+  const child = process.env.RQ_APP
+    ? spawn(process.env.RQ_APP, [], { cwd: work, env, stdio: ['ignore', 'ignore', 'pipe'] })
+    : spawn(electron, ['.'], { cwd: root, env, stdio: ['ignore', 'ignore', 'pipe'] });
   const timer = setTimeout(() => { child.kill(); reject(new Error('Electron non ha finito entro 60 secondi')); }, 60000);
   child.on('exit', () => { clearTimeout(timer); resolve(); });
 });

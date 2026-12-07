@@ -24,6 +24,13 @@ contextBridge.exposeInMainWorld('rq', {
     ipcRenderer.on('app:open', listener);
     return () => ipcRenderer.removeListener('app:open', listener);
   },
+  dismissUpdate: (version) => ipcRenderer.invoke('update:dismiss', version),
+  openRelease: (url) => ipcRenderer.send('update:open', url),
+  onUpdate: (fn) => {
+    const listener = (_event, update) => fn(update);
+    ipcRenderer.on('app:update', listener);
+    return () => ipcRenderer.removeListener('app:update', listener);
+  },
   onCommand: (fn) => {
     const listener = (_event, command) => fn(command);
     ipcRenderer.on('app:command', listener);

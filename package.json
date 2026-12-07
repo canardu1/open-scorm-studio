@@ -1,7 +1,7 @@
 {
   "name": "scorminator",
   "productName": "RQ Studio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Editor desktop open source per corsi SCORM a blocchi",
   "type": "module",
@@ -14,17 +14,17 @@
     "start": "npm run build && env -u ELECTRON_RUN_AS_NODE electron .",
     "export:example": "node scripts/export-example.js",
     "test": "node scripts/build-player.js && node --test \"test/**/*.test.js\"",
-    "test:ui": "npm run build && node scripts/ui-test.js"
+    "test:ui": "npm run build && node scripts/ui-test.js",
+    "dist:mac": "npm run build && electron-builder --mac --universal --publish never"
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "devDependencies": {
     "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
-    "jsdom": "^31.0.1"
-  },
-  "dependencies": {
+    "jsdom": "^31.0.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/archivo-black": "^5.3.1",
     "@tiptap/core": "^3.35.2",
@@ -33,5 +33,73 @@
     "@tiptap/starter-kit": "^3.35.2",
     "preact": "^11.3.0"
   },
-  "main": "src/app/main.js"
+  "dependencies": {},
+  "main": "src/app/main.js",
+  "homepage": "https://github.com/canardu1/scorminator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/canardu1/scorminator.git"
+  },
+  "build": {
+    "appId": "io.github.canardu1.rqstudio",
+    "productName": "RQ Studio",
+    "copyright": "Copyright © 2026 canardu1",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "package.json",
+      "src/app/**",
+      "src/core/**",
+      "src/export/**",
+      "src/shared/**",
+      "src/blocks/**/definition.js",
+      "src/blocks/definitions.js",
+      "src/blocks/schema.js",
+      "src/blocks/sections.js",
+      "src/fake-lms/**",
+      "build/editor/**",
+      "build/player/**",
+      "examples/**",
+      "LICENSE",
+      "LICENSE-output-exception",
+      "!**/*.jsx"
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build-resources/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build-resources/entitlements.mac.plist",
+      "entitlementsInherit": "build-resources/entitlements.mac.plist",
+      "notarize": false
+    },
+    "dmg": {
+      "title": "RQ Studio ${version}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "canardu1",
+        "repo": "scorminator",
+        "releaseType": "draft"
+      }
+    ]
+  }
 }

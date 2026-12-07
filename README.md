@@ -3,9 +3,14 @@
 Editor desktop open source (GPLv3) per creare corsi SCORM a blocchi, nativo per Mac.
 Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, niente cloud obbligatorio.
 
-> Stato: **fase 4 di 5 completata**: editor desktop (Electron) con anteprima del player, undici
-> blocchi con verifica finale, traduzioni con CSV, temi con font incorporati, test SCORM integrato,
-> export SCORM 1.2, 2004 e HTML con progressi salvati nel browser. Vedi [docs/roadmap.md](docs/roadmap.md).
+> Stato: **1.0 pronta**: manca solo la firma Apple dell'app e la checklist manuale sugli LMS
+> ([roadmap](docs/roadmap.md)). Guida per chi crea i corsi: [docs/guida.md](docs/guida.md).
+
+## Scaricare
+
+L'app per macOS (Apple Silicon e Intel) e i corsi di esempio sono nella pagina
+[Releases](https://github.com/canardu1/scorminator/releases). Idee e voti nelle
+[issue della roadmap](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap) (vota con 👍).
 
 ## Cosa fa già
 
@@ -17,7 +22,10 @@ Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, 
 - Verifica finale con estrazione casuale, soglia, tentativi, ripetizione delle sole domande sbagliate
   e import delle domande da CSV
 - Più lingue in un solo pacchetto, con scelta della lingua e cambio senza perdere i progressi
-- Export SCORM 1.2, SCORM 2004 (4a edizione) e HTML
+- Scheda Traduzioni con le lingue affiancate, testi da tradurre segnalati, CSV per i traduttori, sottotitoli per lingua
+- Scheda Design: temi, colori, font incorporati, logo, CSS del corso e dei singoli blocchi
+- Export SCORM 1.2, SCORM 2004 (4a edizione) e HTML (progressi salvati nel browser, funziona offline)
+- Test SCORM integrato nell'app, con le chiamate all'LMS in tempo reale
 - Controllo di cosa va all'LMS: completamento, punteggio pesato, soglia, failed oppure incomplete, `cmi.interactions`
 - Tempo attivo e tempo minimo per lezione
 - Stato compresso che resta nei 4.096 caratteri di SCORM 1.2
@@ -33,6 +41,7 @@ npm start                # crea editor e player e apre l'app
 npm test                 # crea il player e lancia tutti i test (compreso il player in un browser simulato)
 npm run export:example   # esporta il corso di esempio in out/ (SCORM 1.2, 2004, HTML)
 npm run test:ui          # apre l'app vera, la usa con uno script e controlla i file salvati
+npm run dist:mac         # crea l'app per macOS in dist/ (vedi docs/rilascio.md)
 ```
 
 | Cartella | Contenuto |
