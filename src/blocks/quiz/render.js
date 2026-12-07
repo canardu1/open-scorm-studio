@@ -18,7 +18,7 @@ function shuffled(list, seed) {
 }
 
 export function render(container, block, ctx) {
-  const root = h('div', { class: `rq-quiz rq-quiz--${block.variant}` });
+  const root = h('div', { class: `rq-quiz rq-quiz--${block.variant} rq-quiz-layout--${block.layout || 'grid'}` });
   container.appendChild(root);
   const multiple = block.variant === 'multiple';
   const answers = block.shuffle ? shuffled(block.answers, block.id) : block.answers;

@@ -69,6 +69,12 @@ export function PropField({ name, spec, value, ctx, onChange }) {
           <input type="text" value={translated || ''} placeholder={ctx.placeholder(value, '')} onInput={(e) => set(e.currentTarget.value)} />
         </Field>
       );
+    case 'code':
+      return (
+        <Field label={label} hint={spec.hint}>
+          <textarea class="code" rows={6} spellcheck={false} value={value || ''} onInput={(e) => set(e.currentTarget.value)} />
+        </Field>
+      );
     case 'media':
       return (
         <Field label={label}>

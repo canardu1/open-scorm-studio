@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "id": "verifica",
+  "title": {
+    "it": "Verifica finale",
+    "en": "Final test"
+  },
+  "minTimeSeconds": 0,
+  "unlock": "after-previous",
+  "blocks": [
+    {
+      "id": "b-verifica",
+      "type": "final-test",
+      "label": "",
+      "cssClass": "",
+      "intro": {
+        "it": "<p>Estraiamo 4 domande su 5. Serve il 75%.</p>",
+        "en": "<p>4 questions out of 5 are drawn. You need 75%.</p>"
+      },
+      "questions": [
+        {
+          "id": "q-ce",
+          "variant": "single",
+          "question": {
+            "it": "<p>Quale marcatura deve avere un DPI?</p>",
+            "en": "<p>Which marking must PPE carry?</p>"
+          },
+          "answers": [
+            {
+              "id": "a-ce",
+              "text": {
+                "it": "CE",
+                "en": "CE"
+              },
+              "correct": true
+            },
+            {
+              "id": "a-iso",
+              "text": {
+                "it": "ISO 9001",
+                "en": "ISO 9001"
+              },
+              "correct": false
+            },
+            {
+              "id": "a-nessuna",
+              "text": {
+                "it": "Nessuna",
+                "en": "None"
+              },
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q-segnala",
+          "variant": "truefalse",
+          "question": {
+            "it": "<p>Un DPI danneggiato va segnalato subito.</p>",
+            "en": "<p>Damaged PPE must be reported immediately.</p>"
+          },
+          "answers": [
+            {
+              "id": "true",
+              "text": {
+                "it": "Vero",
+                "en": "True"
+              },
+              "correct": true
+            },
+            {
+              "id": "false",
+              "text": {
+                "it": "Falso",
+                "en": "False"
+              },
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q-chi",
+          "variant": "single",
+          "question": {
+            "it": "<p>Chi fornisce i DPI?</p>",
+            "en": "<p>Who provides PPE?</p>"
+          },
+          "answers": [
+            {
+              "id": "a-datore",
+              "text": {
+                "it": "Il datore di lavoro",
+                "en": "The employer"
+              },
+              "correct": true
+            },
+            {
+              "id": "a-lavoratore",
+              "text": {
+                "it": "Il lavoratore",
+                "en": "The worker"
+              },
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q-quali",
+          "variant": "multiple",
+          "question": {
+            "it": "<p>Quali proteggono l'udito?</p>",
+            "en": "<p>Which protect hearing?</p>"
+          },
+          "answers": [
+            {
+              "id": "a-cuffie",
+              "text": {
+                "it": "Cuffie",
+                "en": "Earmuffs"
+              },
+              "correct": true
+            },
+            {
+              "id": "a-tappi",
+              "text": {
+                "it": "Tappi",
+                "en": "Earplugs"
+              },
+              "correct": true
+            },
+            {
+              "id": "a-occhiali",
+              "text": {
+                "it": "Occhiali",
+                "en": "Goggles"
+              },
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q-prestito",
+          "variant": "truefalse",
+          "question": {
+            "it": "<p>I DPI si possono prestare ai colleghi.</p>",
+            "en": "<p>PPE can be lent to colleagues.</p>"
+          },
+          "answers": [
+            {
+              "id": "true",
+              "text": {
+                "it": "Vero",
+                "en": "True"
+              },
+              "correct": false
+            },
+            {
+              "id": "false",
+              "text": {
+                "it": "Falso",
+                "en": "False"
+              },
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "drawCount": 4,
+      "shuffleQuestions": true,
+      "passThreshold": 75,
+      "attempts": 3,
+      "retryWrongOnly": true,
+      "showCorrect": true,
+      "weight": 1
+    }
+  ]
+}

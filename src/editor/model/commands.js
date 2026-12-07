@@ -162,29 +162,58 @@ export function setBlockValue(project, blockId, path, value, { lang } = {}) {
   });
 }
 
-export function addListItem(project, blockId, listName, { lang } = {}) {
+/** Specifica di una lista, anche annidata: ['questions', 2, 'answers']. */
+function listSpec(def, path) {
+  let props = def.props;
+  let spec = null;
+  for (const segment of path) {
+    if (typeof segment === 'number') continue;
+    spec = props?.[segment];
+    props = spec?.item;
+  }
+  return spec?.kind === 'list' ? spec : null;
+}
+
+function getPath(target, path) {
+  return path.reduce((value, key) => (value == null ? value : value[key]), target);
+}
+
+/** Modifica una lista del blocco (anche annidata) e rinormalizza il blocco. */
+function withList(project, blockId, listPath, fn) {
   const found = findBlock(project, blockId);
   if (!found) return project;
+  const path = Array.isArray(listPath) ? listPath : [listPath];
   const def = blockDefinitions.get(found.block.type);
-  const spec = def.props[listName];
+  const spec = listSpec(def, path);
+  if (!spec) return project;
   const block = clone(found.block);
-  block[listName] = (block[listName] || []).concat(createItem(spec, lang || project.course.defaultLanguage));
+  setPath(block, path, fn((getPath(block, path) || []).slice(), spec));
+  if (def?.normalize) def.normalize(block, { lang: project.course.defaultLanguage });
   return withBlocks(project, found.lesson.id, (blocks) => {
     blocks[found.index] = block;
     return blocks;
   });
 }
 
-export function removeListItem(project, blockId, listName, itemIndex) {
-  const found = findBlock(project, blockId);
-  if (!found) return project;
-  const block = clone(found.block);
-  block[listName] = (block[listName] || []).filter((_item, i) => i !== itemIndex);
-  const def = blockDefinitions.get(block.type);
-  if (def?.normalize) def.normalize(block, { lang: project.course.defaultLanguage });
-  return withBlocks(project, found.lesson.id, (blocks) => {
-    blocks[found.index] = block;
-    return blocks;
+export function addListItem(project, blockId, listPath, { lang, seed } = {}) {
+  return withList(project, blockId, listPath, (list, spec) => list.concat(createItem(spec, lang || project.course.defaultLanguage, seed)));
+}
+
+/** Aggiunge più elementi in un solo passo (es. domande importate da CSV). */
+export function appendListItems(project, blockId, listPath, seeds, { lang } = {}) {
+  return withList(project, blockId, listPath, (list, spec) => list.concat(seeds.map((seed) => createItem(spec, lang || project.course.defaultLanguage, seed))));
+}
+
+export function removeListItem(project, blockId, listPath, itemIndex) {
+  return withList(project, blockId, listPath, (list) => list.filter((_item, i) => i !== itemIndex));
+}
+
+export function moveListItem(project, blockId, listPath, from, to) {
+  return withList(project, blockId, listPath, (list) => {
+    if (from < 0 || from >= list.length || to < 0 || to >= list.length) return list;
+    const [item] = list.splice(from, 1);
+    list.splice(to, 0, item);
+    return list;
   });
 }
 

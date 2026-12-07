@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "dpi",
   "title": {
     "it": "DPI e rischi specifici",
@@ -74,7 +74,8 @@
       "attempts": 2,
       "completeWhen": "answered",
       "weight": 1,
-      "shuffle": false
+      "shuffle": false,
+      "layout": "grid"
     },
     {
       "id": "b-dpi-vf",
@@ -115,7 +116,8 @@
       "attempts": 1,
       "completeWhen": "answered",
       "weight": 1,
-      "shuffle": false
+      "shuffle": false,
+      "layout": "grid"
     }
   ]
 }

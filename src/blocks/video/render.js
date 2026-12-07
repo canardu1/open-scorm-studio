@@ -1,0 +1,58 @@
+import { h } from '../../player/dom.js';
+import { trackMediaElement, listenToFrame } from '../../player/media.js';
+import { parseVideoUrl, embedUrl } from './definition.js';
+
+function embed(container, block, ctx, parsed) {
+  const iframe = h('iframe', {
+    src: embedUrl(parsed, { lang: ctx.lang }),
+    title: ctx.t(block.title) || 'Video',
+    allow: 'autoplay; fullscreen; picture-in-picture; encrypted-media',
+    allowfullscreen: true,
+    referrerpolicy: 'strict-origin-when-cross-origin'
+  });
+  const playing = (value) => ctx.timer?.setMediaPlaying?.(value);
+  const ended = () => {
+    playing(false);
+    ctx.update({ ended: true });
+  };
+  const send = (message) => iframe.contentWindow?.postMessage(typeof message === 'string' ? message : JSON.stringify(message), '*');
+  if (parsed.provider === 'youtube') {
+    // API di YouTube via postMessage: «listening» attiva gli eventi del player.
+    iframe.addEventListener('load', () => {
+      send({ event: 'listening', id: block.id, channel: 'widget' });
+      send({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: block.id, channel: 'widget' });
+    });
+    listenToFrame(iframe, (data) => {
+      const state = data.event === 'onStateChange' ? data.info : data.event === 'infoDelivery' ? data.info?.playerState : undefined;
+      if (state === 1) playing(true);
+      else if (state === 2) playing(false);
+      else if (state === 0) ended();
+    });
+  } else {
+    // API di Vimeo via postMessage: al «ready» ci si iscrive agli eventi.
+    listenToFrame(iframe, (data) => {
+      if (data.event === 'ready') for (const value of ['play', 'pause', 'ended']) send({ method: 'addEventListener', value });
+      else if (data.event === 'play') playing(true);
+      else if (data.event === 'pause') playing(false);
+      else if (data.event === 'ended' || data.event === 'finish') ended();
+    });
+  }
+  container.appendChild(h('div', { class: 'rq-video-frame' }, iframe));
+}
+
+export function render(container, block, ctx) {
+  const root = h('div', { class: 'rq-video' });
+  const title = ctx.t(block.title);
+  if (title) root.appendChild(h('div', { class: 'rq-media-title', text: title }));
+  if (block.source === 'file') {
+    const video = h('video', { controls: true, playsinline: true, preload: 'metadata', src: ctx.t(block.src) || null, poster: block.poster || null });
+    trackMediaElement(video, ctx, { requireFull: block.requireFull });
+    root.appendChild(h('div', { class: 'rq-video-frame' }, video));
+  } else {
+    const parsed = parseVideoUrl(ctx.t(block.url));
+    if (parsed) embed(root, block, ctx, parsed);
+    else root.appendChild(h('div', { class: 'rq-media-note', text: ctx.ui('videoMissing') }));
+  }
+  if (block.requireFull) root.appendChild(h('div', { class: 'rq-media-note', text: ctx.ui('watchToEnd') }));
+  container.appendChild(root);
+}

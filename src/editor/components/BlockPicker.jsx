@@ -18,10 +18,10 @@ export function BlockPicker({ onPick, onClose }) {
           </button>
         ))}
         {upcomingBlocks.map((b) => (
-          <div class="picker-tile is-disabled" title="In arrivo nella fase 3" aria-disabled="true">
+          <div class="picker-tile is-disabled" title="In arrivo" aria-disabled="true">
             <span class="picker-name">{b.label}</span>
             <span class="picker-desc">{b.description}</span>
-            <span class="picker-soon">Fase 3</span>
+            <span class="picker-soon">{b.phase || 'In arrivo'}</span>
           </div>
         ))}
       </div>

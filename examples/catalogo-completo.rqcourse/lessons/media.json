@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "id": "media",
+  "title": {
+    "it": "Video, audio e avvisi",
+    "en": "Video, audio and notices"
+  },
+  "minTimeSeconds": 0,
+  "unlock": "free",
+  "blocks": [
+    {
+      "id": "b-media-testo",
+      "type": "text",
+      "label": "",
+      "cssClass": "",
+      "html": {
+        "it": "<h2>Contenuti multimediali</h2><p>Il video va visto fino alla fine; l'audio ha la trascrizione.</p>",
+        "en": "<h2>Media content</h2><p>The video must be watched to the end; the audio has a transcript.</p>"
+      },
+      "layout": "standard"
+    },
+    {
+      "id": "b-media-video",
+      "type": "video",
+      "label": "",
+      "cssClass": "",
+      "source": "file",
+      "src": {
+        "it": "media/clip.mp4",
+        "en": "media/clip.mp4"
+      },
+      "url": {
+        "it": ""
+      },
+      "poster": "media/copertina.jpg",
+      "title": {
+        "it": "Clip di prova",
+        "en": "Test clip"
+      },
+      "requireFull": true
+    },
+    {
+      "id": "b-media-youtube",
+      "type": "video",
+      "label": "",
+      "cssClass": "",
+      "source": "youtube",
+      "src": {
+        "it": ""
+      },
+      "url": {
+        "it": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        "en": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      },
+      "poster": "",
+      "title": {
+        "it": "Video da YouTube",
+        "en": "Video from YouTube"
+      },
+      "requireFull": false
+    },
+    {
+      "id": "b-media-audio",
+      "type": "audio",
+      "label": "",
+      "cssClass": "",
+      "src": {
+        "it": "media/suono.mp3",
+        "en": "media/suono.mp3"
+      },
+      "title": {
+        "it": "Segnale acustico",
+        "en": "Audio signal"
+      },
+      "transcript": {
+        "it": "<p>Un tono a 440 Hz per quattro secondi.</p>",
+        "en": "<p>A 440 Hz tone for four seconds.</p>"
+      },
+      "requireFull": false
+    },
+    {
+      "id": "b-media-avviso",
+      "type": "callout",
+      "label": "",
+      "cssClass": "",
+      "kind": "warning",
+      "title": {
+        "it": "Attenzione",
+        "en": "Warning"
+      },
+      "html": {
+        "it": "<p>Nei luoghi di lavoro rumorosi si usano i dispositivi di protezione dell'udito.</p>",
+        "en": "<p>Hearing protection is required in noisy workplaces.</p>"
+      }
+    },
+    {
+      "id": "b-media-nota",
+      "type": "callout",
+      "label": "",
+      "cssClass": "",
+      "kind": "tip",
+      "title": {
+        "it": "",
+        "en": ""
+      },
+      "html": {
+        "it": "<p>Puoi riascoltare l'audio quando vuoi.</p>",
+        "en": "<p>You can replay the audio at any time.</p>"
+      }
+    }
+  ]
+}

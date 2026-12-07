@@ -12,6 +12,14 @@
 import text from './text/definition.js';
 import image from './image/definition.js';
 import quiz from './quiz/definition.js';
+import video from './video/definition.js';
+import audio from './audio/definition.js';
+import callout from './callout/definition.js';
+import accordion from './accordion/definition.js';
+import tabs from './tabs/definition.js';
+import flashcards from './flashcards/definition.js';
+import finalTest from './final-test/definition.js';
+import html from './html/definition.js';
 
 const REQUIRED = ['type', 'label', 'props', 'isComplete'];
 
@@ -21,6 +29,7 @@ export function createRegistry(definitions) {
     for (const key of REQUIRED) {
       if (!(key in def)) throw new Error(`Blocco "${def.type || '?'}": manca "${key}"`);
     }
+    if (def.finalTest && typeof def.isPassed !== 'function') throw new Error(`Blocco "${def.type}": la verifica finale deve avere isPassed()`);
     if (def.scored && typeof def.score !== 'function') throw new Error(`Blocco "${def.type}": i blocchi valutati devono avere score()`);
     if (map.has(def.type)) throw new Error(`Blocco "${def.type}" registrato due volte`);
     map.set(def.type, def);
@@ -38,4 +47,4 @@ export function createRegistry(definitions) {
   };
 }
 
-export const blockDefinitions = createRegistry([text, image, quiz]);
+export const blockDefinitions = createRegistry([text, image, video, audio, callout, accordion, tabs, flashcards, quiz, finalTest, html]);

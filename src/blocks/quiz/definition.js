@@ -62,7 +62,14 @@ export default {
     },
     /** Peso nella media pesata del corso */
     weight: { kind: 'number', min: 0, max: 100, default: 1, label: 'Peso nel punteggio' },
-    shuffle: { kind: 'boolean', default: false, label: 'Mescola le risposte' }
+    shuffle: { kind: 'boolean', default: false, label: 'Mescola le risposte' },
+    layout: {
+      kind: 'enum',
+      label: 'Layout',
+      values: ['grid', 'list', 'card'],
+      options: { grid: 'Risposte a griglia', list: 'Risposte in elenco', card: 'Card evidenziata' },
+      default: 'grid'
+    }
   },
 
   /**

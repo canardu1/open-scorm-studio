@@ -48,24 +48,49 @@ const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
   '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.vtt': 'text/vtt',
-  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4'
+  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.m4v': 'video/mp4', '.webm': 'video/webm', '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg', '.aac': 'audio/aac', '.csv': 'text/csv'
 };
 
 function text(body, type, status = 200) {
   return new Response(body, { status, headers: { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' } });
 }
 
-async function file(full) {
+async function file(full, request) {
   if (!full) return text('Non trovato', 'text/plain', 404);
+  let stat;
   try {
-    await fs.access(full);
+    stat = await fs.stat(full);
   } catch {
     return text('Non trovato', 'text/plain', 404);
+  }
+  const type = MIME[path.extname(full).toLowerCase()] || 'application/octet-stream';
+  // Audio e video chiedono parti del file (Range): senza, nell'anteprima non si può spostare la riproduzione.
+  const range = request?.headers.get('range')?.match(/^bytes=(\d*)-(\d*)$/);
+  if (range && stat.size > 0) {
+    let start = range[1] === '' ? Math.max(0, stat.size - Number(range[2])) : Number(range[1]);
+    let end = range[1] !== '' && range[2] !== '' ? Number(range[2]) : stat.size - 1;
+    end = Math.min(end, stat.size - 1, start + 8 * 1024 * 1024 - 1);
+    if (start > end || start >= stat.size) {
+      return new Response(null, { status: 416, headers: { 'content-range': `bytes */${stat.size}` } });
+    }
+    const handle = await fs.open(full, 'r');
+    try {
+      const buffer = Buffer.alloc(end - start + 1);
+      await handle.read(buffer, 0, buffer.length, start);
+      return new Response(buffer, {
+        status: 206,
+        headers: { 'content-type': type, 'content-range': `bytes ${start}-${end}/${stat.size}`, 'accept-ranges': 'bytes', 'content-length': String(buffer.length), 'cache-control': 'no-store' }
+      });
+    } finally {
+      await handle.close();
+    }
   }
   const response = await net.fetch(pathToFileURL(full).toString());
   const headers = new Headers(response.headers);
   headers.set('content-type', MIME[path.extname(full).toLowerCase()] || headers.get('content-type') || 'application/octet-stream');
   headers.set('cache-control', 'no-store');
+  headers.set('accept-ranges', 'bytes');
   return new Response(response.body, { status: response.status, headers });
 }
 
@@ -97,9 +122,9 @@ async function handleRq(request) {
       } catch { /* nessun CSS personalizzato */ }
       return text(buildThemeCss(project.course.theme, custom), 'text/css');
     }
-    return file(sub.startsWith('media/') ? inside(ctx.dir, sub) : null);
+    return file(sub.startsWith('media/') ? inside(ctx.dir, sub) : null, request);
   }
-  if (rel.startsWith('media/') || rel.startsWith('theme/')) return file(inside(ctx.dir, rel));
+  if (rel.startsWith('media/') || rel.startsWith('theme/')) return file(inside(ctx.dir, rel), request);
   return text('Non trovato', 'text/plain', 404);
 }
 
@@ -323,6 +348,15 @@ function registerIpc() {
     });
     if (result.canceled || !result.filePaths[0]) return null;
     return importMedia(ctx.dir, result.filePaths[0]);
+  });
+
+  ipcMain.handle('file:read-text', async (event, { accept = ['csv', 'txt'], title = 'Scegli un file' } = {}) => {
+    const ctx = contextOf(event);
+    const result = await dialog.showOpenDialog(ctx.win, { title, properties: ['openFile'], filters: [{ name: 'Testo', extensions: accept }] });
+    if (result.canceled || !result.filePaths[0]) return null;
+    const full = result.filePaths[0];
+    if ((await fs.stat(full)).size > 5 * 1024 * 1024) throw new Error('Il file supera i 5 MB.');
+    return { name: path.basename(full), content: await fs.readFile(full, 'utf8') };
   });
 
   ipcMain.on('preview:update', (event, preview) => {

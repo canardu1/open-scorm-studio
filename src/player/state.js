@@ -24,7 +24,13 @@ const SHORT_KEYS = {
   correct: 'k',
   opened: 'o',
   ended: 'e',
-  position: 'p'
+  position: 'p',
+  completed: 'd',
+  fraction: 'r',
+  results: 'x',
+  set: 'q',
+  draw: 'w',
+  running: 'u'
 };
 const LONG_KEYS = Object.fromEntries(Object.entries(SHORT_KEYS).map(([a, b]) => [b, a]));
 
@@ -46,7 +52,7 @@ function unpackBlock(packed) {
   const out = {};
   for (const [key, value] of Object.entries(packed || {})) {
     const long = LONG_KEYS[key] || key;
-    out[long] = value === 1 && ['viewed', 'correct', 'ended'].includes(long) ? true : value;
+    out[long] = value === 1 && ['viewed', 'correct', 'ended', 'completed', 'running'].includes(long) ? true : value;
   }
   return out;
 }

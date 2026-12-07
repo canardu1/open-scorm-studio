@@ -57,20 +57,26 @@ una lezione con testo e quiz usando l'interfaccia (griglia dei blocchi, «/», a
 duplica, elimina, cambio lingua), controlla i file salvati su disco e li esporta. Superato.
 Da fare a mano: ricreare tutto il corso di esempio nell'app e caricarlo su SCORM Cloud.
 
-## Fase 3 — Catalogo completo e regole LMS
+## Fase 3 — Catalogo completo e regole LMS ✅
 
-- [ ] Video: MP4 locale, Vimeo, YouTube; poster; visione completa obbligatoria; il video in riproduzione tiene attivo il tempo
-- [ ] Audio con trascrizione
-- [ ] Box evidenziato (nota, suggerimento, avvertenza)
-- [ ] Accordion, Tab, Flashcard con completamento opzionale
-- [ ] Verifica finale: archivio di domande, quante estrarre, soglia, tentativi, ripeti solo le sbagliate (`finalTest` + `isPassed` nel registro)
-- [ ] HTML libero in iframe isolato, con una piccola API per completamento e punteggio
-- [ ] Varianti di layout per Testo e Quiz
-- [ ] Import di domande da CSV
-- [ ] Scheda Impostazioni: completamento, origine del punteggio, soglia, failed/incomplete, tempo di inattività, sblocco lezioni
+- [x] Video: MP4 locale, Vimeo, YouTube; poster; visione completa obbligatoria; il video in riproduzione tiene attivo il tempo
+- [x] Audio con trascrizione
+- [x] Box evidenziato (nota, suggerimento, avvertenza)
+- [x] Accordion, Tab, Flashcard con completamento opzionale
+- [x] Verifica finale: archivio di domande, quante estrarre, soglia, tentativi, ripeti solo le sbagliate (`finalTest` + `isPassed` nel registro)
+- [x] HTML libero in iframe isolato, con una piccola API per completamento e punteggio
+- [x] Varianti di layout per Testo e Quiz
+- [x] Import di domande da CSV (nella verifica finale)
+- [x] Scheda Impostazioni: completamento, origine del punteggio, soglia, failed/incomplete, tempo di inattività, sblocco lezioni
 
 **Gate 3** — Un corso con tutti i blocchi, caricato su SCORM Cloud in 1.2 e 2004, registra
 completamento, punteggio e interactions come previsto.
+
+Parte automatica superata: `examples/catalogo-completo.rqcourse` contiene tutti gli undici blocchi;
+`test/catalog-e2e.test.js` lo esporta in 1.2 e 2004 e lo completa nel browser simulato con l'LMS
+finto (verifica sbagliata, poi ripetizione delle sole domande sbagliate, 9 interactions, passed).
+Da fare a mano: caricare `out/catalogo-scorm12.zip` e `out/catalogo-scorm2004.zip`
+(`npm run export:example`) su SCORM Cloud.
 
 ## Fase 4 — Lingue, temi, export
 

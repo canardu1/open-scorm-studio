@@ -111,6 +111,7 @@ export class CourseRuntime {
     if (newAttempt) {
       const result = def.score(entry.block, after);
       if (result?.interaction) this.pendingInteractions.push(result.interaction);
+      if (Array.isArray(result?.interactions)) this.pendingInteractions.push(...result.interactions);
     }
     this.refreshDone();
     this.changed();
@@ -200,6 +201,7 @@ export class CourseRuntime {
       for (const block of lesson.blocks) {
         const def = this.definition(block);
         if (!def?.scored) continue;
+        if (typeof def.isScored === 'function' && !def.isScored(block)) continue;
         if (this.rules.scoreSource === 'final-test' && !def.finalTest) continue;
         out.push(block);
       }

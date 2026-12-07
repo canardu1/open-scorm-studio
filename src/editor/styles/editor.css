@@ -269,6 +269,56 @@ textarea { resize: vertical; }
 .answer-add { display: inline-flex; align-items: center; gap: 6px; justify-content: center; padding: 10px; border-radius: 12px; border: 1px dashed var(--line-strong); background: none; color: var(--muted); }
 .answer-add:hover { color: var(--text); border-color: var(--teal); }
 
+/* ------------------------------------------------------------ blocchi della fase 3 */
+.segmented-inline { margin-bottom: 14px; justify-self: start; width: max-content; max-width: 100%; }
+.item-title { font-weight: 700; font-size: 16px; }
+input.item-title { margin-bottom: 12px; }
+.items-editor, .final-test-editor { display: grid; gap: 12px; }
+.item-card { padding: 14px 16px 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--recessed); }
+.item-card input[type="text"] { background: var(--panel); }
+.item-card .answer { background: var(--panel); }
+.item-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; min-height: 32px; }
+.item-head .kicker { color: var(--muted); }
+.item-actions { margin-left: auto; display: flex; gap: 2px; }
+.rt-item .rt-content { padding: 4px 2px; color: #d9d6cf; }
+.select-small { width: auto; padding: 5px 30px 5px 10px; font-size: 13px; background-color: var(--panel); }
+.question-card .answers { margin-top: 12px; }
+.test-summary { margin: 4px 0; color: var(--teal); }
+.items-editor > .answer-add, .final-test-editor .answer-add { justify-self: start; padding: 10px 16px; }
+.final-test-editor .row { align-items: center; margin-top: 0; }
+.import-report { display: grid; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(79, 196, 107, 0.45); background: rgba(79, 196, 107, 0.08); }
+.import-report.has-errors { border-color: rgba(255, 179, 32, 0.5); background: var(--yellow-soft); }
+.import-report ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.import-report .btn-link { justify-self: start; }
+
+.callout-editor { display: grid; }
+.callout-editor .rt { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--recessed); }
+.callout-editor.is-note .rt { border-color: rgba(89, 212, 200, 0.45); }
+.callout-editor.is-tip .rt { border-color: rgba(79, 196, 107, 0.45); }
+.callout-editor.is-warning .rt { border-color: rgba(255, 179, 32, 0.55); }
+
+.media-editor { display: grid; gap: 12px; }
+.media-editor input.item-title { margin: 0; }
+.media-editor .field { margin: 0; }
+.media-picker { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px dashed var(--line-strong); background: var(--recessed); }
+.media-picker .media-name.is-empty { font-family: var(--body); font-size: 14px; color: var(--faint); }
+.media-editor audio { width: 100%; }
+.video-preview { width: 100%; max-height: 340px; border-radius: 12px; background: #000; }
+input[type="url"] { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--recessed); outline: none; }
+input[type="url"]:focus { border-color: var(--teal); }
+.field-hint.is-warning { color: var(--yellow); }
+
+textarea.code { font-family: var(--mono); font-size: 13px; line-height: 1.55; tab-size: 2; white-space: pre; }
+textarea.code-large { min-height: 220px; }
+.html-editor { display: grid; gap: 10px; }
+.html-editor .segmented-inline { margin: 0; justify-self: start; }
+
+.notice.is-warning { border-color: rgba(255, 179, 32, 0.5); background: var(--yellow-soft); margin-top: 16px; }
+.subhead { font-size: 15px; margin: 22px 0 4px; }
+.lesson-rules { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+.lesson-rules th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line-strong); }
+.lesson-rules td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+
 /* ------------------------------------------------------------ colonna destra */
 .preview-card { display: grid; gap: 14px; }
 .segmented { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--recessed); border: 1px solid var(--line); }

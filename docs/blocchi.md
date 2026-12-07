@@ -7,7 +7,7 @@ si registra il modulo nei due registri.
 | --- | --- | --- |
 | `definition.js` | editor, export, motore del player (niente DOM) | `src/blocks/definitions.js` |
 | `render.js` | player | `src/blocks/renderers.js` |
-| `editor.js` | editor (dalla fase 2) | registro dell'editor |
+| `editor.jsx` | editor | `src/blocks/editors.js` |
 
 ## definition.js
 
@@ -30,8 +30,9 @@ export default {
 };
 ```
 
-Tipi di proprietà: `richtext`, `text`, `media`, `enum`, `number` (`min`, `max`), `boolean`,
-`list` (con `item`: le proprietà di ogni elemento). `translatable: true` rende il valore un oggetto
+Tipi di proprietà: `richtext`, `text`, `media`, `enum`, `number` (`min`, `max`), `boolean`, `code`
+(codice, mai tradotto), `list` (con `item`: le proprietà di ogni elemento; le liste si possono
+annidare, come le risposte dentro le domande della verifica finale). `translatable: true` rende il valore un oggetto
 per lingua; `required: true` lo rende obbligatorio nella lingua predefinita.
 
 Dallo schema derivano automaticamente: valori di un blocco nuovo (`createBlock`), testi per i
@@ -45,7 +46,10 @@ Con `scored: true` servono anche:
 - `score(block, state)` → `null` se non ancora risposto, altrimenti
   `{ fraction: 0..1, weight, interaction }`. L'`interaction` ha `id`, `type` (`choice`, `true-false`, …),
   `answers` (id in ordine), `response` e `correctResponse` (id), `result` (`correct`/`incorrect`), `weight`.
+  Un blocco con più domande restituisce `interactions` (un elenco) invece di `interaction`.
 - `isFinal(block, state)` (facoltativo) → `true` quando l'esito non può più cambiare.
+- `isScored(block)` (facoltativo) → `false` se questo blocco, per come è configurato, non conta nel
+  punteggio (es. HTML libero senza «conta nel punteggio»).
 
 Il motore aggiunge un'interaction ogni volta che `state.attempts` aumenta.
 
@@ -63,8 +67,27 @@ export function render(container, block, ctx) {
 
 `ctx` offre: `t(valore)` (testo nella lingua corrente), `ui(chiave)` (testi dell'interfaccia),
 `state()`, `update(patch)`, `markViewed()`, `lang`, `timer` (per i media:
-`timer.setMediaPlaying(true/false)`). Il blocco conta come visto quando è visibile per metà:
-lo gestisce il player.
+`timer.setMediaPlaying(true/false)`, `timer.activity()`). Il blocco conta come visto quando è
+visibile per metà: lo gestisce il player. Per audio e video c'è `trackMediaElement` in
+`src/player/media.js` (tempo attivo, visione completa, niente salti in avanti); per gli iframe
+`listenToFrame`.
+
+I testi dell'interfaccia del player (pulsanti, etichette) stanno in `src/player/ui-strings.js`,
+in italiano e inglese.
+
+## editor.jsx
+
+```js
+export default { component: CalloutEditor, inline: ['kind', 'html'], subtitle: (block) => '…' };
+```
+
+Il componente riceve `block` e `ctx`: `text(v)`, `placeholder(v, testo)`, `set(percorso, valore,
+{ translatable })`, `addItem(lista)`, `removeItem(lista, i)`, `moveItem(lista, da, a)`,
+`appendItems(lista, elementi)`, `child(prefisso)` (contesto per un elemento di una lista),
+`importMedia(estensioni, titolo)`, `mediaUrl(percorso)`, `readTextFile(estensioni, titolo)`.
+Ogni modifica passa dallo store, quindi si può annullare. Le proprietà non elencate in `inline`
+finiscono nel pannello a destra, generato dallo schema. In `src/blocks/shared/` ci sono
+`ItemsEditor`, `Segmented` e `MediaPicker`.
 
 ## Test
 

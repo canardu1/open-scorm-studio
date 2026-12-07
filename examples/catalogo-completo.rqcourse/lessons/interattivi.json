@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "id": "interattivi",
+  "title": {
+    "it": "Blocchi interattivi",
+    "en": "Interactive blocks"
+  },
+  "minTimeSeconds": 0,
+  "unlock": "after-previous",
+  "blocks": [
+    {
+      "id": "b-int-accordion",
+      "type": "accordion",
+      "label": "",
+      "cssClass": "",
+      "items": [
+        {
+          "id": "sez-rischio",
+          "title": {
+            "it": "Che cos'è un rischio",
+            "en": "What a risk is"
+          },
+          "html": {
+            "it": "<p>La probabilità che un pericolo causi un danno.</p>",
+            "en": "<p>The likelihood that a hazard causes harm.</p>"
+          }
+        },
+        {
+          "id": "sez-pericolo",
+          "title": {
+            "it": "Che cos'è un pericolo",
+            "en": "What a hazard is"
+          },
+          "html": {
+            "it": "<p>Ciò che può causare un danno.</p>",
+            "en": "<p>Anything that can cause harm.</p>"
+          }
+        }
+      ],
+      "requireAll": true
+    },
+    {
+      "id": "b-int-tab",
+      "type": "tabs",
+      "label": "",
+      "cssClass": "",
+      "items": [
+        {
+          "id": "tab-datore",
+          "title": {
+            "it": "Datore di lavoro",
+            "en": "Employer"
+          },
+          "html": {
+            "it": "<p>Valuta i rischi e fornisce i DPI.</p>",
+            "en": "<p>Assesses risks and provides PPE.</p>"
+          }
+        },
+        {
+          "id": "tab-lavoratore",
+          "title": {
+            "it": "Lavoratore",
+            "en": "Worker"
+          },
+          "html": {
+            "it": "<p>Usa correttamente i DPI.</p>",
+            "en": "<p>Uses PPE correctly.</p>"
+          }
+        },
+        {
+          "id": "tab-rspp",
+          "title": {
+            "it": "RSPP",
+            "en": "Safety officer"
+          },
+          "html": {
+            "it": "<p>Coordina il servizio di prevenzione.</p>",
+            "en": "<p>Coordinates the prevention service.</p>"
+          }
+        }
+      ],
+      "requireAll": false
+    },
+    {
+      "id": "b-int-carte",
+      "type": "flashcards",
+      "label": "",
+      "cssClass": "",
+      "cards": [
+        {
+          "id": "carta-dpi",
+          "front": {
+            "it": "DPI",
+            "en": "PPE"
+          },
+          "back": {
+            "it": "<p>Dispositivi di protezione individuale.</p>",
+            "en": "<p>Personal protective equipment.</p>"
+          }
+        },
+        {
+          "id": "carta-dvr",
+          "front": {
+            "it": "DVR",
+            "en": "Risk assessment"
+          },
+          "back": {
+            "it": "<p>Documento di valutazione dei rischi.</p>",
+            "en": "<p>The written risk assessment document.</p>"
+          }
+        }
+      ],
+      "requireAll": true
+    },
+    {
+      "id": "b-int-quiz",
+      "type": "quiz",
+      "label": "",
+      "cssClass": "",
+      "variant": "multiple",
+      "question": {
+        "it": "<p>Quali sono DPI?</p>",
+        "en": "<p>Which of these are PPE?</p>"
+      },
+      "answers": [
+        {
+          "id": "a-casco",
+          "text": {
+            "it": "Casco",
+            "en": "Helmet"
+          },
+          "correct": true
+        },
+        {
+          "id": "a-guanti",
+          "text": {
+            "it": "Guanti",
+            "en": "Gloves"
+          },
+          "correct": true
+        },
+        {
+          "id": "a-estintore",
+          "text": {
+            "it": "Estintore",
+            "en": "Fire extinguisher"
+          },
+          "correct": false
+        }
+      ],
+      "feedbackCorrect": {
+        "it": ""
+      },
+      "feedbackWrong": {
+        "it": ""
+      },
+      "attempts": 0,
+      "completeWhen": "answered",
+      "weight": 1,
+      "shuffle": false,
+      "layout": "list"
+    },
+    {
+      "id": "b-int-html",
+      "type": "html",
+      "label": "",
+      "cssClass": "",
+      "html": "<div class=\"box\"><p id=\"msg\">Premi il pulsante per completare l'esercizio.</p><button id=\"ok\">Fatto</button></div>",
+      "css": ".box{padding:24px;font-size:18px}button{font:inherit;padding:10px 18px;border-radius:10px;border:0;background:#ffb320;cursor:pointer}",
+      "js": "document.getElementById(\"ok\").addEventListener(\"click\", function () { RQ.complete(); document.getElementById(\"msg\").textContent = RQ.lang === \"en\" ? \"Done!\" : \"Fatto!\"; });",
+      "height": 200,
+      "completeWhen": "api",
+      "graded": false,
+      "weight": 1
+    }
+  ]
+}

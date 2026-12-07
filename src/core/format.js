@@ -13,7 +13,7 @@
 import { createBlock, validateBlock } from '../blocks/schema.js';
 import { missingLanguages, isLocalized } from '../shared/i18n.js';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export const PROJECT_EXTENSION = '.rqcourse';
 export const LESSON_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export const LANGUAGE_PATTERN = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;

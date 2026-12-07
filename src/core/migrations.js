@@ -10,8 +10,17 @@ import { SCHEMA_VERSION } from './format.js';
 
 /** migrations.course[N] porta course.json dalla versione N alla N+1. */
 export const migrations = {
-  course: {},
-  lesson: {}
+  course: {
+    // 1 → 2: nessun cambiamento in course.json (la versione segue quella delle lezioni)
+    1: (course) => course
+  },
+  lesson: {
+    // 1 → 2: il Quiz ha la proprietà «layout» (fase 3)
+    1: (lesson) => ({
+      ...lesson,
+      blocks: (lesson.blocks || []).map((block) => (block.type === 'quiz' && !block.layout ? { ...block, layout: 'grid' } : block))
+    })
+  }
 };
 
 function migrate(kind, data, label) {

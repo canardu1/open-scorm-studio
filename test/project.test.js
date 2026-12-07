@@ -126,3 +126,23 @@ test('lingue e id', () => {
   assert.equal(t({ it: 'ciao', en: '' }, 'en', 'it'), 'ciao');
   assert.deepEqual(missingLanguages({ it: 'x', en: ' ' }, ['it', 'en', 'de']), ['en', 'de']);
 });
+
+test('migrazione 1 → 2: il quiz riceve il layout predefinito', async () => {
+  const dir = await copyExample();
+  const lessonPath = path.join(dir, 'lessons', 'dpi.json');
+  const v1 = JSON.parse(await fs.readFile(lessonPath, 'utf8'));
+  v1.schemaVersion = 1;
+  for (const block of v1.blocks) delete block.layout;
+  v1.blocks.find((b) => b.type === 'text').layout = 'wide';
+  await fs.writeFile(lessonPath, JSON.stringify(v1, null, 2));
+  const coursePath = path.join(dir, 'course.json');
+  const course = JSON.parse(await fs.readFile(coursePath, 'utf8'));
+  await fs.writeFile(coursePath, JSON.stringify({ ...course, schemaVersion: 1 }, null, 2));
+
+  const { project } = await loadProject(dir);
+  const dpi = project.lessons.find((l) => l.id === 'dpi');
+  assert.equal(dpi.schemaVersion, SCHEMA_VERSION);
+  assert.deepEqual(dpi.blocks.filter((b) => b.type === 'quiz').map((b) => b.layout), ['grid', 'grid']);
+  assert.equal(dpi.blocks.find((b) => b.type === 'text').layout, 'wide', 'gli altri blocchi restano come sono');
+  assert.deepEqual(validateProject(project, blockDefinitions), []);
+});

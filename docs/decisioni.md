@@ -85,3 +85,40 @@ della lingua predefinita («IT: …»), invece di copiarlo: il file resta onesto
 **Prove dell'interfaccia.** Con le variabili `RQ_OPEN`, `RQ_SCREENSHOT`, `RQ_COMMANDS`,
 `RQ_SCRIPT` e `RQ_USER_DATA` l'app si apre su un progetto, esegue comandi o uno script nella
 finestra, salva una schermata ed esce, senza toccare i progetti recenti dell'utente.
+
+## Fase 3 — Catalogo e regole LMS
+
+**Schema 2.** Il Quiz ha la proprietà `layout` (griglia, elenco, card): i file della versione 1
+ricevono `layout: "grid"` alla lettura. I nuovi tipi di blocco non richiedono migrazioni, ma un'app
+vecchia non li conoscerebbe: per questo la versione sale comunque.
+
+**Verifica finale e tentativi.** Come il Quiz, la verifica conta come completata per la lezione
+anche quando i tentativi finiscono senza superarla, così nessuno resta bloccato. «Superata» è
+un'altra cosa (`isPassed`) ed è quella che usano le regole «corso completato quando la verifica è
+superata». La soglia della verifica decide se è superata; la soglia del corso decide passed/failed
+per l'LMS: di solito coincidono.
+
+**Estrazione delle domande.** Le domande estratte restano nello stato salvato: riaprendo il corso
+si ritrovano le stesse. Con «ripeti solo le sbagliate» il punteggio è sempre calcolato su tutte le
+domande estratte all'inizio; ogni tentativo invia all'LMS un'interaction per ogni domanda
+riproposta, con id `<blocco>.<domanda>`.
+
+**Video YouTube e Vimeo.** Nessuna libreria esterna: si parla con i player via `postMessage`
+(API iframe di YouTube e Vimeo) per sapere quando il video parte, si ferma e finisce. Non si può
+impedire di saltare in avanti come con un MP4 locale: «visto fino alla fine» significa che il
+player ha segnalato la fine. YouTube può rifiutarsi di funzionare dentro pagine aperte da
+`file://` (export HTML aperto con doppio clic); dentro un LMS funziona.
+
+**MP4 locale e visione completa.** Si conta solo l'avanzamento continuo: chi prova a saltare in
+avanti oltre il punto già visto torna indietro. La posizione raggiunta resta nello stato salvato.
+
+**HTML libero.** iframe `srcdoc` con `sandbox="allow-scripts …"` ma senza `allow-same-origin`:
+il codice non vede il corso né l'API SCORM. Parla solo con `RQ.complete()` e `RQ.score(0..1)`;
+i clic dentro il riquadro tengono attivo il tempo. Conta nel punteggio solo se l'autore lo chiede.
+
+**Import CSV.** Una riga per domanda (`domanda; tipo; corrette; risposte…`), separatore
+riconosciuto da solo, virgolette come Excel. Le righe sbagliate non bloccano le altre: l'editor
+elenca gli errori con il numero di riga. I testi vanno nella lingua che si sta modificando. Esempio: `docs/domande-esempio.csv`.
+
+**Anteprima di audio e video.** Il protocollo `rq://` risponde alle richieste `Range`: senza,
+Chromium non permette di spostarsi nel video.

@@ -26,6 +26,13 @@ function summary(block, lang, defaultLang) {
   if (block.type === 'text') return stripHtml(pick(block.html));
   if (block.type === 'quiz') return stripHtml(pick(block.question));
   if (block.type === 'image') return pick(block.caption) || pick(block.alt) || pick(block.src);
+  if (block.type === 'callout') return pick(block.title) || stripHtml(pick(block.html));
+  if (block.type === 'accordion' || block.type === 'tabs') return (block.items || []).map((i) => pick(i.title)).filter(Boolean).join(' · ');
+  if (block.type === 'flashcards') return (block.cards || []).map((c) => pick(c.front)).filter(Boolean).join(' · ');
+  if (block.type === 'video') return pick(block.title) || (block.source === 'file' ? pick(block.src) : pick(block.url));
+  if (block.type === 'audio') return pick(block.title) || pick(block.src);
+  if (block.type === 'final-test') return `${(block.questions || []).length} domande`;
+  if (block.type === 'html') return stripHtml(block.html || '').slice(0, 80);
   return '';
 }
 

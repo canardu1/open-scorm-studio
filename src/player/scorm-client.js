@@ -59,6 +59,7 @@ export function scormId(value) {
 
 /** Risposte di una interaction nel formato della versione SCORM. */
 export function formatResponse(interaction, ids, version) {
+  if (interaction.type === 'numeric') return ids.length ? String(Number(ids[0]) || 0) : '';
   if (interaction.type === 'true-false') {
     const first = ids[0];
     const isTrue = first === 'true' || (first !== 'false' && interaction.answers.indexOf(first) === 0);
@@ -72,6 +73,12 @@ export function formatResponse(interaction, ids, version) {
     .filter((i) => i >= 0)
     .map((i) => String.fromCharCode(97 + i))
     .join(',');
+}
+
+/** Esito di una interaction: correct, neutral oppure incorrect (wrong in SCORM 1.2). */
+export function resultValue(result, version) {
+  if (result === 'correct' || result === 'neutral') return result;
+  return version === '2004' ? 'incorrect' : 'wrong';
 }
 
 export function createScormClient({ version, api, now = () => new Date() }) {
@@ -197,15 +204,15 @@ export function createScormClient({ version, api, now = () => new Date() }) {
         client.set(p + 'timestamp', timestamp(date));
         client.set(p + 'weighting', interaction.weight ?? 1);
         client.set(p + 'learner_response', formatResponse(interaction, interaction.response, '2004'));
-        client.set(p + 'correct_responses.0.pattern', formatResponse(interaction, interaction.correctResponse, '2004'));
-        client.set(p + 'result', interaction.result === 'correct' ? 'correct' : 'incorrect');
+        if (interaction.correctResponse.length) client.set(p + 'correct_responses.0.pattern', formatResponse(interaction, interaction.correctResponse, '2004'));
+        client.set(p + 'result', resultValue(interaction.result, '2004'));
         if (interaction.description) client.set(p + 'description', String(interaction.description).slice(0, 250));
       } else {
         client.set(p + 'time', clockTime(date));
         client.set(p + 'weighting', interaction.weight ?? 1);
         client.set(p + 'student_response', formatResponse(interaction, interaction.response, '1.2'));
-        client.set(p + 'correct_responses.0.pattern', formatResponse(interaction, interaction.correctResponse, '1.2'));
-        client.set(p + 'result', interaction.result === 'correct' ? 'correct' : 'wrong');
+        if (interaction.correctResponse.length) client.set(p + 'correct_responses.0.pattern', formatResponse(interaction, interaction.correctResponse, '1.2'));
+        client.set(p + 'result', resultValue(interaction.result, '1.2'));
       }
       return n;
     }

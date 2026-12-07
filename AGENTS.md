@@ -1,7 +1,8 @@
 # Note operative
 
 - Test: `npm test` (crea `build/player/` con esbuild, poi `node --test`). Il test end-to-end usa jsdom e il comando `unzip`.
-- Corso di esempio: `examples/sicurezza-base.rqcourse`; `npm run export:example` scrive i pacchetti in `out/`.
+- Corsi di esempio: `examples/sicurezza-base.rqcourse` (base) e `examples/catalogo-completo.rqcourse` (tutti gli 11 blocchi, verifica finale); `npm run export:example` scrive i pacchetti di entrambi in `out/`.
+- Formato CSV per l'import delle domande: `docs/domande-esempio.csv` (parser in `src/core/questions-csv.js`).
 - Il codice è in moduli ES. `src/core/format.js`, `src/blocks/**/definition.js`, `src/shared/` e `src/player/` non devono usare Node: girano anche nel browser.
 - Il player viene unito in un solo script ES2017 (`scripts/build-player.js`): niente `import()` dinamici né API più recenti senza verificare il bundle.
 - Ogni file del player copiato nel pacchetto deve conservare la nota della Output Exception (lo controlla `test/export.test.js`).

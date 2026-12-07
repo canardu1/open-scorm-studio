@@ -43,7 +43,9 @@ function defaultValue(spec, lang) {
 export function createItem(listSpec, lang, seed = {}) {
   const item = { id: seed.id || generateId('i') };
   for (const [name, spec] of Object.entries(listSpec.item)) {
-    if (seed[name] !== undefined) {
+    if (seed[name] !== undefined && spec.kind === 'list') {
+      item[name] = (Array.isArray(seed[name]) ? seed[name] : []).map((child) => createItem(spec, lang, child));
+    } else if (seed[name] !== undefined) {
       item[name] = spec.translatable && !isLocalized(seed[name]) ? { [lang]: seed[name] } : seed[name];
     } else {
       item[name] = defaultValue(spec, lang);

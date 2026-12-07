@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "id": "corso-catalogo-completo",
+  "title": {
+    "it": "Catalogo completo dei blocchi",
+    "en": "Complete block catalogue"
+  },
+  "description": {
+    "it": "Un corso con tutti i tipi di blocco, per provare gli LMS.",
+    "en": "A course with every block type, for LMS testing."
+  },
+  "languages": [
+    "it",
+    "en"
+  ],
+  "defaultLanguage": "it",
+  "languageSelection": "default",
+  "theme": {
+    "preset": "dark"
+  },
+  "scorm": {
+    "version": "2004",
+    "completion": "both",
+    "scoreSource": "final-test",
+    "passThreshold": 75,
+    "onFail": "failed",
+    "idleMinutes": 5,
+    "commitSeconds": 30
+  },
+  "lessons": [
+    "media",
+    "interattivi",
+    "verifica"
+  ]
+}

@@ -22,6 +22,9 @@ export function SettingsTab({ store, state }) {
     setNewLang('');
   };
 
+  const hasFinalTest = state.project.lessons.some((l) => l.blocks.some((b) => b.type === 'final-test'));
+  const needsFinalTest = !hasFinalTest && (scorm.completion !== 'all-lessons' || scorm.scoreSource === 'final-test');
+  const lessonCount = state.project.lessons.length;
   return (
     <div class="page">
       <section class="card panel page-section">
@@ -83,8 +86,8 @@ export function SettingsTab({ store, state }) {
           <Field label="Corso completato quando">
             <select value={scorm.completion} onChange={(e) => setScorm('completion', e.currentTarget.value)}>
               <option value="all-lessons">Tutte le lezioni sono completate</option>
-              <option value="final-test" disabled>La verifica finale è superata (fase 3)</option>
-              <option value="both" disabled>Entrambe (fase 3)</option>
+              <option value="final-test">La verifica finale è superata</option>
+              <option value="both">Lezioni completate e verifica superata</option>
             </select>
           </Field>
           <Field label="Soglia di superamento" hint="Percentuale del punteggio">
@@ -105,12 +108,39 @@ export function SettingsTab({ store, state }) {
               if (n >= 1 && n <= 60) setScorm('idleMinutes', Math.round(n));
             }} />
           </Field>
-          <Field label="Punteggio" hint="Media pesata di tutti i quiz; la verifica finale arriva nella fase 3">
-            <select value={scorm.scoreSource} disabled>
-              <option value="weighted">Media pesata dei blocchi valutati</option>
+          <Field label="Punteggio inviato all'LMS" hint="Arrotondato all'intero; ogni blocco ha il suo peso">
+            <select value={scorm.scoreSource} onChange={(e) => setScorm('scoreSource', e.currentTarget.value)}>
+              <option value="weighted">Media pesata di tutti i blocchi valutati</option>
+              <option value="final-test">Solo la verifica finale</option>
             </select>
           </Field>
+          <Field label="Salva sull'LMS ogni" hint="Secondi; si salva anche a ogni risposta e cambio di lezione">
+            <input type="number" min="10" max="300" value={scorm.commitSeconds} onInput={(e) => {
+              const n = Number(e.currentTarget.value);
+              if (n >= 10 && n <= 300) setScorm('commitSeconds', Math.round(n));
+            }} />
+          </Field>
         </div>
+        {needsFinalTest && (
+          <p class="notice is-warning" role="alert">
+            Le regole scelte usano la verifica finale, ma il corso non ne ha una: aggiungi un blocco «Verifica finale» in una lezione.
+          </p>
+        )}
+        <h3 class="subhead">Lezioni</h3>
+        <p class="field-hint">Tempo minimo e sblocco si impostano in ogni lezione, sotto il titolo.</p>
+        <table class="lesson-rules">
+          <thead><tr><th>Lezione</th><th>Tempo minimo</th><th>Sblocco</th></tr></thead>
+          <tbody>
+            {state.project.lessons.map((l, i) => (
+              <tr>
+                <td>{String(i + 1).padStart(2, '0')} · {l.title[lang] || l.title[course.defaultLanguage] || l.id}</td>
+                <td>{l.minTimeSeconds ? `${Math.round(l.minTimeSeconds / 60 * 10) / 10} min` : '—'}</td>
+                <td>{l.unlock === 'after-previous' && i > 0 ? 'Dopo la precedente' : 'Libera'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {lessonCount === 0 && <p class="field-hint">Nessuna lezione.</p>}
       </section>
     </div>
   );

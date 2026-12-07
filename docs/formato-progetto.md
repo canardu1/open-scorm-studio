@@ -22,7 +22,7 @@ non segue i cambi di titolo.
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "corso-sicurezza-base",
   "title": { "it": "Sicurezza sul lavoro", "en": "Workplace safety" },
   "description": { "it": "", "en": "" },
@@ -59,7 +59,7 @@ non segue i cambi di titolo.
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "dpi",
   "title": { "it": "DPI e rischi specifici", "en": "PPE and specific risks" },
   "minTimeSeconds": 60,
@@ -86,7 +86,7 @@ lingua scelta viene mostrato nella lingua predefinita.
 
 ## Versioni dello schema
 
-Ogni file ha `schemaVersion`. Alla lettura i file vecchi vengono migrati in memoria
+Ogni file ha `schemaVersion` (attuale: 2; la 2 aggiunge `layout` al Quiz). Alla lettura i file vecchi vengono migrati in memoria
 (`src/core/migrations.js`) e riscritti al primo salvataggio. Un file con una versione più recente
 di quella supportata viene rifiutato con un messaggio che invita ad aggiornare l'app.
 

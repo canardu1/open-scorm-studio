@@ -3,15 +3,18 @@
 Editor desktop open source (GPLv3) per creare corsi SCORM a blocchi, nativo per Mac.
 Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, niente cloud obbligatorio.
 
-> Stato: **fase 2 di 5 completata**: editor desktop (Electron) con anteprima del player, oltre a
-> formato del progetto, player, runtime SCORM ed export. Vedi [docs/roadmap.md](docs/roadmap.md).
+> Stato: **fase 3 di 5 completata**: editor desktop (Electron) con anteprima del player, catalogo
+> completo di undici blocchi con verifica finale, formato del progetto, runtime SCORM ed export. Vedi [docs/roadmap.md](docs/roadmap.md).
 
 ## Cosa fa già
 
 - Editor a blocchi: lezioni trascinabili, testo ricco direttamente nella card, «/» per aggiungere un blocco,
   annulla/ripristina su tutto, salvataggio automatico, anteprima desktop e mobile con il player vero
 - Formato del progetto a cartella JSON, leggibile e versionabile con git
-- Blocchi Testo, Immagine e Quiz (risposta singola, multipla, vero/falso)
+- Undici blocchi: Testo, Immagine, Video (MP4, Vimeo, YouTube), Audio con trascrizione, Box evidenziato,
+  Accordion, Tab, Flashcard, Quiz (singola, multipla, vero/falso), Verifica finale, HTML libero
+- Verifica finale con estrazione casuale, soglia, tentativi, ripetizione delle sole domande sbagliate
+  e import delle domande da CSV
 - Più lingue in un solo pacchetto, con scelta della lingua e cambio senza perdere i progressi
 - Export SCORM 1.2, SCORM 2004 (4a edizione) e HTML
 - Controllo di cosa va all'LMS: completamento, punteggio pesato, soglia, failed oppure incomplete, `cmi.interactions`
@@ -41,7 +44,7 @@ npm run test:ui          # apre l'app vera, la usa con uno script e controlla i 
 | `src/export/` | manifest, ZIP, creazione del pacchetto |
 | `src/fake-lms/` | LMS finto SCORM 1.2 e 2004 |
 | `src/shared/` | lingue e temi, condivisi da editor e player |
-| `examples/` | corso di esempio it/en |
+| `examples/` | corsi di esempio it/en: `sicurezza-base` e `catalogo-completo` (tutti i blocchi) |
 | `docs/` | documento di sviluppo, roadmap, formato, decisioni, mockup |
 
 Documenti: [sviluppo-v1.md](docs/sviluppo-v1.md) · [roadmap.md](docs/roadmap.md) ·
