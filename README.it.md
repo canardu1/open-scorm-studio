@@ -38,7 +38,7 @@ avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri
 
 Previsto per le prossime versioni. Non ci sono ancora date: l'ordine segue i voti, quindi metti un 👍
 alle [issue](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) delle funzioni che ti servono di più.
-Le idee nuove si propongono aprendo una issue. Gli elementi di gioco hanno una roadmap a parte: [gamification](docs/gamification.it.md).
+Le idee nuove si propongono aprendo una issue.
 
 - [ ] Versioni per Windows e Linux ([#1](https://github.com/canardu1/open-scorm-studio/issues/1))
 - [ ] Sottotitoli generati in automatico, in locale con Whisper ([#2](https://github.com/canardu1/open-scorm-studio/issues/2))
@@ -51,6 +51,18 @@ Le idee nuove si propongono aprendo una issue. Gli elementi di gioco hanno una r
 - [ ] Assistente AI opzionale (domande, traduzioni, bozze da un video) ([#9](https://github.com/canardu1/open-scorm-studio/issues/9))
 - [ ] Video a 360° ([#10](https://github.com/canardu1/open-scorm-studio/issues/10))
 - [ ] Video con domande a checkpoint casuali ([#11](https://github.com/canardu1/open-scorm-studio/issues/11))
+
+### Gamification
+
+Elementi di gioco, in quattro fasi. Tutto funziona dentro un normale pacchetto SCORM, senza server.
+Dettagli e note tecniche: [docs/gamification.it.md](docs/gamification.it.md).
+
+- [ ] **Punti, badge, livelli**: punti per blocchi e risposte, badge con regole semplici (anche come obiettivi SCORM 2004), livelli con barra di avanzamento, riepilogo a fine corso
+- [ ] **Meccaniche nei blocchi**: quiz a tempo e vite nella verifica finale, quiz show, memory, cruciverba, crucipuzzle, impiccato, scenari a scelte con punteggio, lezioni «escape room»
+- [ ] **Storia e mappa**: mappa del corso con le lezioni come livelli, personaggio guida, scene di racconto tra le lezioni
+- [ ] **Giochi web, anche Godot**: un blocco che esegue un gioco HTML5 (Godot, Unity, Construct, Phaser…) e gli fa comunicare all'LMS completamento, punteggio e risposte, con un addon pronto per Godot
+
+Per ora non previste: classifiche tra utenti (SCORM vede un utente alla volta; servirebbe un server o xAPI).
 
 ## Per sviluppatori
 

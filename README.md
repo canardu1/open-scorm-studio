@@ -46,7 +46,7 @@ Ideas and votes: [roadmap issues](https://github.com/canardu1/open-scorm-studio/
 
 Planned for the next versions. There are no dates yet: the order follows the votes, so give a 👍
 to the [issue](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) of the features you want most.
-New ideas are welcome as issues. Game elements have their own roadmap: [gamification](docs/gamification.md).
+New ideas are welcome as issues.
 
 - [ ] Windows and Linux builds ([#1](https://github.com/canardu1/open-scorm-studio/issues/1))
 - [ ] Automatic subtitles, generated locally with Whisper ([#2](https://github.com/canardu1/open-scorm-studio/issues/2))
@@ -59,6 +59,18 @@ New ideas are welcome as issues. Game elements have their own roadmap: [gamifica
 - [ ] Optional AI assistant (questions, translations, drafts from a video) ([#9](https://github.com/canardu1/open-scorm-studio/issues/9))
 - [ ] 360° video ([#10](https://github.com/canardu1/open-scorm-studio/issues/10))
 - [ ] Video with random checkpoint questions ([#11](https://github.com/canardu1/open-scorm-studio/issues/11))
+
+### Gamification
+
+Game elements, in four steps. Everything works inside a normal SCORM package, with no server.
+Details and technical notes: [docs/gamification.md](docs/gamification.md).
+
+- [ ] **Points, badges, levels**: XP for blocks and answers, badges with simple rules (also as SCORM 2004 objectives), levels with a progress bar, end-of-course recap
+- [ ] **Game mechanics in the blocks**: timed quiz and lives in the final test, quiz show, memory, crossword, word search, hangman, branching scenarios with points, “escape room” lessons
+- [ ] **Story and map**: course map with lessons as levels, guide character, story frames between lessons
+- [ ] **Web games, including Godot**: a block that runs an HTML5 game (Godot, Unity, Construct, Phaser…) and lets it report completion, score and answers to the LMS, with a ready-made Godot addon
+
+Not planned for now: leaderboards across learners (SCORM sees one learner at a time; they would need a server or xAPI).
 
 ## For developers
 
