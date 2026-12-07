@@ -3,6 +3,7 @@ import { IconRedo, IconUndo } from './icons.jsx';
 const TABS = [
   ['content', 'Contenuti'],
   ['design', 'Design'],
+  ['translations', 'Traduzioni'],
   ['settings', 'Impostazioni'],
   ['export', 'Export']
 ];

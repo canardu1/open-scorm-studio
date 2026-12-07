@@ -122,3 +122,27 @@ elenca gli errori con il numero di riga. I testi vanno nella lingua che si sta m
 
 **Anteprima di audio e video.** Il protocollo `rq://` risponde alle richieste `Range`: senza,
 Chromium non permette di spostarsi nel video.
+
+## Fase 4 — Lingue, temi, export
+
+**Chiavi delle traduzioni.** Ogni testo ha una chiave fatta di id (`block.<id>.answers.<idRisposta>.text`),
+mai di posizioni: un CSV restituito dal traduttore dopo che l'autore ha spostato blocchi o risposte
+si applica ancora al testo giusto. Le righe di testi eliminati vengono ignorate e segnalate; le celle
+vuote non cancellano nulla. L'import intero è un solo passo da annullare.
+
+**«Da tradurre».** Un testo è da tradurre quando c'è nella lingua predefinita ed è vuoto nella lingua
+scelta. Non si segnalano testi tradotti ma poi cambiati nell'originale: servirebbe uno storico delle
+versioni, e i falsi allarmi costerebbero più del beneficio.
+
+**Font incorporati.** Solo font con licenza OFL presi da npm (`@fontsource`), copiati in `fonts/` solo se
+il tema li usa. Nessun font da Google o da altri server: il corso deve funzionare offline e senza
+tracciamenti. Il font dei titoli è separato dal testo; «Come il testo» mantiene l'aspetto di prima.
+
+**Export HTML.** Il player usa un piccolo LMS locale con la forma di SCORM 2004 che scrive nel
+localStorage (chiave `rq-course:<id corso>`): il runtime resta uno solo. Le interactions non vengono
+conservate. Se il browser non concede lo storage (navigazione privata di alcuni browser) il corso
+funziona come prima, senza salvare.
+
+**Test SCORM integrato.** Una pagina servita da `rq://` installa l'LMS finto e apre il player in un
+iframe dello stesso indirizzo, come fa un LMS; le chiamate arrivano all'editor con `postMessage`.
+Usa i dati del corso come nel pacchetto (regole di sblocco vere), non quelli dell'anteprima.

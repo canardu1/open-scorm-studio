@@ -141,3 +141,12 @@ export function translationsFromCsv(project, registry, text) {
 export function entryPath(project, registry, key) {
   return translationEntries(project, registry).find((e) => e.key === key)?.path || null;
 }
+
+const cache = new WeakMap();
+/** missingByOwner con memoria: il progetto è immutabile, quindi basta ricordare il risultato. */
+export function missingCounts(project, registry, lang) {
+  let byLang = cache.get(project);
+  if (!byLang) cache.set(project, (byLang = new Map()));
+  if (!byLang.has(lang)) byLang.set(lang, missingByOwner(project, registry, lang));
+  return byLang.get(lang);
+}

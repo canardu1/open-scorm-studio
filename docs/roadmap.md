@@ -78,17 +78,22 @@ finto (verifica sbagliata, poi ripetizione delle sole domande sbagliate, 9 inter
 Da fare a mano: caricare `out/catalogo-scorm12.zip` e `out/catalogo-scorm2004.zip`
 (`npm run export:example`) su SCORM Cloud.
 
-## Fase 4 — Lingue, temi, export
+## Fase 4 — Lingue, temi, export ✅
 
-- [ ] Vista affiancata di due lingue e indicatore dei testi non tradotti
-- [ ] Export e import CSV per i traduttori (dai `translatableTexts` dello schema)
-- [ ] Sottotitoli VTT per lingua sui video
-- [ ] Scheda Design: 4 preset, colori, font locali incorporati, logo, CSS per tema e per blocco, con anteprima
-- [ ] Export HTML standalone completo: progressi salvati nel browser, funziona offline e su mobile
-- [ ] Test SCORM integrato: l'LMS finto nell'app, con le chiamate mostrate in tempo reale
+- [x] Vista affiancata di due lingue (scheda Traduzioni) e indicatore dei testi non tradotti su lezioni e blocchi
+- [x] Export e import CSV per i traduttori (chiavi stabili fatte di id, `src/core/translations.js`)
+- [x] Sottotitoli VTT per lingua sui video MP4 (schema 3)
+- [x] Scheda Design: 4 preset, colori, font incorporati (Inter, Archivo Black), font dei titoli, angoli, logo, CSS del corso e per blocco (classe CSS), con anteprima
+- [x] Export HTML standalone: progressi salvati nel browser (localStorage), «Ricomincia da capo», nessuna risorsa esterna salvo i video YouTube/Vimeo
+- [x] Test SCORM integrato: l'LMS finto nell'app (1.2 e 2004), chiamate in tempo reale, «Esci e riprendi»
 
 **Gate 4** — Corso it/en su Moodle (versione corrente): l'utente cambia lingua a metà e non perde
 i progressi; l'LMS vede un solo corso. L'export HTML funziona offline su Safari iOS.
+
+Parte automatica superata: `test/translations.test.js` (CSV andata e ritorno), `test/html-local.test.js`
+(progressi ripresi dal localStorage), sottotitoli nel test del catalogo; il test SCORM integrato è
+stato provato nell'app con ripresa della sessione. Da fare a mano: Moodle con cambio di lingua a metà
+corso e l'export HTML su Safari iOS in modalità aereo.
 
 ## Fase 5 — Rilascio 1.0
 

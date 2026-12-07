@@ -3,6 +3,8 @@ import { useState } from 'preact/hooks';
 import * as cmd from '../model/commands.js';
 import { pad2 } from '../use-store.js';
 import { dragState } from './drag.js';
+import { blockDefinitions } from '../../blocks/definitions.js';
+import { missingCounts } from '../../core/translations.js';
 
 function LessonCard({ store, lesson, index, selected, lang, defaultLang }) {
   const [over, setOver] = useState(null);
@@ -56,6 +58,10 @@ function LessonCard({ store, lesson, index, selected, lang, defaultLang }) {
         <span class="lesson-info">
           <span class="lesson-name">{title}</span>
           <span class="lesson-count">{count} {count === 1 ? 'blocco' : 'blocchi'}{selected ? ' · in modifica' : ''}</span>
+          {(() => {
+            const n = missingCounts(store.project, blockDefinitions, store.state.lang).lessons[lesson.id] || 0;
+            return n > 0 ? <span class="missing-badge">{n} da tradurre</span> : null;
+          })()}
         </span>
       </button>
     </li>

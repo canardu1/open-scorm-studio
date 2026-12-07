@@ -9,7 +9,7 @@ import { t } from '../shared/i18n.js';
 import { uiStrings, languageName, formatDuration } from './ui-strings.js';
 import { ActiveTimer } from './active-timer.js';
 
-export function mountPlayer({ root, runtime, renderers, win = window, noLms = false }) {
+export function mountPlayer({ root, runtime, renderers, win = window, noLms = false, localSave = null }) {
   const course = runtime.course;
   const doc = root.ownerDocument;
   const timer = new ActiveTimer({ idleMs: (course.scorm.idleMinutes || 5) * 60 * 1000 });
@@ -33,6 +33,15 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
       els.stage = h('main', { class: 'rq-stage', tabindex: '-1' }))
   );
   if (noLms) root.appendChild(els.noLms = h('div', { class: 'rq-banner' }));
+  if (localSave) {
+    root.appendChild(els.local = h('div', { class: 'rq-banner rq-banner--local' }, [
+      els.localText = h('span', {}),
+      els.localReset = h('button', { type: 'button', class: 'rq-link-button' })
+    ]));
+    els.localReset.addEventListener('click', () => {
+      if (win.confirm(ui('localResetConfirm'))) localSave();
+    });
+  }
 
   if (els.lang) {
     for (const code of course.languages) els.lang.appendChild(h('option', { value: code, text: languageName(code) }));
@@ -51,6 +60,10 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     els.progress.appendChild(h('div', { class: 'rq-progress-track' }, h('div', { class: 'rq-progress-bar', style: `width:${pct}%` })));
     if (els.lang) els.lang.value = runtime.language;
     if (els.noLms) els.noLms.textContent = ui('noLms');
+    if (els.local) {
+      els.localText.textContent = ui('localSaved') + ' ';
+      els.localReset.textContent = ui('localReset');
+    }
   }
 
   function renderNav() {

@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('rq', {
   setDirty: (dirty) => ipcRenderer.send('project:dirty', dirty),
   importMedia: (options) => ipcRenderer.invoke('media:import', options),
   readTextFile: (options) => ipcRenderer.invoke('file:read-text', options),
+  saveTextFile: (options) => ipcRenderer.invoke('file:save-text', options),
   updatePreview: (preview) => ipcRenderer.send('preview:update', preview),
   exportCourse: (target, project) => ipcRenderer.invoke('export:run', { target, project }),
   reveal: (target) => ipcRenderer.send('shell:reveal', target),

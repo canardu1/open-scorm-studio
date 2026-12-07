@@ -29,6 +29,15 @@ await build({
 for (const file of ['player.html', 'player.css']) {
   await fs.copyFile(path.join(root, 'src/player', file), path.join(out, file));
 }
+// Pagina del Test SCORM dell'editor (non va nei pacchetti).
+await build({
+  entryPoints: [path.join(root, 'src/fake-lms/host.js')],
+  outfile: path.join(out, 'lms-host.js'),
+  bundle: true,
+  format: 'iife',
+  target: ['es2020'],
+  logLevel: 'warning'
+});
 // Font incorporabili nei pacchetti: l'export copia solo quelli usati dal tema.
 await fs.mkdir(path.join(out, 'fonts'), { recursive: true });
 for (const font of Object.values(EMBEDDED_FONTS)) {

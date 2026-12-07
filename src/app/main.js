@@ -98,7 +98,12 @@ async function file(full, request) {
  * rq://app/...            l'interfaccia dell'editor (build/editor)
  * rq://w<id>/media/...    i file del progetto aperto nella finestra
  * rq://w<id>/preview/...  il player con i dati del progetto in memoria (anteprima)
+ * rq://w<id>/lms12/... e lms2004/...  Test SCORM: il corso come nel pacchetto, con l'LMS finto
  */
+const LMS_HOST_HTML = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Test SCORM</title>
+<style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#101217}</style></head>
+<body><iframe id="player" title="Player"></iframe><script src="lms-host.js"></script></body></html>`;
+
 async function handleRq(request) {
   const url = new URL(request.url);
   const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '');
@@ -107,13 +112,17 @@ async function handleRq(request) {
   const ctx = contexts.get(url.host);
   if (!ctx || !ctx.dir) return text('Progetto non aperto', 'text/plain', 404);
 
-  if (rel.startsWith('preview/')) {
-    const sub = rel.slice('preview/'.length);
+  const mode = /^(preview|lms12|lms2004)\//.exec(rel)?.[1];
+  if (mode) {
+    const sub = rel.slice(mode.length + 1);
+    const lmsVersion = mode === 'lms12' ? '1.2' : mode === 'lms2004' ? '2004' : null;
+    if (lmsVersion && sub === 'index.html') return text(LMS_HOST_HTML, 'text/html');
+    if (lmsVersion && sub === 'lms-host.js') return file(path.join(DEFAULT_PLAYER_DIR, 'lms-host.js'));
     if (['player.html', 'player.css', 'player.js'].includes(sub)) return file(path.join(DEFAULT_PLAYER_DIR, sub));
     if (sub.startsWith('fonts/')) return file(inside(path.join(DEFAULT_PLAYER_DIR, 'fonts'), sub.slice('fonts/'.length)));
     const project = ctx.preview?.project || ctx.project;
     if (sub === 'course-data.js') {
-      const data = courseData(project, 'none', { preview: true, previewLanguage: ctx.preview?.lang });
+      const data = lmsVersion ? courseData(project, lmsVersion) : courseData(project, 'none', { preview: true, previewLanguage: ctx.preview?.lang });
       return text(`window.COURSE_DATA=${JSON.stringify(data)};\n`, 'text/javascript');
     }
     if (sub === 'theme.css') {
@@ -358,6 +367,14 @@ function registerIpc() {
     const full = result.filePaths[0];
     if ((await fs.stat(full)).size > 5 * 1024 * 1024) throw new Error('Il file supera i 5 MB.');
     return { name: path.basename(full), content: await fs.readFile(full, 'utf8') };
+  });
+
+  ipcMain.handle('file:save-text', async (event, { content, defaultName = 'file.csv', title = 'Salva il file', accept = ['csv'] } = {}) => {
+    const ctx = contextOf(event);
+    const result = await dialog.showSaveDialog(ctx.win, { title, defaultPath: defaultName, filters: [{ name: 'Testo', extensions: accept }] });
+    if (result.canceled || !result.filePath) return null;
+    await fs.writeFile(result.filePath, String(content), 'utf8');
+    return { path: result.filePath };
   });
 
   ipcMain.on('preview:update', (event, preview) => {

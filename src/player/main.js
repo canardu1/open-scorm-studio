@@ -11,6 +11,7 @@ import { blockRenderers } from '../blocks/renderers.js';
 import { CourseRuntime } from './runtime.js';
 import { createScormClient, findApi } from './scorm-client.js';
 import { mountPlayer } from './app.js';
+import { createLocalLms } from './local-lms.js';
 
 function boot() {
   const course = window.COURSE_DATA;
@@ -19,11 +20,23 @@ function boot() {
     if (root) root.textContent = 'Dati del corso mancanti (course-data.js).';
     return;
   }
-  const version = course.scorm.version;
-  const api = version === 'none' ? null : findApi(window, version);
+  let version = course.scorm.version;
+  let api = version === 'none' ? null : findApi(window, version);
+  // Export HTML: i progressi restano nel browser (localStorage), come se ci fosse un LMS.
+  const local = version === 'none' && !course.preview ? createLocalLms(window, course.id) : null;
+  if (local) {
+    api = local;
+    version = '2004';
+  }
   const scorm = createScormClient({ version, api });
   const runtime = new CourseRuntime({ course, registry: blockDefinitions, scorm }).start();
-  const player = mountPlayer({ root, runtime, renderers: blockRenderers, noLms: !scorm.initialized && !course.preview });
+  const player = mountPlayer({
+    root,
+    runtime,
+    renderers: blockRenderers,
+    noLms: !scorm.initialized && !course.preview,
+    localSave: local ? () => { local.reset(); window.location.reload(); } : null
+  });
   window.RQ_PLAYER = { runtime, player, scorm };
   if (course.preview) listenToEditor(runtime, player);
 }

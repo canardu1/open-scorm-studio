@@ -13,7 +13,9 @@ import { LessonView } from './components/LessonView.jsx';
 import { RightColumn, PlayerFrame } from './components/RightColumn.jsx';
 import { SettingsTab } from './components/SettingsTab.jsx';
 import { DesignTab } from './components/DesignTab.jsx';
+import { TranslationsTab } from './components/TranslationsTab.jsx';
 import { ExportTab, ExportResult } from './components/ExportTab.jsx';
+import { LmsTest } from './components/LmsTest.jsx';
 
 const SAVE_DELAY = 700;
 const PREVIEW_DELAY = 600;
@@ -29,6 +31,7 @@ function ProjectEditor({ store, windowKey }) {
   const [largePreview, setLargePreview] = useState(false);
   const [lastExport, setLastExport] = useState(null);
   const [exporting, setExporting] = useState(false);
+  const [lmsTest, setLmsTest] = useState(false);
   const saving = useRef(null);
 
   // ---------------------------------------------------------- salvataggio automatico
@@ -107,7 +110,7 @@ function ProjectEditor({ store, windowKey }) {
       case 'flush': await save(); window.rq.flushed(); break;
       case 'preview': setLargePreview((v) => !v); break;
       case 'export': runExport(store.project.course.scorm?.version === '1.2' ? 'scorm12' : 'scorm2004'); break;
-      case 'tab': setTab({ content: 'content', design: 'design', settings: 'settings', export: 'export' }[arg] || 'content'); break;
+      case 'tab': setTab({ content: 'content', design: 'design', translations: 'translations', settings: 'settings', export: 'export' }[arg] || 'content'); break;
       case 'duplicate':
         if (selection.blockId) store.apply((p) => {
           const r = cmd.duplicateBlock(p, selection.blockId);
@@ -131,6 +134,7 @@ function ProjectEditor({ store, windowKey }) {
         break;
       }
       case 'lang': store.setUi({ lang: arg }); break;
+      case 'lmstest': setLmsTest(true); break;
       case 'scroll': window.scrollTo(0, Number(arg) || 0); break;
       default: break;
     }
@@ -139,13 +143,14 @@ function ProjectEditor({ store, windowKey }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        if (largePreview) setLargePreview(false);
+        if (lmsTest) setLmsTest(false);
+        else if (largePreview) setLargePreview(false);
         else if (ui.pickerAt) setUi({ pickerAt: null });
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [largePreview, ui.pickerAt]);
+  }, [largePreview, ui.pickerAt, lmsTest]);
 
   return (
     <div class="editor">
@@ -175,9 +180,11 @@ function ProjectEditor({ store, windowKey }) {
           />
         </main>
       )}
+      {tab === 'translations' && <TranslationsTab store={store} state={state} />}
       {tab === 'settings' && <SettingsTab store={store} state={state} />}
-      {tab === 'design' && <DesignTab store={store} state={state} />}
-      {tab === 'export' && <ExportTab runExport={runExport} lastExport={lastExport} busy={exporting} />}
+      {tab === 'design' && <DesignTab store={store} state={state} windowKey={windowKey} revision={revision} />}
+      {tab === 'export' && <ExportTab runExport={runExport} lastExport={lastExport} busy={exporting} onTest={async () => { await save(); setLmsTest(true); }} />}
+      {lmsTest && <LmsTest windowKey={windowKey} onClose={() => setLmsTest(false)} />}
       {largePreview && (
         <div class="overlay" role="dialog" aria-modal="true" aria-label="Anteprima">
           <div class="overlay-bar">

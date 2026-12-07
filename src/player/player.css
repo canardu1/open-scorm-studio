@@ -246,3 +246,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.rq-banner--local { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.rq-link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

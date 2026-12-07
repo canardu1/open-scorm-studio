@@ -9,6 +9,7 @@ import { BlockPicker } from './BlockPicker.jsx';
 import { Grip, IconClose, IconCopy, IconDown, IconPlus, IconUp } from './icons.jsx';
 import { pad2, stripHtml } from '../use-store.js';
 import { dragState } from './drag.js';
+import { missingCounts } from '../../core/translations.js';
 
 function AutoTextarea({ value, onInput, className, placeholder, label }) {
   const ref = useRef(null);
@@ -78,6 +79,7 @@ function BlockCard({ store, block, index, lesson, lessons, lang, windowKey, sele
   const subtitle = editor?.subtitle?.(block);
   const others = lessons.filter((l) => l.id !== lesson.id);
   const { defaultLanguage } = store.project.course;
+  const missing = missingCounts(store.project, blockDefinitions, lang).blocks[block.id] || 0;
 
   return (
     <article
@@ -106,6 +108,7 @@ function BlockCard({ store, block, index, lesson, lessons, lang, windowKey, sele
           Blocco // {def ? def.label : block.type}
           {subtitle ? ` · ${subtitle}` : ''}
         </span>
+        {missing > 0 && <span class="missing-badge" title={`Testi ancora da tradurre in ${lang.toUpperCase()}`}>{missing} da tradurre</span>}
         {collapsed && <span class="block-summary">{summary(block, lang, defaultLanguage)}</span>}
         {block.label && !collapsed && <span class="block-label">{block.label}</span>}
         <span class="block-actions">

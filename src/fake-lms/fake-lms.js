@@ -11,7 +11,7 @@ const SUCCESS_2004 = ['passed', 'failed', 'unknown'];
 const ERRORS_12 = { 0: 'No error', 101: 'General exception', 201: 'Invalid argument error', 301: 'Not initialized', 401: 'Not implemented error', 405: 'Incorrect Data Type' };
 const ERRORS_2004 = { 0: 'No error', 103: 'Already Initialized', 112: 'Termination Before Initialization', 113: 'Termination After Termination', 122: 'Retrieve Data Before Initialization', 132: 'Store Data Before Initialization', 351: 'General Set Failure', 406: 'Data Model Element Type Mismatch', 407: 'Data Model Element Value Out Of Range' };
 
-export function createFakeLms(version, { data = {}, now = () => Date.now() } = {}) {
+export function createFakeLms(version, { data = {}, now = () => Date.now(), onCall = null } = {}) {
   const is2004 = version === '2004';
   const store = { ...data };
   const calls = [];
@@ -69,7 +69,9 @@ export function createFakeLms(version, { data = {}, now = () => Date.now() } = {
   }
 
   function record(method, args, result) {
-    calls.push({ method, args, result, error: lastError, at: now() });
+    const call = { method, args, result, error: lastError, at: now() };
+    calls.push(call);
+    if (onCall) onCall(call);
     return result;
   }
 

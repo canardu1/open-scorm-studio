@@ -3,8 +3,9 @@
 Editor desktop open source (GPLv3) per creare corsi SCORM a blocchi, nativo per Mac.
 Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, niente cloud obbligatorio.
 
-> Stato: **fase 3 di 5 completata**: editor desktop (Electron) con anteprima del player, catalogo
-> completo di undici blocchi con verifica finale, formato del progetto, runtime SCORM ed export. Vedi [docs/roadmap.md](docs/roadmap.md).
+> Stato: **fase 4 di 5 completata**: editor desktop (Electron) con anteprima del player, undici
+> blocchi con verifica finale, traduzioni con CSV, temi con font incorporati, test SCORM integrato,
+> export SCORM 1.2, 2004 e HTML con progressi salvati nel browser. Vedi [docs/roadmap.md](docs/roadmap.md).
 
 ## Cosa fa già
 
