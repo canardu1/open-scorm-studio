@@ -104,6 +104,8 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     };
   }
 
+  let announced = {};
+
   function renderLesson() {
     if (observer) observer.disconnect();
     const lessonId = runtime.state.current;
@@ -114,8 +116,18 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
 
     els.stage.appendChild(h('div', { class: 'oss-kicker', text: `${ui('lesson')} ${String(index + 1).padStart(2, '0')}` }));
     els.stage.appendChild(h('h1', { class: 'oss-lesson-heading', text: tr(lesson.title) }));
-    els.time = h('div', { class: 'oss-time', role: 'status' });
-    if (lesson.minTimeSeconds) els.stage.appendChild(els.time);
+    // Il conto alla rovescia si aggiorna ogni secondo: non è una regione live, altrimenti i lettori di
+    // schermo lo ripeterebbero di continuo. Gli annunci utili passano da els.announce.
+    els.time = null;
+    els.announce = h('div', { class: 'oss-sr-only', role: 'status' });
+    els.stage.appendChild(els.announce);
+    announced = { lesson: lessonId };
+    if (lesson.minTimeSeconds) {
+      els.timeText = h('span', { class: 'oss-time-text' });
+      els.timeFill = h('span', { class: 'oss-time-fill' });
+      els.time = h('div', { class: 'oss-time' }, els.timeText, h('span', { class: 'oss-time-track', 'aria-hidden': 'true' }, els.timeFill));
+      els.stage.appendChild(els.time);
+    }
 
     const blocks = h('div', { class: 'oss-blocks' });
     els.stage.appendChild(blocks);
@@ -147,7 +159,9 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     const next = course.lessons[index + 1];
     if (prev) nav.appendChild(h('button', { type: 'button', class: 'oss-button', onclick: () => go(prev.id) }, ui('prev')));
     if (next) {
-      els.next = h('button', { type: 'button', class: 'oss-button oss-button--primary', onclick: () => go(next.id) }, ui('next'));
+      els.nextFill = h('span', { class: 'oss-next-fill', 'aria-hidden': 'true' });
+      els.nextLabel = h('span', { class: 'oss-next-label' }, ui('next'));
+      els.next = h('button', { type: 'button', class: 'oss-button oss-button--primary oss-next', onclick: () => go(next.id) }, els.nextFill, els.nextLabel);
       nav.appendChild(els.next);
     } else {
       els.next = null;
@@ -163,13 +177,46 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     const lessonId = runtime.state.current;
     if (!lessonId) return;
     const progress = runtime.lessonProgress(lessonId);
+    const timeFraction = progress.minTimeSeconds ? Math.min(1, progress.activeSeconds / progress.minTimeSeconds) : 1;
     if (els.time) {
-      els.time.textContent = progress.timeOk ? ui('minTimeDone') : ui('minTime', { time: formatDuration(progress.remainingSeconds) });
+      els.timeText.textContent = progress.timeOk ? ui('minTimeDone') : ui('minTime', { time: formatDuration(progress.remainingSeconds) });
+      els.timeFill.style.width = (timeFraction * 100).toFixed(1) + '%';
       els.time.classList.toggle('is-done', progress.timeOk);
     }
     const index = course.lessons.findIndex((l) => l.id === lessonId);
     const next = course.lessons[index + 1];
-    if (els.next && next) els.next.disabled = runtime.isLocked(next.id);
+    if (els.next && next) {
+      // Il pulsante spiega perché non si può ancora proseguire e si riempie man mano.
+      const locked = runtime.isLocked(next.id);
+      const blocksFraction = progress.blocksTotal ? progress.blocksDone / progress.blocksTotal : 1;
+      const counts = { done: progress.blocksDone, total: progress.blocksTotal, time: formatDuration(progress.remainingSeconds) };
+      let label = ui('next');
+      if (locked && !progress.timeOk && !progress.blocksComplete) label = ui('nextBoth', counts);
+      else if (locked && !progress.timeOk) label = ui('nextIn', counts);
+      else if (locked && !progress.blocksComplete) label = ui('nextBlocks', counts);
+      els.next.disabled = locked;
+      els.next.classList.toggle('is-waiting', locked);
+      if (els.nextLabel.textContent !== label) els.nextLabel.textContent = label;
+      els.nextFill.style.width = locked ? (Math.min(timeFraction, blocksFraction) * 100).toFixed(1) + '%' : '100%';
+    }
+    if (els.announce && announced.lesson === lessonId) {
+      // Annunci per i lettori di schermo: solo all'inizio, al tempo raggiunto e quando si può proseguire.
+      const nextLocked = next ? runtime.isLocked(next.id) : false;
+      let message = null;
+      if (!announced.start && progress.minTimeSeconds && !progress.timeOk) {
+        announced.start = true;
+        message = ui('minTimeStart', { time: formatDuration(progress.remainingSeconds) });
+      } else if (!announced.time && progress.minTimeSeconds && progress.timeOk && announced.start) {
+        announced.time = true;
+        message = ui('minTimeDone');
+      }
+      if (next && !nextLocked && announced.wasLocked && !announced.ready) {
+        announced.ready = true;
+        message = ui('nextReady');
+      }
+      if (nextLocked) announced.wasLocked = true;
+      if (message) els.announce.textContent = message;
+    }
     if (els.summary) {
       const st = runtime.status();
       clear(els.summary);

@@ -70,6 +70,10 @@ button { font: inherit; color: inherit; }
   border-radius: 99px; color: var(--oss-primary); background: var(--oss-primary-soft);
 }
 .oss-time.is-done { color: var(--oss-success); background: var(--oss-success-soft); }
+.oss-time { position: relative; overflow: hidden; }
+.oss-time-track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.oss-time-fill { display: block; height: 100%; width: 0; background: currentColor; transition: width 1s linear; }
+.oss-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .oss-blocks { display: grid; gap: 18px; }
 .oss-block {
@@ -215,12 +219,21 @@ button { font: inherit; color: inherit; }
 .oss-button--primary { background: var(--oss-primary); color: var(--oss-on-primary); border-color: transparent; }
 .oss-lesson-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 .oss-lesson-nav > :only-child { margin-left: auto; }
+/* Pulsante «Lezione successiva»: finché è bloccato si riempie come una barra e dice cosa manca. */
+.oss-next { position: relative; overflow: hidden; isolation: isolate; }
+.oss-next-fill { position: absolute; inset: 0 auto 0 0; width: 100%; z-index: -1; background: var(--oss-primary); transition: width 1s linear; }
+.oss-next-label { position: relative; }
+.oss-button--primary.oss-next { background: var(--oss-primary); }
+.oss-button--primary.oss-next.is-waiting { opacity: 1; background: var(--oss-recessed); color: var(--oss-text); border-color: var(--oss-line); }
+.oss-next.is-waiting .oss-next-fill { background: var(--oss-primary); opacity: 0.32; }
+@media (prefers-reduced-motion: reduce) { .oss-next-fill, .oss-time-fill { transition: none; } }
 .oss-summary .is-passed { color: var(--oss-success); }
 .oss-summary .is-failed { color: var(--oss-danger); }
 
+/* In fondo alla pagina, non fisso: un avviso fisso copriva il pulsante «Lezione successiva» sul telefono. */
 .oss-banner {
-  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100% - 32px);
-  padding: 8px 16px; font-size: 0.85rem; border-radius: 99px;
+  width: fit-content; max-width: 100%; margin: 28px auto 0; box-sizing: border-box;
+  padding: 8px 16px; font-size: 0.85rem; border-radius: 16px; justify-content: center; text-align: center;
   background: var(--oss-surface); border: 1px solid var(--oss-line); color: var(--oss-muted);
 }
 .oss-overlay {
