@@ -1,4 +1,6 @@
 /** Blocco Immagine: file (anche diverso per lingua), testo alternativo, didascalia, larghezza. */
+import { _ } from '../../shared/ui-i18n.js';
+
 export default {
   type: 'image',
   label: 'Immagine',
@@ -21,7 +23,7 @@ export default {
   },
   validate(block, { defaultLanguage }) {
     const errors = [];
-    if (!block.src?.[defaultLanguage]) errors.push(`src: manca l'immagine nella lingua predefinita (${defaultLanguage})`);
+    if (!block.src?.[defaultLanguage]) errors.push(`src: ${_("manca l'immagine nella lingua predefinita ({lang})", { lang: defaultLanguage })}`);
     return errors;
   }
 };

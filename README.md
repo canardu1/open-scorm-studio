@@ -1,68 +1,80 @@
 # RQ Studio
 
-Editor desktop open source (GPLv3) per creare corsi SCORM a blocchi, nativo per Mac.
-Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, niente cloud obbligatorio.
+**English** · [Italiano](README.it.md)
 
-> Stato: **1.0 pronta**; manca la checklist manuale sugli LMS
-> ([roadmap](docs/roadmap.md)). Guida per chi crea i corsi: [docs/guida.md](docs/guida.md).
+An open source (GPLv3) desktop app for building block-based SCORM courses, native on the Mac.
+A free alternative to tools like Articulate Rise: no subscription, no account, no mandatory cloud.
+The editor is available in English and Italian.
 
-## Scaricare
+> Status: **1.0**. User guide: [docs/guide.md](docs/guide.md).
 
-L'app per macOS (Apple Silicon e Intel) e i corsi di esempio sono nella pagina
-[Releases](https://github.com/canardu1/scorminator/releases). L'app non è firmata da Apple: al primo
-avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque* ([guida](docs/guida.md)). Idee e voti nelle
-[issue della roadmap](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap) (vota con 👍).
+## Download
 
-## Cosa fa già
+The macOS app (Apple Silicon and Intel) and the sample courses are on the
+[Releases](https://github.com/canardu1/scorminator/releases) page.
 
-- Editor a blocchi: lezioni trascinabili, testo ricco direttamente nella card, «/» per aggiungere un blocco,
-  annulla/ripristina su tutto, salvataggio automatico, anteprima desktop e mobile con il player vero
-- Formato del progetto a cartella JSON, leggibile e versionabile con git
-- Undici blocchi: Testo, Immagine, Video (MP4, Vimeo, YouTube), Audio con trascrizione, Box evidenziato,
-  Accordion, Tab, Flashcard, Quiz (singola, multipla, vero/falso), Verifica finale, HTML libero
-- Verifica finale con estrazione casuale, soglia, tentativi, ripetizione delle sole domande sbagliate
-  e import delle domande da CSV
-- Più lingue in un solo pacchetto, con scelta della lingua e cambio senza perdere i progressi
-- Scheda Traduzioni con le lingue affiancate, testi da tradurre segnalati, CSV per i traduttori, sottotitoli per lingua
-- Scheda Design: temi, colori, font incorporati, logo, CSS del corso e dei singoli blocchi
-- Export SCORM 1.2, SCORM 2004 (4a edizione) e HTML (progressi salvati nel browser, funziona offline)
-- Test SCORM integrato nell'app, con le chiamate all'LMS in tempo reale
-- Controllo di cosa va all'LMS: completamento, punteggio pesato, soglia, failed oppure incomplete, `cmi.interactions`
-- Tempo attivo e tempo minimo per lezione
-- Stato compresso che resta nei 4.096 caratteri di SCORM 1.2
-- LMS finto per i test, che registra e controlla ogni chiamata
+The app is **not signed by Apple**. The first time you open it macOS blocks it: close the warning,
+open *System Settings → Privacy & Security*, scroll down and click **Open Anyway** next to RQ Studio.
+You only need to do this once (and again after each update). Alternatively, in Terminal:
 
-## Per sviluppatori
+```sh
+xattr -dr com.apple.quarantine "/Applications/RQ Studio.app"
+```
 
-Serve Node.js 22.12 o successivo.
+Ideas and votes: [roadmap issues](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap) (vote with 👍).
+
+## Features
+
+- Block editor: draggable lessons, rich text right inside the cards, “/” to add a block,
+  undo/redo for everything, autosave, desktop and mobile preview with the real player
+- Eleven blocks: Text, Image, Video (MP4, Vimeo, YouTube), Audio with transcript, Callout,
+  Accordion, Tabs, Flashcards, Quiz (single, multiple, true/false), Final test, Custom HTML
+- Final test with random question draw, pass threshold, attempts, “retry only the wrong answers”
+  and question import from CSV
+- Many languages in a single package: learners pick a language and can switch without losing progress
+- Translations tab with languages side by side, missing texts flagged, CSV for translators, subtitles per language
+- Design tab: themes, colors, embedded fonts, logo, custom CSS for the course and for single blocks
+- Export to SCORM 1.2, SCORM 2004 (4th edition) and HTML (progress saved in the browser, works offline)
+- Built-in SCORM test with a fake LMS that shows every call in real time
+- Full control over what goes to the LMS: completion, weighted score, pass threshold, failed or
+  incomplete, `cmi.interactions`
+- Active time tracking and minimum time per lesson
+- Compressed state that fits the 4,096 characters of SCORM 1.2
+- Projects are folders of JSON files: readable and easy to version with git
+
+## For developers
+
+Requires Node.js 22.12 or later.
 
 ```sh
 npm install
-npm start                # crea editor e player e apre l'app
-npm test                 # crea il player e lancia tutti i test (compreso il player in un browser simulato)
-npm run export:example   # esporta il corso di esempio in out/ (SCORM 1.2, 2004, HTML)
-npm run test:ui          # apre l'app vera, la usa con uno script e controlla i file salvati
-npm run dist:mac         # crea l'app per macOS in dist/ (vedi docs/rilascio.md)
+npm start                # build editor and player, open the app
+npm test                 # build the player and run all tests (including the player in a simulated browser)
+npm run export:example   # export the sample courses to out/ (SCORM 1.2, 2004, HTML)
+npm run test:ui          # open the real app, drive it with a script, check the saved files
+npm run dist:mac         # build the macOS app in dist/
 ```
 
-| Cartella | Contenuto |
+| Folder | Contents |
 | --- | --- |
-| `src/app/` | processo principale Electron: finestre, menu, protocollo `rq://`, IPC |
-| `src/editor/` | interfaccia dell'editor (Preact, TipTap) e modello con annulla/ripristina |
-| `src/core/` | formato del progetto, validazione, migrazioni, lettura e salvataggio |
-| `src/blocks/` | un modulo per tipo di blocco e i due registri ([docs/blocchi.md](docs/blocchi.md)) |
-| `src/player/` | player del pacchetto: motore, client SCORM, stato, tempo attivo, interfaccia |
-| `src/export/` | manifest, ZIP, creazione del pacchetto |
-| `src/fake-lms/` | LMS finto SCORM 1.2 e 2004 |
-| `src/shared/` | lingue e temi, condivisi da editor e player |
-| `examples/` | corsi di esempio it/en: `sicurezza-base` e `catalogo-completo` (tutti i blocchi) |
-| `docs/` | documento di sviluppo, roadmap, formato, decisioni, mockup |
+| `src/app/` | Electron main process: windows, menu, `rq://` protocol, IPC |
+| `src/editor/` | editor UI (Preact, TipTap) and the undo/redo model |
+| `src/core/` | project format, validation, migrations, load and save |
+| `src/blocks/` | one module per block type and the two registries |
+| `src/player/` | the player shipped in packages: engine, SCORM client, state, active time, UI |
+| `src/export/` | manifest, ZIP, package creation |
+| `src/fake-lms/` | fake SCORM 1.2 and 2004 LMS |
+| `src/shared/` | languages, themes and editor UI strings (`strings-en/`) |
+| `examples/` | it/en sample courses: `sicurezza-base` and `catalogo-completo` (all blocks) |
+| `docs/` | design documents (in Italian), roadmap, format, decisions |
 
-Documenti: [sviluppo-v1.md](docs/sviluppo-v1.md) · [roadmap.md](docs/roadmap.md) ·
-[formato-progetto.md](docs/formato-progetto.md) · [blocchi.md](docs/blocchi.md) · [decisioni.md](docs/decisioni.md)
+Editor UI strings are written in Italian in the code and translated with `_()`
+(`src/shared/ui-i18n.js`); `test/ui-strings.test.js` fails if an English translation is missing.
+Developer documentation is in Italian: [roadmap](docs/roadmap.md) · [format](docs/formato-progetto.md) ·
+[blocks](docs/blocchi.md) · [decisions](docs/decisioni.md) · [releasing](docs/rilascio.md).
 
-## Licenza
+## License
 
-L'editor è distribuito con licenza [GPLv3](LICENSE). Il player e i file generati hanno
-un'[eccezione di licenza](LICENSE-output-exception): i corsi esportati restano dell'autore e si
-possono distribuire con qualsiasi licenza.
+The editor is licensed under the [GPLv3](LICENSE). The player and the generated files carry an
+[output exception](LICENSE-output-exception): exported courses belong to their author and can be
+distributed under any license.

@@ -1,11 +1,13 @@
 import { RichText } from '../../editor/components/RichText.jsx';
 import { IconClose, IconPlus, IconUp, IconDown } from '../../editor/components/icons.jsx';
+import { _ } from '../../shared/ui-i18n.js';
 
 /**
  * Elenco modificabile di elementi con un titolo e un testo ricco (sezioni, schede, carte).
  * fields: { title: { name, placeholder }, body: { name, placeholder } }
+ * itemLabel, addLabel, removeLabel e i placeholder arrivano già tradotti da chi lo usa.
  */
-export function ItemsEditor({ block, ctx, list, fields, itemLabel, addLabel, min = 1 }) {
+export function ItemsEditor({ block, ctx, list, fields, itemLabel, addLabel, removeLabel, min = 1 }) {
   const items = block[list] || [];
   return (
     <div class="items-editor">
@@ -14,9 +16,9 @@ export function ItemsEditor({ block, ctx, list, fields, itemLabel, addLabel, min
           <div class="item-head">
             <span class="kicker">{itemLabel} {String(index + 1).padStart(2, '0')}</span>
             <span class="item-actions">
-              <button type="button" class="icon-btn" title="Sposta su" disabled={index === 0} onClick={() => ctx.moveItem(list, index, index - 1)}><IconUp /></button>
-              <button type="button" class="icon-btn" title="Sposta giù" disabled={index === items.length - 1} onClick={() => ctx.moveItem(list, index, index + 1)}><IconDown /></button>
-              <button type="button" class="icon-btn" title={`Rimuovi ${itemLabel.toLowerCase()}`} disabled={items.length <= min} onClick={() => ctx.removeItem(list, index)}><IconClose /></button>
+              <button type="button" class="icon-btn" title={_('Sposta su')} disabled={index === 0} onClick={() => ctx.moveItem(list, index, index - 1)}><IconUp /></button>
+              <button type="button" class="icon-btn" title={_('Sposta giù')} disabled={index === items.length - 1} onClick={() => ctx.moveItem(list, index, index + 1)}><IconDown /></button>
+              <button type="button" class="icon-btn" title={removeLabel} disabled={items.length <= min} onClick={() => ctx.removeItem(list, index)}><IconClose /></button>
             </span>
           </div>
           <input
@@ -44,13 +46,13 @@ export function ItemsEditor({ block, ctx, list, fields, itemLabel, addLabel, min
   );
 }
 
-/** Scelta tra poche opzioni come pulsanti affiancati (al posto di una select). */
+/** Scelta tra poche opzioni come pulsanti affiancati (al posto di una select). Le etichette delle opzioni sono in italiano e si traducono qui. */
 export function Segmented({ value, options, onChange, label }) {
   return (
     <div class="segmented segmented-inline" role="radiogroup" aria-label={label}>
       {Object.entries(options).map(([key, text]) => (
         <button type="button" role="radio" aria-checked={value === key} class={value === key ? 'is-active' : ''} onClick={() => value !== key && onChange(key)}>
-          {text}
+          {_(text)}
         </button>
       ))}
     </div>
@@ -65,8 +67,8 @@ export function MediaPicker({ ctx, value, fallback, accept, title, emptyLabel, o
   };
   return (
     <div class="media-picker">
-      <span class={`media-name${value ? '' : ' is-empty'}`}>{value || (fallback ? `${fallback} (lingua ${ctx.defaultLang.toUpperCase()})` : emptyLabel)}</span>
-      <button type="button" class="btn btn-small" onClick={choose}>{value ? 'Sostituisci…' : 'Scegli…'}</button>
+      <span class={`media-name${value ? '' : ' is-empty'}`}>{value || (fallback ? _('{file} (lingua {lang})', { file: fallback, lang: ctx.defaultLang.toUpperCase() }) : emptyLabel)}</span>
+      <button type="button" class="btn btn-small" onClick={choose}>{value ? _('Sostituisci…') : _('Scegli…')}</button>
     </div>
   );
 }

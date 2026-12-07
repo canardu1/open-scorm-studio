@@ -1,5 +1,6 @@
 /** Campi del pannello proprietà, generati dallo schema dei blocchi. */
 import { RichText } from './RichText.jsx';
+import { _ } from '../../shared/ui-i18n.js';
 
 export function Field({ label, hint, children, inline = false }) {
   return (
@@ -14,22 +15,23 @@ export function Field({ label, hint, children, inline = false }) {
 
 /** Un campo per una proprietà dello schema. */
 export function PropField({ name, spec, value, ctx, onChange }) {
-  const label = spec.label || name;
+  const label = spec.label ? _(spec.label) : name;
+  const hint = spec.hint ? _(spec.hint) : undefined;
   const translated = spec.translatable ? ctx.text(value) : value;
   const set = (v, options) => onChange(v, { translatable: spec.translatable, ...options });
 
   switch (spec.kind) {
     case 'enum':
       return (
-        <Field label={label} hint={spec.hint}>
+        <Field label={label} hint={hint}>
           <select value={value} onChange={(e) => set(e.currentTarget.value, { coalesce: false })}>
-            {spec.values.map((v) => <option value={v}>{spec.options?.[v] || v}</option>)}
+            {spec.values.map((v) => <option value={v}>{spec.options?.[v] ? _(spec.options[v]) : v}</option>)}
           </select>
         </Field>
       );
     case 'number':
       return (
-        <Field label={label} hint={spec.hint}>
+        <Field label={label} hint={hint}>
           <input
             type="number"
             min={spec.min}
@@ -65,13 +67,13 @@ export function PropField({ name, spec, value, ctx, onChange }) {
       );
     case 'text':
       return (
-        <Field label={label} hint={spec.hint}>
+        <Field label={label} hint={hint}>
           <input type="text" value={translated || ''} placeholder={ctx.placeholder(value, '')} onInput={(e) => set(e.currentTarget.value)} />
         </Field>
       );
     case 'code':
       return (
-        <Field label={label} hint={spec.hint}>
+        <Field label={label} hint={hint}>
           <textarea class="code" rows={6} spellcheck={false} value={value || ''} onInput={(e) => set(e.currentTarget.value)} />
         </Field>
       );
@@ -79,7 +81,7 @@ export function PropField({ name, spec, value, ctx, onChange }) {
       return (
         <Field label={label}>
           <span class="media-field">
-            <span class="media-name">{translated || 'Nessun file'}</span>
+            <span class="media-name">{translated || _('Nessun file')}</span>
             <button
               type="button"
               class="btn btn-small"
@@ -89,7 +91,7 @@ export function PropField({ name, spec, value, ctx, onChange }) {
                 if (rel) set(rel, { coalesce: false });
               }}
             >
-              Scegli…
+              {_('Scegli…')}
             </button>
           </span>
         </Field>

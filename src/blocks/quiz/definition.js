@@ -4,6 +4,7 @@
  *
  * Stato nel player: { viewed, selected: [answerId], attempts, correct }
  */
+import { _ } from '../../shared/ui-i18n.js';
 
 const TRUE_FALSE = [
   { id: 'true', text: 'Vero', correct: true },
@@ -133,11 +134,11 @@ export default {
     const errors = [];
     const answers = block.answers || [];
     const correct = answers.filter((a) => a.correct).length;
-    if (answers.length < 2) errors.push('answers: servono almeno due risposte');
-    if (correct === 0) errors.push('answers: segna almeno una risposta corretta');
-    if (block.variant !== 'multiple' && correct > 1) errors.push('answers: con risposta singola o vero/falso la risposta corretta è una sola');
-    if (block.variant === 'truefalse' && answers.length !== 2) errors.push('answers: vero/falso ha esattamente due risposte');
-    if (answers.length > 26) errors.push('answers: al massimo 26 risposte');
+    if (answers.length < 2) errors.push(`answers: ${_('servono almeno due risposte')}`);
+    if (correct === 0) errors.push(`answers: ${_('segna almeno una risposta corretta')}`);
+    if (block.variant !== 'multiple' && correct > 1) errors.push(`answers: ${_('con risposta singola o vero/falso la risposta corretta è una sola')}`);
+    if (block.variant === 'truefalse' && answers.length !== 2) errors.push(`answers: ${_('vero/falso ha esattamente due risposte')}`);
+    if (answers.length > 26) errors.push(`answers: ${_('al massimo 26 risposte')}`);
     return errors;
   }
 };

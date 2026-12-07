@@ -8,6 +8,7 @@ import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import { Placeholder } from '@tiptap/extensions';
 import { IconList, IconLink } from './icons.jsx';
+import { _ } from '../../shared/ui-i18n.js';
 
 export function RichText({ value, onChange, placeholder = '', toolbar = 'focus', onSlash, className = '', headings = true, label }) {
   const host = useRef(null);
@@ -37,7 +38,7 @@ export function RichText({ value, onChange, placeholder = '', toolbar = 'focus',
       ],
       content: value || '',
       editorProps: {
-        attributes: { class: 'rt-content', 'aria-label': label || 'Testo', role: 'textbox', 'aria-multiline': 'true' },
+        attributes: { class: 'rt-content', 'aria-label': label || _('Testo'), role: 'textbox', 'aria-multiline': 'true' },
         handleTextInput(view, _from, _to, text) {
           if (text !== '/' || !callbacks.current.onSlash) return false;
           const { $from } = view.state.selection;
@@ -95,17 +96,17 @@ export function RichText({ value, onChange, placeholder = '', toolbar = 'focus',
     <div class={`rt ${className}${focused ? ' is-focused' : ''}`}>
       {toolbar !== 'none' && (
         <div class={`rt-toolbar${showToolbar ? '' : ' is-hidden'}`} onMouseDown={(e) => e.preventDefault()}>
-          <button type="button" class={'rt-btn rt-bold' + active('bold')} title="Grassetto (⌘B)" onMouseDown={run((c) => c.toggleBold())}>B</button>
-          <button type="button" class={'rt-btn rt-italic' + active('italic')} title="Corsivo (⌘I)" onMouseDown={run((c) => c.toggleItalic())}>I</button>
-          {headings && <button type="button" class={'rt-btn' + active('heading', { level: 2 })} title="Titolo" onMouseDown={run((c) => c.toggleHeading({ level: 2 }))}>H2</button>}
-          <button type="button" class={'rt-btn' + active('bulletList')} title="Elenco puntato" onMouseDown={run((c) => c.toggleBulletList())}><IconList /></button>
+          <button type="button" class={'rt-btn rt-bold' + active('bold')} title={_('Grassetto (⌘B)')} onMouseDown={run((c) => c.toggleBold())}>B</button>
+          <button type="button" class={'rt-btn rt-italic' + active('italic')} title={_('Corsivo (⌘I)')} onMouseDown={run((c) => c.toggleItalic())}>I</button>
+          {headings && <button type="button" class={'rt-btn' + active('heading', { level: 2 })} title={_('Titolo')} onMouseDown={run((c) => c.toggleHeading({ level: 2 }))}>H2</button>}
+          <button type="button" class={'rt-btn' + active('bulletList')} title={_('Elenco puntato')} onMouseDown={run((c) => c.toggleBulletList())}><IconList /></button>
           <button type="button" class={'rt-btn' + active('link')} title="Link" onMouseDown={openLink}><IconLink /></button>
           {linkOpen && (
             <form class="rt-link" onSubmit={applyLink} onMouseDown={(e) => e.stopPropagation()}>
               <input
                 type="text"
                 value={linkValue}
-                placeholder="https://… (vuoto per togliere il link)"
+                placeholder={_('https://… (vuoto per togliere il link)')}
                 onInput={(e) => setLinkValue(e.currentTarget.value)}
                 onKeyDown={(e) => e.key === 'Escape' && setLinkOpen(false)}
                 ref={(el) => el && setTimeout(() => el.focus(), 0)}

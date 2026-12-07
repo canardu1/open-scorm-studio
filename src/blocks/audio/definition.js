@@ -2,6 +2,8 @@
  * Blocco Audio: file audio (anche diverso per lingua) con trascrizione.
  * Stato nel player: { viewed, ended }
  */
+import { _ } from '../../shared/ui-i18n.js';
+
 export default {
   type: 'audio',
   label: 'Audio',
@@ -17,6 +19,6 @@ export default {
     return block.requireFull ? Boolean(state?.ended) : Boolean(state?.viewed);
   },
   validate(block, { defaultLanguage }) {
-    return block.src?.[defaultLanguage] ? [] : [`src: manca il file audio nella lingua predefinita (${defaultLanguage})`];
+    return block.src?.[defaultLanguage] ? [] : [`src: ${_('manca il file audio nella lingua predefinita ({lang})', { lang: defaultLanguage })}`];
   }
 };

@@ -2,10 +2,11 @@
 
 RQ Studio crea corsi e-learning a blocchi e li esporta in SCORM 1.2, SCORM 2004 o HTML.
 Un corso è una cartella `.rqcourse` sul tuo computer: puoi copiarla, metterla in un cloud o in git.
+L'editor è in italiano e in inglese (*Vista → Lingua dell'interfaccia*). [English](guide.md)
 
 ## Installazione
 
-1. Scarica `RQ Studio-<versione>-universal.dmg` dalla pagina
+1. Scarica `RQ-Studio-<versione>-universal.dmg` dalla pagina
    [Releases](https://github.com/canardu1/scorminator/releases) (va bene per Mac Apple Silicon e Intel).
 2. Apri il file .dmg e trascina RQ Studio nella cartella Applicazioni.
 3. **Primo avvio.** L'app non è firmata con un certificato Apple, quindi macOS la blocca la prima volta

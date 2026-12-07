@@ -5,6 +5,7 @@
  */
 
 import fs from 'node:fs/promises';
+import { _ } from '../shared/ui-i18n.js';
 import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -61,7 +62,7 @@ export async function writeZip(outputPath, entries, { date = new Date() } = {}) 
     for (const entry of entries) {
       const name = Buffer.from(entry.name.split(path.sep).join('/'), 'utf8');
       const stat = await fs.stat(entry.path);
-      if (stat.size >= 0xffffffff) throw new Error(`File troppo grande per lo ZIP: ${entry.name}`);
+      if (stat.size >= 0xffffffff) throw new Error(_('File troppo grande per lo ZIP: {file}', { file: entry.name }));
       const deflate = DEFLATE_EXTENSIONS.has(path.extname(entry.path).toLowerCase()) && stat.size <= DEFLATE_MAX;
 
       let crc;
@@ -108,7 +109,7 @@ export async function writeZip(outputPath, entries, { date = new Date() } = {}) 
       record.writeUInt16LE(name.length, 28);
       record.writeUInt32LE(headerOffset, 42);
       central.push(record, name);
-      if (offset >= 0xffffffff) throw new Error('Pacchetto troppo grande (oltre 4 GB).');
+      if (offset >= 0xffffffff) throw new Error(_('Pacchetto troppo grande (oltre 4 GB).'));
     }
 
     const centralOffset = offset;

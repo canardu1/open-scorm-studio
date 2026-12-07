@@ -1,5 +1,6 @@
 /** Blocco Tab: contenuti a schede. */
 import { sectionsComplete, requireAllProp } from '../sections.js';
+import { _ } from '../../shared/ui-i18n.js';
 
 export default {
   type: 'tabs',
@@ -20,6 +21,6 @@ export default {
   },
   isComplete: sectionsComplete('items'),
   validate(block) {
-    return (block.items || []).length ? [] : ['items: aggiungi almeno una scheda'];
+    return (block.items || []).length ? [] : [`items: ${_('aggiungi almeno una scheda')}`];
   }
 };

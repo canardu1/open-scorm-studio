@@ -17,6 +17,7 @@ import { TranslationsTab } from './components/TranslationsTab.jsx';
 import { ExportTab, ExportResult } from './components/ExportTab.jsx';
 import { LmsTest } from './components/LmsTest.jsx';
 import { UpdateNotice } from './components/UpdateNotice.jsx';
+import { _ } from '../shared/ui-i18n.js';
 
 const SAVE_DELAY = 700;
 const PREVIEW_DELAY = 600;
@@ -187,10 +188,10 @@ function ProjectEditor({ store, windowKey }) {
       {tab === 'export' && <ExportTab runExport={runExport} lastExport={lastExport} busy={exporting} onTest={async () => { await save(); setLmsTest(true); }} />}
       {lmsTest && <LmsTest windowKey={windowKey} onClose={() => setLmsTest(false)} />}
       {largePreview && (
-        <div class="overlay" role="dialog" aria-modal="true" aria-label="Anteprima">
+        <div class="overlay" role="dialog" aria-modal="true" aria-label={_('Anteprima')}>
           <div class="overlay-bar">
-            <span class="kicker accent">Anteprima // Player</span>
-            <button type="button" class="btn" onClick={() => setLargePreview(false)}>Chiudi (Esc)</button>
+            <span class="kicker accent">{_('Anteprima // Player')}</span>
+            <button type="button" class="btn" onClick={() => setLargePreview(false)}>{_('Chiudi (Esc)')}</button>
           </div>
           <PlayerFrame windowKey={windowKey} revision={revision} selection={state.selection} className="is-large" />
         </div>

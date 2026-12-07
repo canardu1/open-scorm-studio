@@ -12,6 +12,7 @@
 
 import { createBlock, validateBlock } from '../blocks/schema.js';
 import { missingLanguages, isLocalized } from '../shared/i18n.js';
+import { _ } from '../shared/ui-i18n.js';
 
 export const SCHEMA_VERSION = 3;
 export const PROJECT_EXTENSION = '.rqcourse';
@@ -106,55 +107,55 @@ export function scormSettings(course) {
 export function validateProject(project, registry) {
   const errors = [];
   const { course, lessons } = project || {};
-  if (!course) return ['course.json mancante'];
+  if (!course) return [_('course.json mancante')];
   const languages = Array.isArray(course.languages) ? course.languages : [];
   const defaultLanguage = course.defaultLanguage;
 
-  if (!languages.length) errors.push('Corso: indica almeno una lingua.');
-  for (const lang of languages) if (!LANGUAGE_PATTERN.test(lang)) errors.push(`Corso: codice lingua non valido "${lang}".`);
-  if (!languages.includes(defaultLanguage)) errors.push('Corso: la lingua predefinita deve essere tra le lingue del corso.');
+  if (!languages.length) errors.push(_('Corso: indica almeno una lingua.'));
+  for (const lang of languages) if (!LANGUAGE_PATTERN.test(lang)) errors.push(_('Corso: codice lingua non valido "{lang}".', { lang }));
+  if (!languages.includes(defaultLanguage)) errors.push(_('Corso: la lingua predefinita deve essere tra le lingue del corso.'));
   if (!isLocalized(course.title) || missingLanguages(course.title, [defaultLanguage]).length) {
-    errors.push('Corso: manca il titolo nella lingua predefinita.');
+    errors.push(_('Corso: manca il titolo nella lingua predefinita.'));
   }
 
   const scorm = scormSettings(course);
-  if (!['1.2', '2004'].includes(scorm.version)) errors.push('SCORM: versione non supportata.');
-  if (!['all-lessons', 'final-test', 'both'].includes(scorm.completion)) errors.push('SCORM: regola di completamento non valida.');
-  if (!['weighted', 'final-test'].includes(scorm.scoreSource)) errors.push('SCORM: origine del punteggio non valida.');
-  if (!(scorm.passThreshold >= 0 && scorm.passThreshold <= 100)) errors.push('SCORM: la soglia deve essere tra 0 e 100.');
-  if (!['failed', 'incomplete'].includes(scorm.onFail)) errors.push('SCORM: valore di mancato superamento non valido.');
-  if (!(scorm.idleMinutes >= 1)) errors.push('SCORM: il tempo di inattività deve essere di almeno 1 minuto.');
+  if (!['1.2', '2004'].includes(scorm.version)) errors.push(_('SCORM: versione non supportata.'));
+  if (!['all-lessons', 'final-test', 'both'].includes(scorm.completion)) errors.push(_('SCORM: regola di completamento non valida.'));
+  if (!['weighted', 'final-test'].includes(scorm.scoreSource)) errors.push(_('SCORM: origine del punteggio non valida.'));
+  if (!(scorm.passThreshold >= 0 && scorm.passThreshold <= 100)) errors.push(_('SCORM: la soglia deve essere tra 0 e 100.'));
+  if (!['failed', 'incomplete'].includes(scorm.onFail)) errors.push(_('SCORM: valore di mancato superamento non valido.'));
+  if (!(scorm.idleMinutes >= 1)) errors.push(_('SCORM: il tempo di inattività deve essere di almeno 1 minuto.'));
 
-  if (!Array.isArray(lessons) || !lessons.length) errors.push('Aggiungi almeno una lezione.');
+  if (!Array.isArray(lessons) || !lessons.length) errors.push(_('Aggiungi almeno una lezione.'));
   const lessonIds = new Set();
   const blockIds = new Set();
   (lessons || []).forEach((lesson, index) => {
-    const label = `Lezione ${index + 1}`;
-    if (!LESSON_ID_PATTERN.test(lesson.id || '')) errors.push(`${label}: id non valido "${lesson.id}".`);
-    if (lessonIds.has(lesson.id)) errors.push(`${label}: id duplicato "${lesson.id}".`);
+    const label = _('Lezione {n}', { n: index + 1 });
+    if (!LESSON_ID_PATTERN.test(lesson.id || '')) errors.push(_('{where}: id non valido "{id}".', { where: label, id: lesson.id }));
+    if (lessonIds.has(lesson.id)) errors.push(_('{where}: id duplicato "{id}".', { where: label, id: lesson.id }));
     lessonIds.add(lesson.id);
-    if (missingLanguages(lesson.title, [defaultLanguage]).length) errors.push(`${label}: manca il titolo.`);
-    if (!(lesson.minTimeSeconds >= 0)) errors.push(`${label}: tempo minimo non valido.`);
-    if (!['free', 'after-previous'].includes(lesson.unlock)) errors.push(`${label}: regola di sblocco non valida.`);
+    if (missingLanguages(lesson.title, [defaultLanguage]).length) errors.push(_('{where}: manca il titolo.', { where: label }));
+    if (!(lesson.minTimeSeconds >= 0)) errors.push(_('{where}: tempo minimo non valido.', { where: label }));
+    if (!['free', 'after-previous'].includes(lesson.unlock)) errors.push(_('{where}: regola di sblocco non valida.', { where: label }));
     (lesson.blocks || []).forEach((block, blockIndex) => {
-      const blabel = `${label}, blocco ${blockIndex + 1}`;
+      const blabel = _('Lezione {n}, blocco {b}', { n: index + 1, b: blockIndex + 1 });
       const def = registry.get(block.type);
       if (!def) {
-        errors.push(`${blabel}: tipo sconosciuto "${block.type}".`);
+        errors.push(_('{where}: tipo sconosciuto "{type}".', { where: blabel, type: block.type }));
         return;
       }
-      if (!block.id) errors.push(`${blabel}: id mancante.`);
-      else if (blockIds.has(block.id)) errors.push(`${blabel}: id duplicato "${block.id}".`);
+      if (!block.id) errors.push(_('{where}: id mancante.', { where: blabel }));
+      else if (blockIds.has(block.id)) errors.push(_('{where}: id duplicato "{id}".', { where: blabel, id: block.id }));
       blockIds.add(block.id);
       for (const message of validateBlock(def, block, { languages, defaultLanguage })) {
-        errors.push(`${blabel} (${def.label}): ${message}`);
+        errors.push(`${blabel} (${_(def.label)}): ${message}`);
       }
     });
   });
 
   const hasFinalTest = (lessons || []).some((l) => (l.blocks || []).some((b) => registry.get(b.type)?.finalTest));
   if (!hasFinalTest && (scorm.completion !== 'all-lessons' || scorm.scoreSource === 'final-test')) {
-    errors.push('SCORM: le regole usano la verifica finale, ma il corso non ne contiene una.');
+    errors.push(_('SCORM: le regole usano la verifica finale, ma il corso non ne contiene una.'));
   }
   return errors;
 }

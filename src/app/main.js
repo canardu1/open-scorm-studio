@@ -17,6 +17,9 @@ import { createRecent } from './recent.js';
 import { importMedia } from './media.js';
 import { buildMenu } from './menu.js';
 import { checkForUpdate, dismissUpdate, RELEASES_PAGE } from './updates.js';
+import { createSettings } from './settings.js';
+import '../shared/strings-en/index.js';
+import { _, setUiLanguage, uiLanguage, uiLanguageFromLocale } from '../shared/ui-i18n.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const EDITOR_DIR = path.join(ROOT, 'build', 'editor');
@@ -231,10 +234,10 @@ async function sendOpen(ctx, payload) {
 
 async function chooseNewProject(parent) {
   const result = await dialog.showSaveDialog(parent, {
-    title: 'Nuovo corso',
-    defaultPath: path.join(app.getPath('documents'), 'Nuovo corso.rqcourse'),
+    title: _('Nuovo corso'),
+    defaultPath: path.join(app.getPath('documents'), _('Nuovo corso') + '.rqcourse'),
     buttonLabel: 'Crea',
-    nameFieldLabel: 'Nome del corso:',
+    nameFieldLabel: _('Nome del corso:'),
     properties: ['createDirectory']
   });
   if (result.canceled || !result.filePath) return null;
@@ -247,8 +250,8 @@ async function chooseNewProject(parent) {
 
 async function chooseExistingProject(parent) {
   const result = await dialog.showOpenDialog(parent, {
-    title: 'Apri corso',
-    message: 'Scegli la cartella del corso (.rqcourse)',
+    title: _('Apri corso'),
+    message: _('Scegli la cartella del corso (.rqcourse)'),
     defaultPath: app.getPath('documents'),
     properties: ['openDirectory', 'treatPackageAsDirectory']
   });
@@ -261,7 +264,8 @@ async function exampleCopy() {
   const base = path.join(app.getPath('documents'), PRODUCT);
   await fs.mkdir(base, { recursive: true });
   for (let n = 1; ; n += 1) {
-    const dir = path.join(base, n === 1 ? 'Esempio sicurezza.rqcourse' : `Esempio sicurezza ${n}.rqcourse`);
+    const name = _('Esempio sicurezza');
+    const dir = path.join(base, n === 1 ? `${name}.rqcourse` : `${name} ${n}.rqcourse`);
     try {
       await fs.access(dir);
     } catch {
@@ -288,7 +292,38 @@ async function menuOpen(kind, dir) {
       sendOpen(ctx, await openInContext(ctx, target));
     }
   } catch (error) {
-    dialog.showErrorBox('Impossibile aprire il corso', error.message);
+    dialog.showErrorBox(_('Impossibile aprire il corso'), error.message);
+  }
+}
+
+let settings = null;
+
+function refreshMenu() {
+  Menu.setApplicationMenu(buildMenu({ app, product: PRODUCT, open: menuOpen, command: sendCommand, recent, uiLanguage: uiLanguage(), setUiLanguage: changeUiLanguage }));
+}
+
+/** Cambia la lingua dell'interfaccia: salva i corsi aperti, poi ricarica le finestre (il corso resta aperto). */
+async function changeUiLanguage(lang) {
+  if (lang === uiLanguage()) return;
+  setUiLanguage(lang);
+  await settings.set({ uiLanguage: lang });
+  refreshMenu();
+  for (const ctx of contexts.values()) {
+    if (ctx.win.isDestroyed()) continue;
+    await new Promise((resolve) => {
+      const timer = setTimeout(done, 2000);
+      function done() {
+        clearTimeout(timer);
+        ipcMain.removeListener('app:flushed', onFlushed);
+        resolve();
+      }
+      function onFlushed(e) {
+        if (e.sender === ctx.win.webContents) done();
+      }
+      ipcMain.on('app:flushed', onFlushed);
+      ctx.win.webContents.send('app:command', 'flush');
+    });
+    if (!ctx.win.isDestroyed()) ctx.win.webContents.reload();
   }
 }
 
@@ -300,6 +335,7 @@ function sendCommand(command) {
 // ------------------------------------------------------------------ IPC
 
 function registerIpc() {
+  ipcMain.on('app:ui-language', (event) => { event.returnValue = uiLanguage(); });
   ipcMain.handle('app:startup', async (event) => {
     const ctx = contextOf(event);
     return {
@@ -333,7 +369,7 @@ function registerIpc() {
 
   ipcMain.handle('project:save', async (event, project) => {
     const ctx = contextOf(event);
-    if (!ctx.dir) throw new Error('Nessun progetto aperto');
+    if (!ctx.dir) throw new Error(_('Nessun progetto aperto'));
     const result = await ctx.store.save(project);
     ctx.project = project;
     ctx.win.setDocumentEdited(false);
@@ -350,29 +386,29 @@ function registerIpc() {
     ctx.win.setDocumentEdited(Boolean(dirty));
   });
 
-  ipcMain.handle('media:import', async (event, { accept = [], title = 'Scegli un file' } = {}) => {
+  ipcMain.handle('media:import', async (event, { accept = [], title = _('Scegli un file') } = {}) => {
     const ctx = contextOf(event);
     const result = await dialog.showOpenDialog(ctx.win, {
       title,
       properties: ['openFile'],
-      filters: accept.length ? [{ name: 'File supportati', extensions: accept }] : []
+      filters: accept.length ? [{ name: _('File supportati'), extensions: accept }] : []
     });
     if (result.canceled || !result.filePaths[0]) return null;
     return importMedia(ctx.dir, result.filePaths[0]);
   });
 
-  ipcMain.handle('file:read-text', async (event, { accept = ['csv', 'txt'], title = 'Scegli un file' } = {}) => {
+  ipcMain.handle('file:read-text', async (event, { accept = ['csv', 'txt'], title = _('Scegli un file') } = {}) => {
     const ctx = contextOf(event);
-    const result = await dialog.showOpenDialog(ctx.win, { title, properties: ['openFile'], filters: [{ name: 'Testo', extensions: accept }] });
+    const result = await dialog.showOpenDialog(ctx.win, { title, properties: ['openFile'], filters: [{ name: _('Testo'), extensions: accept }] });
     if (result.canceled || !result.filePaths[0]) return null;
     const full = result.filePaths[0];
-    if ((await fs.stat(full)).size > 5 * 1024 * 1024) throw new Error('Il file supera i 5 MB.');
+    if ((await fs.stat(full)).size > 5 * 1024 * 1024) throw new Error(_('Il file supera i 5 MB.'));
     return { name: path.basename(full), content: await fs.readFile(full, 'utf8') };
   });
 
-  ipcMain.handle('file:save-text', async (event, { content, defaultName = 'file.csv', title = 'Salva il file', accept = ['csv'] } = {}) => {
+  ipcMain.handle('file:save-text', async (event, { content, defaultName = 'file.csv', title = _('Salva il file'), accept = ['csv'] } = {}) => {
     const ctx = contextOf(event);
-    const result = await dialog.showSaveDialog(ctx.win, { title, defaultPath: defaultName, filters: [{ name: 'Testo', extensions: accept }] });
+    const result = await dialog.showSaveDialog(ctx.win, { title, defaultPath: defaultName, filters: [{ name: _('Testo'), extensions: accept }] });
     if (result.canceled || !result.filePath) return null;
     await fs.writeFile(result.filePath, String(content), 'utf8');
     return { path: result.filePath };
@@ -388,9 +424,9 @@ function registerIpc() {
     const title = t(project.course.title, project.course.defaultLanguage);
     // Solo per le prove automatiche (con RQ_SCREENSHOT): esporta senza chiedere dove.
     const result = process.env.RQ_SCREENSHOT && process.env.RQ_EXPORT_TO ? { filePath: process.env.RQ_EXPORT_TO } : await dialog.showSaveDialog(ctx.win, {
-      title: 'Esporta il corso',
+      title: _('Esporta il corso'),
       defaultPath: path.join(path.dirname(ctx.dir), `${slugify(title)}-${names[target]}.zip`),
-      filters: [{ name: 'Pacchetto ZIP', extensions: ['zip'] }]
+      filters: [{ name: _('Pacchetto ZIP'), extensions: ['zip'] }]
     });
     if (result.canceled || !result.filePath) return null;
     try {
@@ -465,7 +501,10 @@ async function screenshot(ctx) {
 app.whenReady().then(async () => {
   protocol.handle('rq', handleRq);
   registerIpc();
-  Menu.setApplicationMenu(buildMenu({ app, product: PRODUCT, open: menuOpen, command: sendCommand, recent }));
+  settings = createSettings(app.getPath('userData'));
+  const saved = (await settings.load()).uiLanguage;
+  setUiLanguage(process.env.RQ_UI_LANG || saved || uiLanguageFromLocale(app.getPreferredSystemLanguages?.()[0] || app.getLocale()));
+  refreshMenu();
   const ctx = createWindow();
   if (process.env.RQ_SCREENSHOT) {
     const [w, h] = (process.env.RQ_SIZE || '1440x1000').split('x').map(Number);
@@ -475,7 +514,7 @@ app.whenReady().then(async () => {
     try {
       sendOpen(ctx, await openInContext(ctx, path.resolve(process.env.RQ_OPEN)));
     } catch (error) {
-      dialog.showErrorBox('Impossibile aprire il corso', error.message);
+      dialog.showErrorBox(_('Impossibile aprire il corso'), error.message);
     }
   }
   app.on('activate', () => {

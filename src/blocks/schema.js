@@ -16,6 +16,7 @@
  */
 
 import { isLocalized, missingLanguages } from '../shared/i18n.js';
+import { _ } from '../shared/ui-i18n.js';
 
 /** Campi presenti in ogni blocco, oltre alle proprietà del tipo. */
 export const COMMON_FIELDS = ['id', 'type', 'label', 'cssClass'];
@@ -127,26 +128,26 @@ export function validateBlock(definition, block, { languages = [], defaultLangua
   walkProps(definition, block, (spec, value, path) => {
     if (spec.translatable) {
       if (value != null && !isLocalized(value)) {
-        errors.push(`${where(path)}: deve essere un oggetto per lingua`);
+        errors.push(`${where(path)}: ` + _('deve essere un oggetto per lingua'));
         return;
       }
       if (spec.required && defaultLanguage && missingLanguages(value, [defaultLanguage]).length) {
-        errors.push(`${where(path)}: manca il testo nella lingua predefinita (${defaultLanguage})`);
+        errors.push(`${where(path)}: ` + _('manca il testo nella lingua predefinita ({lang})', { lang: defaultLanguage }));
       }
       return;
     }
     if (spec.kind === 'enum' && !spec.values.includes(value)) {
-      errors.push(`${where(path)}: valore non ammesso "${value}"`);
+      errors.push(`${where(path)}: ` + _('valore non ammesso "{value}"', { value }));
     }
     if (spec.kind === 'number') {
-      if (typeof value !== 'number' || Number.isNaN(value)) errors.push(`${where(path)}: deve essere un numero`);
+      if (typeof value !== 'number' || Number.isNaN(value)) errors.push(`${where(path)}: ` + _('deve essere un numero'));
       else if ((spec.min != null && value < spec.min) || (spec.max != null && value > spec.max)) {
-        errors.push(`${where(path)}: fuori intervallo`);
+        errors.push(`${where(path)}: ` + _('fuori intervallo'));
       }
     }
-    if (spec.kind === 'boolean' && typeof value !== 'boolean') errors.push(`${where(path)}: deve essere vero o falso`);
+    if (spec.kind === 'boolean' && typeof value !== 'boolean') errors.push(`${where(path)}: ` + _('deve essere vero o falso'));
     if (spec.required && (spec.kind === 'media' || spec.kind === 'text') && !value) {
-      errors.push(`${where(path)}: obbligatorio`);
+      errors.push(`${where(path)}: ` + _('obbligatorio'));
     }
   });
   if (typeof definition.validate === 'function') {

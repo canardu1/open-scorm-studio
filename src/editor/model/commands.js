@@ -9,6 +9,7 @@
 import { blockDefinitions } from '../../blocks/definitions.js';
 import { createBlock, generateId, createItem } from '../../blocks/schema.js';
 import { newLesson } from '../../core/format.js';
+import { _ } from '../../shared/ui-i18n.js';
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -68,7 +69,7 @@ function uniqueBlockId(project) {
 
 // ------------------------------------------------------------------ lezioni
 
-export function addLesson(project, { title = 'Nuova lezione', language, index } = {}) {
+export function addLesson(project, { title = _('Nuova lezione'), language, index } = {}) {
   const lang = language || project.course.defaultLanguage;
   const lesson = newLesson({ title, language: lang, existingIds: project.lessons.map((l) => l.id) });
   const lessons = project.lessons.slice();

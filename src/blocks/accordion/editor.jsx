@@ -1,4 +1,5 @@
 import { ItemsEditor } from '../shared/ItemsEditor.jsx';
+import { _ } from '../../shared/ui-i18n.js';
 
 export function AccordionEditor({ block, ctx }) {
   return (
@@ -6,11 +7,19 @@ export function AccordionEditor({ block, ctx }) {
       block={block}
       ctx={ctx}
       list="items"
-      itemLabel="Sezione"
-      addLabel="Aggiungi sezione"
-      fields={{ title: { name: 'title', placeholder: 'Titolo della sezione' }, body: { name: 'html', placeholder: 'Contenuto della sezione' } }}
+      itemLabel={_('Sezione')}
+      addLabel={_('Aggiungi sezione')}
+      removeLabel={_('Rimuovi sezione')}
+      fields={{ title: { name: 'title', placeholder: _('Titolo della sezione') }, body: { name: 'html', placeholder: _('Contenuto della sezione') } }}
     />
   );
 }
 
-export default { component: AccordionEditor, inline: ['items'], subtitle: (block) => `${(block.items || []).length} ${(block.items || []).length === 1 ? 'sezione' : 'sezioni'}` };
+export default {
+  component: AccordionEditor,
+  inline: ['items'],
+  subtitle: (block) => {
+    const n = (block.items || []).length;
+    return n === 1 ? _('{n} sezione', { n }) : _('{n} sezioni', { n });
+  }
+};

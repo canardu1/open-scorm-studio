@@ -3,6 +3,7 @@
  * Stato nel player: { viewed, ended, position }  (position: secondi più avanti già visti)
  * Sottotitoli: un file VTT per lingua in captions; si vede quello della lingua corrente.
  */
+import { _ } from '../../shared/ui-i18n.js';
 
 /** Riconosce un link YouTube o Vimeo. Restituisce { provider, id, hash } oppure null. */
 export function parseVideoUrl(url) {
@@ -50,11 +51,11 @@ export default {
   },
   validate(block, { defaultLanguage }) {
     if (block.source === 'file') {
-      return block.src?.[defaultLanguage] ? [] : [`src: manca il file video nella lingua predefinita (${defaultLanguage})`];
+      return block.src?.[defaultLanguage] ? [] : [`src: ${_('manca il file video nella lingua predefinita ({lang})', { lang: defaultLanguage })}`];
     }
     const parsed = parseVideoUrl(block.url?.[defaultLanguage]);
-    if (!parsed) return [`url: serve un link ${block.source === 'vimeo' ? 'Vimeo' : 'YouTube'} valido (${defaultLanguage})`];
-    if (parsed.provider !== block.source) return [`url: il link è di ${parsed.provider === 'vimeo' ? 'Vimeo' : 'YouTube'}, ma l'origine scelta è un'altra`];
+    if (!parsed) return [`url: ${_('serve un link {provider} valido ({lang})', { provider: block.source === 'vimeo' ? 'Vimeo' : 'YouTube', lang: defaultLanguage })}`];
+    if (parsed.provider !== block.source) return [`url: ${_("il link è di {provider}, ma l'origine scelta è un'altra", { provider: parsed.provider === 'vimeo' ? 'Vimeo' : 'YouTube' })}`];
     return [];
   }
 };

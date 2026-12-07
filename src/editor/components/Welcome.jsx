@@ -1,4 +1,6 @@
 /** Schermata iniziale: nuovo corso, apri, esempio, recenti. */
+import { _ } from '../../shared/ui-i18n.js';
+
 export function Welcome({ recent, onNew, onOpen, onExample, error }) {
   return (
     <div class="welcome">
@@ -6,16 +8,16 @@ export function Welcome({ recent, onNew, onOpen, onExample, error }) {
       <div class="welcome-inner">
         <div class="kicker accent">SCORM // Editor</div>
         <h1 class="display welcome-title">RQ Studio</h1>
-        <p class="welcome-lead">Corsi a blocchi per qualsiasi LMS. Più lingue in un solo pacchetto, tempo di fruizione credibile, progetti versionabili.</p>
+        <p class="welcome-lead">{_('Corsi a blocchi per qualsiasi LMS. Più lingue in un solo pacchetto, tempo di fruizione credibile, progetti versionabili.')}</p>
         <div class="welcome-actions">
-          <button type="button" class="btn btn-primary btn-lg" onClick={onNew}>Nuovo corso</button>
-          <button type="button" class="btn btn-lg" onClick={() => onOpen()}>Apri corso…</button>
-          <button type="button" class="btn-link" onClick={onExample}>Apri il corso di esempio</button>
+          <button type="button" class="btn btn-primary btn-lg" onClick={onNew}>{_('Nuovo corso')}</button>
+          <button type="button" class="btn btn-lg" onClick={() => onOpen()}>{_('Apri corso…')}</button>
+          <button type="button" class="btn-link" onClick={onExample}>{_('Apri il corso di esempio')}</button>
         </div>
         {error && <div class="notice is-error" role="alert">{error}</div>}
         {recent.length > 0 && (
           <section class="recent">
-            <div class="kicker">Recenti</div>
+            <div class="kicker">{_('Recenti')}</div>
             <ul>
               {recent.map((r) => (
                 <li>

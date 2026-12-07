@@ -7,6 +7,7 @@
 import { walkProps } from '../blocks/schema.js';
 import { isLocalized } from '../shared/i18n.js';
 import { parseCsv } from './questions-csv.js';
+import { _ } from '../shared/ui-i18n.js';
 
 const filled = (v) => typeof v === 'string' && v.replace(/<[^>]*>/g, '').trim() !== '';
 
@@ -14,10 +15,10 @@ const filled = (v) => typeof v === 'string' && v.replace(/<[^>]*>/g, '').trim() 
 export function translationEntries(project, registry) {
   const { course, lessons } = project;
   const out = [];
-  out.push({ key: 'course.title', group: 'course', kind: 'text', label: 'Titolo del corso', value: course.title, path: ['course', 'title'] });
-  out.push({ key: 'course.description', group: 'course', kind: 'text', label: 'Descrizione del corso', value: course.description || {}, path: ['course', 'description'] });
+  out.push({ key: 'course.title', group: 'course', kind: 'text', label: _('Titolo del corso'), value: course.title, path: ['course', 'title'] });
+  out.push({ key: 'course.description', group: 'course', kind: 'text', label: _('Descrizione del corso'), value: course.description || {}, path: ['course', 'description'] });
   for (const lesson of lessons) {
-    out.push({ key: `lesson.${lesson.id}.title`, group: lesson.id, kind: 'text', label: 'Titolo della lezione', value: lesson.title, path: ['lesson', lesson.id, 'title'] });
+    out.push({ key: `lesson.${lesson.id}.title`, group: lesson.id, kind: 'text', label: _('Titolo della lezione'), value: lesson.title, path: ['lesson', lesson.id, 'title'] });
     for (const block of lesson.blocks) {
       const def = registry.get(block.type);
       if (!def) continue;
@@ -37,7 +38,7 @@ export function translationEntries(project, registry) {
             idPath.push(seg);
           }
         }
-        const label = [def.label, spec.label || path[path.length - 1], labels.length ? labels.join('.') : ''].filter(Boolean).join(' · ');
+        const label = [_(def.label), spec.label ? _(spec.label) : path[path.length - 1], labels.length ? labels.join('.') : ''].filter(Boolean).join(' · ');
         out.push({
           key: `block.${block.id}.${idPath.join('.')}`,
           group: lesson.id,
@@ -93,7 +94,7 @@ export function translationsToCsv(project, registry, { languages = project.cours
   const lessonNo = new Map(project.lessons.map((l, i) => [l.id, String(i + 1).padStart(2, '0')]));
   const rows = [['id', 'dove', ...languages]];
   for (const entry of entries) {
-    const where = entry.group === 'course' ? entry.label : `Lezione ${lessonNo.get(entry.group)} · ${entry.label}`;
+    const where = entry.group === 'course' ? entry.label : _('Lezione {n} · {label}', { n: lessonNo.get(entry.group), label: entry.label });
     rows.push([entry.key, where, ...languages.map((l) => entry.value?.[l] ?? '')]);
   }
   return String.fromCharCode(0xfeff) + rows.map((r) => r.map(quote).join(';')).join('\r\n') + '\r\n';
@@ -105,10 +106,10 @@ export function translationsToCsv(project, registry, { languages = project.cours
  */
 export function translationsFromCsv(project, registry, text) {
   const rows = parseCsv(text);
-  if (!rows.length) return { updates: [], unknown: [], ignoredColumns: [], errors: ['Il file è vuoto.'] };
+  if (!rows.length) return { updates: [], unknown: [], ignoredColumns: [], errors: [_('Il file è vuoto.')] };
   const header = rows[0].map((h) => h.trim().toLowerCase());
   const idCol = header.indexOf('id');
-  if (idCol < 0) return { updates: [], unknown: [], ignoredColumns: [], errors: ['Manca la colonna «id» nella prima riga.'] };
+  if (idCol < 0) return { updates: [], unknown: [], ignoredColumns: [], errors: [_('Manca la colonna «id» nella prima riga.')] };
   const known = new Set(project.course.languages);
   const langCols = [];
   const ignoredColumns = [];

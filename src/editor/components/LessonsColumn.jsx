@@ -5,6 +5,7 @@ import { pad2 } from '../use-store.js';
 import { dragState } from './drag.js';
 import { blockDefinitions } from '../../blocks/definitions.js';
 import { missingCounts } from '../../core/translations.js';
+import { _ } from '../../shared/ui-i18n.js';
 
 function LessonCard({ store, lesson, index, selected, lang, defaultLang }) {
   const [over, setOver] = useState(null);
@@ -57,10 +58,10 @@ function LessonCard({ store, lesson, index, selected, lang, defaultLang }) {
         <span class="lesson-num">{pad2(index + 1)}</span>
         <span class="lesson-info">
           <span class="lesson-name">{title}</span>
-          <span class="lesson-count">{count} {count === 1 ? 'blocco' : 'blocchi'}{selected ? ' · in modifica' : ''}</span>
+          <span class="lesson-count">{count === 1 ? _('{n} blocco', { n: count }) : _('{n} blocchi', { n: count })}{selected ? ` · ${_('in modifica')}` : ''}</span>
           {(() => {
             const n = missingCounts(store.project, blockDefinitions, store.state.lang).lessons[lesson.id] || 0;
-            return n > 0 ? <span class="missing-badge">{n} da tradurre</span> : null;
+            return n > 0 ? <span class="missing-badge">{_('{n} da tradurre', { n })}</span> : null;
           })()}
         </span>
       </button>
@@ -77,7 +78,7 @@ export function LessonsColumn({ store, state, onOpenSettings }) {
     <aside class="left-col">
       <section class="card panel">
         <div class="kicker accent">Curriculum</div>
-        <h2 class="display panel-title">Lezioni</h2>
+        <h2 class="display panel-title">{_('Lezioni')}</h2>
         <ol class="lesson-list">
           {project.lessons.map((lesson, i) => (
             <LessonCard store={store} lesson={lesson} index={i} selected={lesson.id === selection.lessonId} lang={lang} defaultLang={course.defaultLanguage} />
@@ -91,17 +92,17 @@ export function LessonsColumn({ store, state, onOpenSettings }) {
             return { project: r.project, select: { lessonId: r.lessonId, blockId: null } };
           })}
         >
-          + Nuova lezione
+          + {_('Nuova lezione')}
         </button>
       </section>
 
-      <button type="button" class="card panel course-card" onClick={onOpenSettings} title="Apri le impostazioni del corso">
-        <div class="kicker">Corso</div>
+      <button type="button" class="card panel course-card" onClick={onOpenSettings} title={_('Apri le impostazioni del corso')}>
+        <div class="kicker">{_('Corso')}</div>
         <div class="course-title">{course.title[lang] || course.title[course.defaultLanguage]}</div>
         <div class="chips">
           <span class="chip">SCORM {scorm.version || '2004'}</span>
-          <span class="chip">Soglia {scorm.passThreshold ?? 70}%</span>
-          <span class="chip">{blocks} {blocks === 1 ? 'blocco' : 'blocchi'}</span>
+          <span class="chip">{_('Soglia {n}%', { n: scorm.passThreshold ?? 70 })}</span>
+          <span class="chip">{blocks === 1 ? _('{n} blocco', { n: blocks }) : _('{n} blocchi', { n: blocks })}</span>
           {course.languages.length > 1 && <span class="chip">{course.languages.map((l) => l.toUpperCase()).join(' · ')}</span>}
         </div>
       </button>

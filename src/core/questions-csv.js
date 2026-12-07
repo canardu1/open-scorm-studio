@@ -9,6 +9,8 @@
  * è facoltativa. Le virgolette funzionano come in Excel.
  */
 
+import { _ } from '../shared/ui-i18n.js';
+
 const BOM = String.fromCharCode(0xfeff);
 
 /** Divide il testo in righe e celle, rispettando le virgolette. */
@@ -82,12 +84,12 @@ export function questionsFromCsv(text, { labels = { trueLabel: 'Vero', falseLabe
     const [question = '', type = '', correctCell = '', ...answers] = cells;
     if (index === 0 && /^(domanda|question)/i.test(question)) return;
     if (!question) {
-      errors.push(`Riga ${line}: manca il testo della domanda`);
+      errors.push(_('Riga {line}: manca il testo della domanda', { line }));
       return;
     }
     const typeKey = type.toLowerCase().replace(/\s+/g, '');
     if (typeKey && !VARIANTS[typeKey]) {
-      errors.push(`Riga ${line}: tipo «${type}» sconosciuto (usa singola, multipla o vf)`);
+      errors.push(_('Riga {line}: tipo «{type}» sconosciuto (usa singola, multipla o vf)', { line, type }));
       return;
     }
     let variant = VARIANTS[typeKey];
@@ -96,7 +98,7 @@ export function questionsFromCsv(text, { labels = { trueLabel: 'Vero', falseLabe
     const looksTrueFalse = TRUE_WORDS.includes(word) || FALSE_WORDS.includes(word);
     if (variant === 'truefalse' || (!variant && !filled.length && looksTrueFalse)) {
       if (!looksTrueFalse) {
-        errors.push(`Riga ${line}: per vero/falso indica V oppure F nella colonna delle corrette`);
+        errors.push(_('Riga {line}: per vero/falso indica V oppure F nella colonna delle corrette', { line }));
         return;
       }
       const isTrue = TRUE_WORDS.includes(word);
@@ -111,18 +113,18 @@ export function questionsFromCsv(text, { labels = { trueLabel: 'Vero', falseLabe
       return;
     }
     if (filled.length < 2) {
-      errors.push(`Riga ${line}: servono almeno due risposte`);
+      errors.push(_('Riga {line}: servono almeno due risposte', { line }));
       return;
     }
     const numbers = correctCell.split(/[\s,|/+]+/).filter(Boolean).map(Number);
     if (!numbers.length || numbers.some((n) => !Number.isInteger(n) || n < 1 || n > filled.length)) {
-      errors.push(`Riga ${line}: le risposte corrette vanno indicate con numeri da 1 a ${filled.length}`);
+      errors.push(_('Riga {line}: le risposte corrette vanno indicate con numeri da 1 a {max}', { line, max: filled.length }));
       return;
     }
     const correct = new Set(numbers);
     if (!variant) variant = correct.size > 1 ? 'multiple' : 'single';
     if (variant === 'single' && correct.size > 1) {
-      errors.push(`Riga ${line}: risposta singola con più risposte corrette (usa il tipo multipla)`);
+      errors.push(_('Riga {line}: risposta singola con più risposte corrette (usa il tipo multipla)', { line }));
       return;
     }
     questions.push({

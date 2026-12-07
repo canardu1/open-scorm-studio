@@ -7,6 +7,7 @@
  */
 
 import { SCHEMA_VERSION } from './format.js';
+import { _ } from '../shared/ui-i18n.js';
 
 /** migrations.course[N] porta course.json dalla versione N alla N+1. */
 export const migrations = {
@@ -32,15 +33,15 @@ export const migrations = {
 function migrate(kind, data, label) {
   const version = data?.schemaVersion;
   if (!Number.isInteger(version) || version < 1) {
-    throw new Error(`${label}: schemaVersion mancante o non valido.`);
+    throw new Error(_('{file}: schemaVersion mancante o non valido.', { file: label }));
   }
   if (version > SCHEMA_VERSION) {
-    throw new Error(`${label}: creato con una versione più recente dell'app (schema ${version}, supportato fino a ${SCHEMA_VERSION}). Aggiorna l'app.`);
+    throw new Error(_('{file}: creato con una versione più recente dell\'app (schema {version}, supportato fino a {max}). Aggiorna l\'app.', { file: label, version, max: SCHEMA_VERSION }));
   }
   let current = data;
   for (let v = version; v < SCHEMA_VERSION; v += 1) {
     const step = migrations[kind][v];
-    if (!step) throw new Error(`${label}: manca la migrazione dallo schema ${v}.`);
+    if (!step) throw new Error(_('{file}: manca la migrazione dallo schema {version}.', { file: label, version: v }));
     current = { ...step(current), schemaVersion: v + 1 };
   }
   return current;

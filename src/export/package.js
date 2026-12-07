@@ -4,6 +4,7 @@
  */
 
 import fs from 'node:fs/promises';
+import { _ } from '../shared/ui-i18n.js';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +31,7 @@ export const TARGETS = {
 function safeRelative(rel) {
   const normalized = path.posix.normalize(String(rel).split('\\').join('/'));
   if (!normalized || normalized.startsWith('../') || normalized === '..' || path.posix.isAbsolute(normalized)) {
-    throw new Error(`Percorso media non valido: "${rel}" (deve stare dentro la cartella del progetto).`);
+    throw new Error(_('Percorso media non valido: "{path}" (deve stare dentro la cartella del progetto).', { path: rel }));
   }
   return normalized;
 }
@@ -112,23 +113,23 @@ async function listFiles(root, current = root) {
  */
 export async function exportCourse({ projectDir, target, outputPath, project, playerDir = DEFAULT_PLAYER_DIR }) {
   const spec = TARGETS[target];
-  if (!spec) throw new Error(`Formato di export sconosciuto: ${target}`);
+  if (!spec) throw new Error(_('Formato di export sconosciuto: {target}', { target }));
   if (!project) project = (await loadProject(projectDir)).project;
 
   const errors = validateProject(project, blockDefinitions);
   if (errors.length) {
-    const error = new Error('Il corso non è esportabile:\n- ' + errors.join('\n- '));
+    const error = new Error(_('Il corso non è esportabile:') + '\n- ' + errors.join('\n- '));
     error.validation = errors;
     throw error;
   }
   if (!(await exists(path.join(playerDir, 'player.js')))) {
-    throw new Error('Player non trovato: esegui "npm run build:player".');
+    throw new Error(_('Player non trovato: esegui "npm run build:player".'));
   }
 
   const media = collectMedia(project);
   const missing = [];
   for (const rel of media) if (!(await exists(path.join(projectDir, rel)))) missing.push(rel);
-  if (missing.length) throw new Error('File media mancanti:\n- ' + missing.join('\n- '));
+  if (missing.length) throw new Error(_('File media mancanti:') + '\n- ' + missing.join('\n- '));
 
   const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'rq-export-'));
   try {

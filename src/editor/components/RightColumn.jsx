@@ -5,6 +5,7 @@ import { blockEditors } from '../../blocks/editors.js';
 import * as cmd from '../model/commands.js';
 import { blockContext } from './block-context.js';
 import { PropField, Field } from './fields.jsx';
+import { _ } from '../../shared/ui-i18n.js';
 
 /** Iframe del player. Si ricarica quando cambia il progetto, si sposta quando cambia la selezione. */
 export function PlayerFrame({ windowKey, revision, selection, className = '', scale = 1, width }) {
@@ -20,7 +21,7 @@ export function PlayerFrame({ windowKey, revision, selection, className = '', sc
   const src = `rq://${windowKey}/preview/player.html?r=${revision}`;
   return (
     <div class={`player-frame ${className}`} style={width ? { '--frame-w': width + 'px', '--frame-scale': scale } : null}>
-      <iframe ref={ref} src={src} title="Anteprima del player" onLoad={focus} />
+      <iframe ref={ref} src={src} title={_('Anteprima del player')} onLoad={focus} />
     </div>
   );
 }
@@ -30,7 +31,7 @@ function PreviewCard({ windowKey, revision, selection, onOpenLarge }) {
   return (
     <section class="card panel preview-card">
       <div class="panel-row">
-        <div class="kicker">Anteprima // Player</div>
+        <div class="kicker">{_('Anteprima // Player')}</div>
         <div class="segmented" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'desktop'} class={mode === 'desktop' ? 'is-active' : ''} onClick={() => setMode('desktop')}>Desktop</button>
           <button type="button" role="tab" aria-selected={mode === 'mobile'} class={mode === 'mobile' ? 'is-active' : ''} onClick={() => setMode('mobile')}>Mobile</button>
@@ -46,7 +47,7 @@ function PreviewCard({ windowKey, revision, selection, onOpenLarge }) {
           scale={mode === 'desktop' ? 0.24 : 0.5}
         />
       </div>
-      <button type="button" class="btn-link" onClick={onOpenLarge}>Mostra il blocco selezionato con il tema del corso, a schermo intero (⌘P)</button>
+      <button type="button" class="btn-link" onClick={onOpenLarge}>{_('Mostra il blocco selezionato con il tema del corso, a schermo intero (⌘P)')}</button>
     </section>
   );
 }
@@ -57,8 +58,8 @@ function Properties({ store, state, windowKey }) {
   if (!found) {
     return (
       <section class="card panel props">
-        <div class="kicker">Blocco selezionato</div>
-        <p class="field-hint">Clicca su un blocco per vederne le proprietà.</p>
+        <div class="kicker">{_('Blocco selezionato')}</div>
+        <p class="field-hint">{_('Clicca su un blocco per vederne le proprietà.')}</p>
       </section>
     );
   }
@@ -69,15 +70,15 @@ function Properties({ store, state, windowKey }) {
   const fields = Object.entries(def.props).filter(([name, spec]) => !inline.has(name) && spec.kind !== 'list');
   return (
     <section class="card panel props">
-      <div class="kicker">Blocco selezionato</div>
-      <h2 class="display props-title">{def.label}</h2>
+      <div class="kicker">{_('Blocco selezionato')}</div>
+      <h2 class="display props-title">{_(def.label)}</h2>
       {fields.map(([name, spec]) => (
         <PropField name={name} spec={spec} value={block[name]} ctx={ctx} onChange={(v, o) => ctx.set([name], v, o)} />
       ))}
-      <Field label="Etichetta interna" hint="Visibile solo nell'editor">
+      <Field label={_('Etichetta interna')} hint={_("Visibile solo nell'editor")}>
         <input type="text" value={block.label || ''} onInput={(e) => ctx.set(['label'], e.currentTarget.value)} />
       </Field>
-      <Field label="Classe CSS">
+      <Field label={_('Classe CSS')}>
         <input type="text" value={block.cssClass || ''} spellcheck={false} onInput={(e) => ctx.set(['cssClass'], e.currentTarget.value.replace(/[^A-Za-z0-9_ -]/g, ''))} />
       </Field>
       <p class="field-hint mono">id: {block.id}</p>

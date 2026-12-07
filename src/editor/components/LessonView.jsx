@@ -10,6 +10,7 @@ import { Grip, IconClose, IconCopy, IconDown, IconPlus, IconUp } from './icons.j
 import { pad2, stripHtml } from '../use-store.js';
 import { dragState } from './drag.js';
 import { missingCounts } from '../../core/translations.js';
+import { _ } from '../../shared/ui-i18n.js';
 
 function AutoTextarea({ value, onInput, className, placeholder, label }) {
   const ref = useRef(null);
@@ -32,7 +33,10 @@ function summary(block, lang, defaultLang) {
   if (block.type === 'flashcards') return (block.cards || []).map((c) => pick(c.front)).filter(Boolean).join(' · ');
   if (block.type === 'video') return pick(block.title) || (block.source === 'file' ? pick(block.src) : pick(block.url));
   if (block.type === 'audio') return pick(block.title) || pick(block.src);
-  if (block.type === 'final-test') return `${(block.questions || []).length} domande`;
+  if (block.type === 'final-test') {
+    const n = (block.questions || []).length;
+    return n === 1 ? _('{n} domanda', { n }) : _('{n} domande', { n });
+  }
   if (block.type === 'html') return stripHtml(block.html || '').slice(0, 80);
   return '';
 }
@@ -60,7 +64,7 @@ function Gap({ lessonId, index, open, onToggle, onPick, store }) {
           store.apply((p) => (e.altKey ? cmd.duplicateBlock(p, id, { toLessonId: lessonId, toIndex: index }) : cmd.moveBlock(p, id, lessonId, index)));
         }}
       >
-        <button type="button" class="gap-btn" title={open ? 'Chiudi' : 'Aggiungi un blocco qui'} aria-expanded={open} onClick={onToggle}>
+        <button type="button" class="gap-btn" title={open ? _('Chiudi') : _('Aggiungi un blocco qui')} aria-expanded={open} onClick={onToggle}>
           {open ? <IconClose /> : <IconPlus />}
         </button>
       </div>
@@ -93,7 +97,7 @@ function BlockCard({ store, block, index, lesson, lessons, lang, windowKey, sele
         <span
           class="drag-handle"
           draggable
-          title="Trascina per spostare (⌥ per copiare)"
+          title={_('Trascina per spostare (⌥ per copiare)')}
           onDragStart={(e) => {
             dragState.current = { kind: 'block', id: block.id };
             e.dataTransfer.effectAllowed = 'copyMove';
@@ -105,17 +109,17 @@ function BlockCard({ store, block, index, lesson, lessons, lang, windowKey, sele
           <Grip />
         </span>
         <span class="kicker">
-          Blocco // {def ? def.label : block.type}
+          {_('Blocco')} // {def ? _(def.label) : block.type}
           {subtitle ? ` · ${subtitle}` : ''}
         </span>
-        {missing > 0 && <span class="missing-badge" title={`Testi ancora da tradurre in ${lang.toUpperCase()}`}>{missing} da tradurre</span>}
+        {missing > 0 && <span class="missing-badge" title={_('Testi ancora da tradurre in {lang}', { lang: lang.toUpperCase() })}>{_('{n} da tradurre', { n: missing })}</span>}
         {collapsed && <span class="block-summary">{summary(block, lang, defaultLanguage)}</span>}
         {block.label && !collapsed && <span class="block-label">{block.label}</span>}
         <span class="block-actions">
           {others.length > 0 && (
             <select
               class="copy-to"
-              title="Copia in un'altra lezione"
+              title={_("Copia in un'altra lezione")}
               value=""
               onChange={(e) => {
                 const target = e.currentTarget.value;
@@ -123,27 +127,27 @@ function BlockCard({ store, block, index, lesson, lessons, lang, windowKey, sele
                 if (target) store.apply((p) => cmd.duplicateBlock(p, block.id, { toLessonId: target }));
               }}
             >
-              <option value="">Copia in…</option>
+              <option value="">{_('Copia in…')}</option>
               {others.map((l) => <option value={l.id}>{l.title[lang] || l.title[defaultLanguage] || l.id}</option>)}
             </select>
           )}
-          <button type="button" class="icon-btn" title="Duplica (⌘D)" onClick={() => store.apply((p) => {
+          <button type="button" class="icon-btn" title={_('Duplica (⌘D)')} onClick={() => store.apply((p) => {
             const r = cmd.duplicateBlock(p, block.id);
             return { project: r.project, select: { blockId: r.blockId } };
           })}>
             <IconCopy />
           </button>
-          <button type="button" class="icon-btn" title={collapsed ? 'Espandi' : 'Comprimi'} aria-expanded={!collapsed} onClick={() => onCollapse(block.id)}>
+          <button type="button" class="icon-btn" title={collapsed ? _('Espandi') : _('Comprimi')} aria-expanded={!collapsed} onClick={() => onCollapse(block.id)}>
             {collapsed ? <IconDown /> : <IconUp />}
           </button>
-          <button type="button" class="icon-btn" title="Elimina blocco" onClick={() => store.apply((p) => cmd.removeBlock(p, block.id))}>
+          <button type="button" class="icon-btn" title={_('Elimina blocco')} onClick={() => store.apply((p) => cmd.removeBlock(p, block.id))}>
             <IconClose />
           </button>
         </span>
       </header>
       {!collapsed && (
         <div class="block-body">
-          {editor ? <editor.component block={block} ctx={ctx} /> : <p class="field-hint">Tipo di blocco non supportato: {block.type}</p>}
+          {editor ? <editor.component block={block} ctx={ctx} /> : <p class="field-hint">{_('Tipo di blocco non supportato: {type}', { type: block.type })}</p>}
         </div>
       )}
     </article>
@@ -158,7 +162,7 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
   if (!lesson) {
     return (
       <section class="lesson-view empty-state">
-        <p>Nessuna lezione. Aggiungine una dalla colonna a sinistra.</p>
+        <p>{_('Nessuna lezione. Aggiungine una dalla colonna a sinistra.')}</p>
       </section>
     );
   }
@@ -181,12 +185,12 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
 
   return (
     <section class="lesson-view">
-      <div class="kicker">Lezione {pad2(index + 1)} // {lesson.blocks.length} {lesson.blocks.length === 1 ? 'blocco' : 'blocchi'}</div>
+      <div class="kicker">{_('Lezione')} {pad2(index + 1)} // {lesson.blocks.length === 1 ? _('{n} blocco', { n: 1 }) : _('{n} blocchi', { n: lesson.blocks.length })}</div>
       <AutoTextarea
         className="display lesson-title"
         value={lesson.title[lang] ?? ''}
-        placeholder={lang !== defaultLanguage ? lesson.title[defaultLanguage] : 'Titolo della lezione'}
-        label="Titolo della lezione"
+        placeholder={lang !== defaultLanguage ? lesson.title[defaultLanguage] : _('Titolo della lezione')}
+        label={_('Titolo della lezione')}
         onInput={(e) => {
           const value = e.currentTarget.value.replace(/\n/g, ' ');
           store.apply((p) => cmd.setLessonField(p, lesson.id, 'title', value, lang), { coalesce: `${lesson.id}:title:${lang}` });
@@ -194,7 +198,7 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
       />
       <div class="lesson-meta">
         <label class="meta-field">
-          <span>Tempo minimo</span>
+          <span>{_('Tempo minimo')}</span>
           <input
             type="number"
             min="0"
@@ -205,28 +209,28 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
               if (Number.isFinite(n) && n >= 0) store.apply((p) => cmd.setLessonField(p, lesson.id, 'minTimeSeconds', Math.round(n * 60)), { coalesce: `${lesson.id}:min` });
             }}
           />
-          <span>min</span>
+          <span>{_('min')}</span>
         </label>
         <label class="meta-field">
-          <span>Sblocco</span>
+          <span>{_('Sblocco')}</span>
           <select value={lesson.unlock} onChange={(e) => store.apply((p) => cmd.setLessonField(p, lesson.id, 'unlock', e.currentTarget.value))}>
-            <option value="free">Libero</option>
-            <option value="after-previous">Dopo la lezione precedente</option>
+            <option value="free">{_('Libero')}</option>
+            <option value="after-previous">{_('Dopo la lezione precedente')}</option>
           </select>
         </label>
         <button
           type="button"
           class="btn-link danger"
           onClick={() => {
-            if (window.confirm(`Eliminare la lezione «${lesson.title[lang] || lesson.title[defaultLanguage] || lesson.id}» e i suoi ${lesson.blocks.length} blocchi? Puoi annullare con ⌘Z.`)) {
+            if (window.confirm(_('Eliminare la lezione «{title}» e i suoi {n} blocchi? Puoi annullare con ⌘Z.', { title: lesson.title[lang] || lesson.title[defaultLanguage] || lesson.id, n: lesson.blocks.length }))) {
               store.apply((p) => cmd.removeLesson(p, lesson.id));
             }
           }}
         >
-          Elimina lezione
+          {_('Elimina lezione')}
         </button>
       </div>
-      <p class="lesson-hint">Trascina i blocchi per riordinarli. Clicca su un testo per modificarlo direttamente.</p>
+      <p class="lesson-hint">{_('Trascina i blocchi per riordinarli. Clicca su un testo per modificarlo direttamente.')}</p>
 
       <div class="blocks">
         {lesson.blocks.length === 0 && <BlockPicker onPick={pick(0)} />}

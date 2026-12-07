@@ -7,6 +7,7 @@
  */
 
 import fs from 'node:fs/promises';
+import { _ } from '../shared/ui-i18n.js';
 import path from 'node:path';
 import { SCHEMA_VERSION, lessonFile, newCourse, newLesson } from './format.js';
 import { migrateCourse, migrateLesson } from './migrations.js';
@@ -27,13 +28,13 @@ async function readJson(filePath, label) {
   try {
     raw = await fs.readFile(filePath, 'utf8');
   } catch (error) {
-    if (error.code === 'ENOENT') throw new Error(`${label}: file non trovato.`);
+    if (error.code === 'ENOENT') throw new Error(_('{file}: file non trovato.', { file: label }));
     throw error;
   }
   try {
     return { raw, data: JSON.parse(raw) };
   } catch (error) {
-    throw new Error(`${label}: JSON non valido (${error.message}).`);
+    throw new Error(_('{file}: JSON non valido ({error}).', { file: label, error: error.message }));
   }
 }
 
@@ -59,7 +60,7 @@ export class ProjectStore {
   async load() {
     const { raw: courseRaw, data: courseData } = await readJson(path.join(this.dir, 'course.json'), 'course.json');
     const course = migrateCourse(courseData);
-    if (!Array.isArray(course.lessons)) throw new Error('course.json: "lessons" deve essere un elenco di id.');
+    if (!Array.isArray(course.lessons)) throw new Error(_('course.json: "lessons" deve essere un elenco di id.'));
     this.snapshot = new Map([['course.json', courseRaw]]);
 
     const lessons = [];
@@ -67,7 +68,7 @@ export class ProjectStore {
       const rel = lessonFile(id);
       const { raw, data } = await readJson(path.join(this.dir, rel), rel);
       const lesson = migrateLesson(data, rel);
-      if (lesson.id !== id) throw new Error(`${rel}: l'id interno "${lesson.id}" non corrisponde al nome del file.`);
+      if (lesson.id !== id) throw new Error(_('{file}: l\'id interno "{id}" non corrisponde al nome del file.', { file: rel, id: lesson.id }));
       lessons.push(lesson);
       this.snapshot.set(rel, raw);
     }
@@ -110,7 +111,7 @@ export async function createProject(dir, { title, language = 'it' } = {}) {
   await fs.mkdir(dir, { recursive: true });
   const existing = await fs.readdir(dir);
   if (existing.filter((name) => !name.startsWith('.')).length) {
-    throw new Error(`La cartella "${dir}" non è vuota.`);
+    throw new Error(_('La cartella "{dir}" non è vuota.', { dir }));
   }
   await fs.mkdir(path.join(dir, 'media'), { recursive: true });
   await fs.mkdir(path.join(dir, 'theme'), { recursive: true });

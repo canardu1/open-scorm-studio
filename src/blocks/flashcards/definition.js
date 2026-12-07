@@ -1,5 +1,6 @@
 /** Blocco Flashcard: carte con fronte e retro, si girano con un clic. */
 import { sectionsComplete, requireAllProp } from '../sections.js';
+import { _ } from '../../shared/ui-i18n.js';
 
 export default {
   type: 'flashcards',
@@ -20,6 +21,6 @@ export default {
   },
   isComplete: sectionsComplete('cards'),
   validate(block) {
-    return (block.cards || []).length ? [] : ['cards: aggiungi almeno una carta'];
+    return (block.cards || []).length ? [] : [`cards: ${_('aggiungi almeno una carta')}`];
   }
 };

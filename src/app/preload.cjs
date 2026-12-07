@@ -6,6 +6,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('rq', {
   startup: () => ipcRenderer.invoke('app:startup'),
+  uiLanguage: () => ipcRenderer.sendSync('app:ui-language'),
   newProject: () => ipcRenderer.invoke('project:new'),
   openProject: (dir) => ipcRenderer.invoke('project:open', dir),
   openExample: () => ipcRenderer.invoke('project:example'),

@@ -11,6 +11,7 @@
  *     attempts, fraction }
  */
 import quiz, { isCorrectSelection, correctIds } from '../quiz/definition.js';
+import { _ } from '../../shared/ui-i18n.js';
 
 const QUESTION_VARIANT = quiz.props.variant;
 
@@ -132,8 +133,8 @@ export default {
   validate(block) {
     const errors = [];
     const questions = block.questions || [];
-    if (!questions.length) errors.push('questions: aggiungi almeno una domanda');
-    if (block.drawCount > questions.length) errors.push(`drawCount: ci sono solo ${questions.length} domande`);
+    if (!questions.length) errors.push(`questions: ${_('aggiungi almeno una domanda')}`);
+    if (block.drawCount > questions.length) errors.push(`drawCount: ${questions.length === 1 ? _('c\'è solo {n} domanda', { n: 1 }) : _('ci sono solo {n} domande', { n: questions.length })}`);
     questions.forEach((question, index) => {
       for (const message of quiz.validate(question)) errors.push(`questions.${index}.${message}`);
     });

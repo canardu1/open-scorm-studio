@@ -3,7 +3,7 @@
   "productName": "RQ Studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Editor desktop open source per corsi SCORM a blocchi",
+  "description": "Open source desktop editor for block-based SCORM courses",
   "type": "module",
   "license": "GPL-3.0-only",
   "author": "canardu1",
@@ -99,6 +99,7 @@
         "repo": "scorminator",
         "releaseType": "draft"
       }
-    ]
+    ],
+    "artifactName": "RQ-Studio-${version}-${arch}.${ext}"
   }
 }

@@ -22,7 +22,7 @@ await fs.cp(path.join(root, 'examples', 'sicurezza-base.rqcourse'), dir, { recur
 const shot = path.join(work, 'editor.png');
 const resultFile = path.join(work, 'result.json');
 
-const env = { ...process.env, RQ_OPEN: dir, RQ_SCREENSHOT: shot, RQ_SCRIPT: path.join(root, 'test/ui/editor-flow.js'), RQ_SCRIPT_OUT: resultFile, RQ_USER_DATA: path.join(work, 'user-data'), RQ_SCREENSHOT_DELAY: '500' };
+const env = { ...process.env, RQ_OPEN: dir, RQ_SCREENSHOT: shot, RQ_SCRIPT: path.join(root, 'test/ui/editor-flow.js'), RQ_SCRIPT_OUT: resultFile, RQ_USER_DATA: path.join(work, 'user-data'), RQ_SCREENSHOT_DELAY: '500', RQ_UI_LANG: 'it' };
 delete env.ELECTRON_RUN_AS_NODE;
 const electron = path.join(root, 'node_modules', '.bin', 'electron');
 await new Promise((resolve, reject) => {
