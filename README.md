@@ -42,6 +42,24 @@ Ideas and votes: [roadmap issues](https://github.com/canardu1/open-scorm-studio/
 - Compressed state that fits the 4,096 characters of SCORM 1.2
 - Projects are folders of JSON files: readable and easy to version with git
 
+## Roadmap
+
+Planned for the next versions. There are no dates yet: the order follows the votes, so give a 👍
+to the [issue](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) of the features you want most.
+New ideas are welcome as issues.
+
+- [ ] Windows and Linux builds ([#1](https://github.com/canardu1/open-scorm-studio/issues/1))
+- [ ] Automatic subtitles, generated locally with Whisper ([#2](https://github.com/canardu1/open-scorm-studio/issues/2))
+- [ ] Course and lesson templates, saved blocks ([#3](https://github.com/canardu1/open-scorm-studio/issues/3))
+- [ ] Question import from GIFT and Excel; lesson drafts from PDF and PowerPoint ([#4](https://github.com/canardu1/open-scorm-studio/issues/4))
+- [ ] New interactive blocks: hotspots on images, drag and drop, branching scenarios ([#5](https://github.com/canardu1/open-scorm-studio/issues/5))
+- [ ] Scene block: free positioning, states, simple triggers and entrance animations ([#6](https://github.com/canardu1/open-scorm-studio/issues/6))
+- [ ] Accessibility report before export ([#7](https://github.com/canardu1/open-scorm-studio/issues/7))
+- [ ] xAPI and cmi5 export ([#8](https://github.com/canardu1/open-scorm-studio/issues/8))
+- [ ] Optional AI assistant (questions, translations, drafts from a video) ([#9](https://github.com/canardu1/open-scorm-studio/issues/9))
+- [ ] 360° video ([#10](https://github.com/canardu1/open-scorm-studio/issues/10))
+- [ ] Video with random checkpoint questions ([#11](https://github.com/canardu1/open-scorm-studio/issues/11))
+
 ## For developers
 
 Requires Node.js 22.12 or later.

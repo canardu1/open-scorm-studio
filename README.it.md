@@ -34,6 +34,24 @@ avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri
 - Stato compresso che resta nei 4.096 caratteri di SCORM 1.2
 - LMS finto per i test, che registra e controlla ogni chiamata
 
+## Roadmap
+
+Previsto per le prossime versioni. Non ci sono ancora date: l'ordine segue i voti, quindi metti un 👍
+alle [issue](https://github.com/canardu1/open-scorm-studio/issues?q=label%3Aroadmap) delle funzioni che ti servono di più.
+Le idee nuove si propongono aprendo una issue.
+
+- [ ] Versioni per Windows e Linux ([#1](https://github.com/canardu1/open-scorm-studio/issues/1))
+- [ ] Sottotitoli generati in automatico, in locale con Whisper ([#2](https://github.com/canardu1/open-scorm-studio/issues/2))
+- [ ] Modelli di corso e di lezione, blocchi salvati ([#3](https://github.com/canardu1/open-scorm-studio/issues/3))
+- [ ] Import di domande da GIFT ed Excel; bozze di lezione da PDF e PowerPoint ([#4](https://github.com/canardu1/open-scorm-studio/issues/4))
+- [ ] Nuovi blocchi interattivi: punti cliccabili sulle immagini, trascina e rilascia, scenari a scelte ([#5](https://github.com/canardu1/open-scorm-studio/issues/5))
+- [ ] Blocco Scena: posizionamento libero, stati, trigger semplici e animazioni di entrata ([#6](https://github.com/canardu1/open-scorm-studio/issues/6))
+- [ ] Report di accessibilità prima dell'export ([#7](https://github.com/canardu1/open-scorm-studio/issues/7))
+- [ ] Export xAPI e cmi5 ([#8](https://github.com/canardu1/open-scorm-studio/issues/8))
+- [ ] Assistente AI opzionale (domande, traduzioni, bozze da un video) ([#9](https://github.com/canardu1/open-scorm-studio/issues/9))
+- [ ] Video a 360° ([#10](https://github.com/canardu1/open-scorm-studio/issues/10))
+- [ ] Video con domande a checkpoint casuali ([#11](https://github.com/canardu1/open-scorm-studio/issues/11))
+
 ## Per sviluppatori
 
 Serve Node.js 22.12 o successivo.
