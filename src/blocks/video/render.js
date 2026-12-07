@@ -46,6 +46,11 @@ export function render(container, block, ctx) {
   if (title) root.appendChild(h('div', { class: 'rq-media-title', text: title }));
   if (block.source === 'file') {
     const video = h('video', { controls: true, playsinline: true, preload: 'metadata', src: ctx.t(block.src) || null, poster: block.poster || null });
+    // Una traccia per ogni lingua che ha i sottotitoli; attiva quella della lingua del corso.
+    for (const [lang, file] of Object.entries(block.captions || {})) {
+      if (!file) continue;
+      video.appendChild(h('track', { kind: 'subtitles', src: file, srclang: lang, label: ctx.languageName ? ctx.languageName(lang) : lang.toUpperCase(), default: lang === ctx.lang }));
+    }
     trackMediaElement(video, ctx, { requireFull: block.requireFull });
     root.appendChild(h('div', { class: 'rq-video-frame' }, video));
   } else {

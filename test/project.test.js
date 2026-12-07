@@ -146,3 +146,18 @@ test('migrazione 1 → 2: il quiz riceve il layout predefinito', async () => {
   assert.equal(dpi.blocks.find((b) => b.type === 'text').layout, 'wide', 'gli altri blocchi restano come sono');
   assert.deepEqual(validateProject(project, blockDefinitions), []);
 });
+
+test('migrazione 2 → 3: il video riceve i sottotitoli vuoti', async () => {
+  const dir = path.join(await tempDir(), 'catalogo.rqcourse');
+  await fs.cp(path.join(path.dirname(EXAMPLE), 'catalogo-completo.rqcourse'), dir, { recursive: true });
+  const lessonPath = path.join(dir, 'lessons', 'media.json');
+  const v2 = JSON.parse(await fs.readFile(lessonPath, 'utf8'));
+  v2.schemaVersion = 2;
+  for (const block of v2.blocks) delete block.captions;
+  await fs.writeFile(lessonPath, JSON.stringify(v2, null, 2));
+  const { project } = await loadProject(dir);
+  const videos = project.lessons[0].blocks.filter((b) => b.type === 'video');
+  assert.equal(videos.length, 2);
+  assert.ok(videos.every((v) => JSON.stringify(v.captions) === '{}'));
+  assert.deepEqual(validateProject(project, blockDefinitions), []);
+});

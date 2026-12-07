@@ -11,7 +11,7 @@ import { blockDefinitions } from '../blocks/definitions.js';
 import { mediaPaths } from '../blocks/schema.js';
 import { validateProject, scormSettings } from '../core/format.js';
 import { loadProject } from '../core/project-fs.js';
-import { buildThemeCss } from '../shared/themes.js';
+import { buildThemeCss, usedEmbeddedFonts } from '../shared/themes.js';
 import { t } from '../shared/i18n.js';
 import { manifestXml } from './manifest.js';
 import { writeZip } from './zip.js';
@@ -141,6 +141,10 @@ export async function exportCourse({ projectDir, target, outputPath, project, pl
       await fs.copyFile(path.join(projectDir, rel), path.join(staging, rel));
     }
 
+    for (const font of usedEmbeddedFonts(project.course.theme)) {
+      await fs.mkdir(path.join(staging, 'fonts'), { recursive: true });
+      for (const { file } of font.files) await fs.copyFile(path.join(playerDir, 'fonts', file), path.join(staging, 'fonts', file));
+    }
     const customCssPath = path.join(projectDir, 'theme', 'custom.css');
     const customCss = (await exists(customCssPath)) ? await fs.readFile(customCssPath, 'utf8') : '';
     await fs.writeFile(path.join(staging, 'theme.css'), buildThemeCss(project.course.theme, customCss), 'utf8');

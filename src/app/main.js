@@ -110,6 +110,7 @@ async function handleRq(request) {
   if (rel.startsWith('preview/')) {
     const sub = rel.slice('preview/'.length);
     if (['player.html', 'player.css', 'player.js'].includes(sub)) return file(path.join(DEFAULT_PLAYER_DIR, sub));
+    if (sub.startsWith('fonts/')) return file(inside(path.join(DEFAULT_PLAYER_DIR, 'fonts'), sub.slice('fonts/'.length)));
     const project = ctx.preview?.project || ctx.project;
     if (sub === 'course-data.js') {
       const data = courseData(project, 'none', { preview: true, previewLanguage: ctx.preview?.lang });

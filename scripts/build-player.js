@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EMBEDDED_FONTS } from '../src/shared/themes.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'build', 'player');
@@ -27,5 +28,12 @@ await build({
 });
 for (const file of ['player.html', 'player.css']) {
   await fs.copyFile(path.join(root, 'src/player', file), path.join(out, file));
+}
+// Font incorporabili nei pacchetti: l'export copia solo quelli usati dal tema.
+await fs.mkdir(path.join(out, 'fonts'), { recursive: true });
+for (const font of Object.values(EMBEDDED_FONTS)) {
+  for (const { file } of font.files) {
+    await fs.copyFile(path.join(root, 'node_modules', font.source, file), path.join(out, 'fonts', file));
+  }
 }
 console.log('Player creato in build/player/');

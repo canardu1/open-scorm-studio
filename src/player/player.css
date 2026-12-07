@@ -24,7 +24,7 @@ button { font: inherit; color: inherit; }
   background: var(--rq-surface); border: 1px solid var(--rq-line); border-radius: var(--rq-radius);
 }
 .rq-logo { max-height: 44px; max-width: 160px; object-fit: contain; }
-.rq-course-title { font-weight: 800; font-size: 1.05rem; flex: 1 1 240px; }
+.rq-course-title { font-family: var(--rq-heading-font, inherit); font-weight: var(--rq-heading-weight, 800); font-size: 1.05rem; flex: 1 1 240px; }
 .rq-progress { flex: 0 1 260px; min-width: 180px; }
 .rq-progress-label { font-size: 0.78rem; color: var(--rq-muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .rq-progress-track { height: 6px; border-radius: 99px; background: var(--rq-line); overflow: hidden; margin-top: 6px; }
@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; }
 .rq-lesson-item:hover:not(:disabled) { border-color: var(--rq-accent); }
 .rq-lesson-item.is-current { border-color: var(--rq-primary); background: var(--rq-primary-soft); }
 .rq-lesson-item.is-locked { opacity: 0.5; cursor: not-allowed; }
-.rq-lesson-number { font-weight: 900; font-size: 1.4rem; color: var(--rq-muted); min-width: 2ch; }
+.rq-lesson-number { font-family: var(--rq-heading-font, inherit); font-weight: var(--rq-heading-weight, 900); font-size: 1.4rem; color: var(--rq-muted); min-width: 2ch; }
 .rq-lesson-item.is-current .rq-lesson-number { color: var(--rq-primary); }
 .rq-lesson-item.is-done .rq-lesson-state { color: var(--rq-success); }
 .rq-lesson-text { display: grid; }
@@ -61,7 +61,8 @@ button { font: inherit; color: inherit; }
 
 .rq-stage { min-width: 0; outline: none; }
 .rq-lesson-heading {
-  font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; margin: 0 0 16px; font-weight: 900;
+  font-family: var(--rq-heading-font, inherit); font-weight: var(--rq-heading-weight, 900);
+  font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; margin: 0 0 16px;
   text-transform: uppercase; letter-spacing: -0.01em;
 }
 .rq-time {
@@ -196,7 +197,7 @@ button { font: inherit; color: inherit; }
 .rq-test-result { display: flex; align-items: center; gap: 20px; padding: 18px 22px; border-radius: var(--rq-radius-small); border: 1px solid; margin-bottom: 18px; }
 .rq-test-result.is-passed { border-color: var(--rq-success); background: var(--rq-success-soft); }
 .rq-test-result.is-failed { border-color: var(--rq-danger); background: var(--rq-danger-soft); }
-.rq-test-score { font-size: 2.6rem; font-weight: 900; line-height: 1; }
+.rq-test-score { font-family: var(--rq-heading-font, inherit); font-weight: var(--rq-heading-weight, 900); font-size: 2.6rem; line-height: 1; }
 .rq-test-review { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .rq-test-review li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border-radius: var(--rq-radius-small); background: var(--rq-recessed); }
 .rq-test-review p { margin: 0; }

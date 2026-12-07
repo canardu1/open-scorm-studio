@@ -86,6 +86,7 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
       state: () => runtime.blockState(block.id),
       update: (patch) => runtime.updateBlock(block.id, patch),
       markViewed: () => runtime.markViewed(block.id),
+      languageName,
       timer
     };
   }

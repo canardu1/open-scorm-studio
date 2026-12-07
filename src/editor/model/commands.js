@@ -237,3 +237,25 @@ export function removeLanguage(project, code) {
   if (code === defaultLanguage || languages.length <= 1) return project;
   return { ...project, course: { ...project.course, languages: languages.filter((l) => l !== code) } };
 }
+
+// ------------------------------------------------------------------ traduzioni
+
+/** Scrive un testo tradotto. path viene da translationEntries: ['course', campo] | ['lesson', id, campo] | ['block', id, ...]. */
+export function setTranslation(project, path, lang, value) {
+  const [kind, ...rest] = path;
+  if (kind === 'course') return setCourseField(project, rest, value, { lang });
+  if (kind === 'lesson') return setLessonField(project, rest[0], rest[1], value, lang);
+  if (kind === 'block') return setBlockValue(project, rest[0], rest.slice(1), value, { lang });
+  return project;
+}
+
+/** Applica in un solo passo le traduzioni importate da CSV: [{ key, lang, value }]. */
+export function applyTranslations(project, updates, entries) {
+  const paths = new Map(entries.map((e) => [e.key, e.path]));
+  let next = project;
+  for (const { key, lang, value } of updates) {
+    const path = paths.get(key);
+    if (path) next = setTranslation(next, path, lang, value);
+  }
+  return next;
+}

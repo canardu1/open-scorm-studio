@@ -31,6 +31,17 @@ export function VideoEditor({ block, ctx }) {
             emptyLabel="Nessun video"
             onPick={(rel) => ctx.set(['src'], rel, { translatable: true, coalesce: false })}
           />
+          <div class="field">
+            <span class="field-label">Sottotitoli {ctx.lang.toUpperCase()} (file .vtt)</span>
+            <MediaPicker
+              ctx={ctx}
+              value={block.captions?.[ctx.lang] || ''}
+              accept={definition.props.captions.accept}
+              title="Scegli i sottotitoli (WebVTT)"
+              emptyLabel="Nessun sottotitolo per questa lingua"
+              onPick={(rel) => ctx.set(['captions'], rel, { translatable: true, coalesce: false })}
+            />
+          </div>
           {shown && <video class="video-preview" controls preload="metadata" src={ctx.mediaUrl(shown)} poster={block.poster ? ctx.mediaUrl(block.poster) : undefined} />}
         </>
       ) : (

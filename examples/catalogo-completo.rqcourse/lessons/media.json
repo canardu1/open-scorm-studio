@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "id": "media",
   "title": {
     "it": "Video, audio e avvisi",
@@ -37,7 +37,11 @@
         "it": "Clip di prova",
         "en": "Test clip"
       },
-      "requireFull": true
+      "requireFull": true,
+      "captions": {
+        "it": "media/clip.it.vtt",
+        "en": "media/clip.en.vtt"
+      }
     },
     {
       "id": "b-media-youtube",
@@ -57,7 +61,8 @@
         "it": "Video da YouTube",
         "en": "Video from YouTube"
       },
-      "requireFull": false
+      "requireFull": false,
+      "captions": {}
     },
     {
       "id": "b-media-audio",

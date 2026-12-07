@@ -12,13 +12,19 @@ import { SCHEMA_VERSION } from './format.js';
 export const migrations = {
   course: {
     // 1 → 2: nessun cambiamento in course.json (la versione segue quella delle lezioni)
-    1: (course) => course
+    1: (course) => course,
+    2: (course) => course
   },
   lesson: {
     // 1 → 2: il Quiz ha la proprietà «layout» (fase 3)
     1: (lesson) => ({
       ...lesson,
       blocks: (lesson.blocks || []).map((block) => (block.type === 'quiz' && !block.layout ? { ...block, layout: 'grid' } : block))
+    }),
+    // 2 → 3: il Video ha i sottotitoli per lingua (fase 4)
+    2: (lesson) => ({
+      ...lesson,
+      blocks: (lesson.blocks || []).map((block) => (block.type === 'video' && !block.captions ? { ...block, captions: {} } : block))
     })
   }
 };

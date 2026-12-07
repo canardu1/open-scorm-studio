@@ -56,13 +56,15 @@ for (const [target, version] of [['scorm12', '1.2'], ['scorm2004', '2004']]) {
     const { window, lms, $, $$, close, root } = await openPlayer(target, version);
     try {
       const media = (await fs.readdir(path.join(root, 'media'))).sort();
-      assert.deepEqual(media, ['clip.mp4', 'copertina.jpg', 'suono.mp3']);
+      assert.deepEqual(media, ['clip.en.vtt', 'clip.it.vtt', 'clip.mp4', 'copertina.jpg', 'suono.mp3']);
       const { runtime } = window.RQ_PLAYER;
       assert.equal($('.rq-overlay'), null, 'lingua predefinita senza domanda');
 
       // Lezione 1: il video va visto fino alla fine
       assert.ok($('.rq-callout--warning'));
       assert.ok($('.rq-video video').getAttribute('poster').endsWith('copertina.jpg'));
+      const tracks = $$('.rq-video video track');
+      assert.deepEqual(tracks.map((t) => [t.getAttribute('srclang'), t.hasAttribute('default')]), [['it', true], ['en', false]]);
       assert.match($('.rq-video-frame iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/aqz-KE-bpKQ/);
       assert.ok($('.rq-transcript'));
       assert.equal(runtime.lessonProgress('media').complete, false);

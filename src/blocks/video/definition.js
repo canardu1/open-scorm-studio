@@ -1,7 +1,7 @@
 /**
  * Blocco Video: MP4 locale, Vimeo o YouTube; poster; visione completa obbligatoria.
  * Stato nel player: { viewed, ended, position }  (position: secondi più avanti già visti)
- * I sottotitoli per lingua arrivano nella fase 4.
+ * Sottotitoli: un file VTT per lingua in captions; si vede quello della lingua corrente.
  */
 
 /** Riconosce un link YouTube o Vimeo. Restituisce { provider, id, hash } oppure null. */
@@ -40,6 +40,8 @@ export default {
     src: { kind: 'media', translatable: true, label: 'File video', accept: ['mp4', 'm4v', 'webm'] },
     url: { kind: 'text', translatable: true, default: '', label: 'Link del video' },
     poster: { kind: 'media', label: 'Immagine di copertina', accept: ['png', 'jpg', 'jpeg', 'webp'] },
+    /** Sottotitoli WebVTT, uno per lingua (solo per i file MP4: YouTube e Vimeo hanno i loro). */
+    captions: { kind: 'media', translatable: true, label: 'Sottotitoli (VTT)', accept: ['vtt'] },
     title: { kind: 'text', translatable: true, default: '', label: 'Titolo' },
     requireFull: { kind: 'boolean', default: false, label: 'Completato solo se visto fino alla fine' }
   },
