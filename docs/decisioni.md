@@ -160,3 +160,8 @@ nelle app installate, resta una scelta manuale dopo aver letto la checklist.
 **Pacchetti npm solo per lo sviluppo.** Il processo principale usa solo Node ed Electron, il renderer e il
 player sono bundle: l'app impacchettata non contiene `node_modules` (≈ 490 MB l'app universale, quasi tutto
 Electron per le due architetture).
+
+**Niente firma Apple.** L'app si distribuisce solo dalle release di GitHub, per chi la cerca, senza
+account Apple Developer. Ha la firma ad-hoc (necessaria su Apple Silicon) e senza runtime protetto, che
+servirebbe solo alla notarizzazione; al primo avvio l'utente conferma da *Privacy e sicurezza*. Il
+workflow non usa più secret di firma.

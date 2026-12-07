@@ -6,7 +6,7 @@ browser usati.
 
 ## App
 
-- [ ] Il .dmg scaricato da GitHub si apre senza avvisi di macOS (app firmata e notarizzata)
+- [ ] Il .dmg scaricato da GitHub si installa e si apre seguendo la guida («Apri comunque» al primo avvio)
 - [ ] L'app parte su un Mac Apple Silicon e su un Mac Intel
 - [ ] Nuovo corso, corso di esempio, salvataggio, annulla/ripristina
 - [ ] Export SCORM 1.2, SCORM 2004 e HTML del corso `catalogo-completo`

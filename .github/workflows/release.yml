@@ -3,12 +3,8 @@ name: Release
 # Un tag v* (es. v1.0.0) crea una release in bozza su GitHub con l'app per macOS
 # (universale: Apple Silicon e Intel) e i corsi di esempio. La bozza va pubblicata a mano.
 #
-# Firma e notarizzazione (facoltative, ma senza macOS mostra un avviso all'apertura):
-#   CSC_LINK                     certificato «Developer ID Application» in .p12, codificato base64
-#   CSC_KEY_PASSWORD             password del .p12
-#   APPLE_ID                     Apple ID dell'account sviluppatore
-#   APPLE_APP_SPECIFIC_PASSWORD  password per app creata su appleid.apple.com
-#   APPLE_TEAM_ID                Team ID (10 caratteri)
+# L'app non è firmata con un certificato Apple (scelta del progetto, vedi docs/decisioni.md):
+# ha solo la firma «ad-hoc», quindi al primo avvio macOS chiede conferma.
 
 on:
   push:
@@ -38,28 +34,15 @@ jobs:
       - run: npm test
       - run: npm run build
 
-      - name: App macOS (firmata se ci sono i secret)
+      - name: App macOS
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CSC_LINK: ${{ secrets.CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           # Avviato a mano (senza tag): solo build, i file restano tra gli artifact del job.
           PUBLISH=never
           case "$GITHUB_REF" in refs/tags/v*) PUBLISH=always ;; esac
-          # Un secret assente arriva come variabile vuota, che electron-builder leggerebbe come percorso.
-          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
-            [ -z "${!v}" ] && unset "$v"
-          done
-          if [ -n "${CSC_LINK:-}" ] && [ -n "${APPLE_ID:-}" ]; then
-            npx electron-builder --mac --universal --publish "$PUBLISH" -c.mac.notarize=true
-          else
-            echo "::warning::Secret di firma assenti: l'app non è firmata né notarizzata."
-            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac --universal --publish "$PUBLISH"
-          fi
+          npx electron-builder --mac --universal --publish "$PUBLISH"
 
       - name: L'app impacchettata supera la prova dell'interfaccia
         run: RQ_APP="dist/mac-universal/RQ Studio.app/Contents/MacOS/RQ Studio" node scripts/ui-test.js

@@ -3,13 +3,14 @@
 Editor desktop open source (GPLv3) per creare corsi SCORM a blocchi, nativo per Mac.
 Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, niente cloud obbligatorio.
 
-> Stato: **1.0 pronta**: manca solo la firma Apple dell'app e la checklist manuale sugli LMS
+> Stato: **1.0 pronta**; manca la checklist manuale sugli LMS
 > ([roadmap](docs/roadmap.md)). Guida per chi crea i corsi: [docs/guida.md](docs/guida.md).
 
 ## Scaricare
 
 L'app per macOS (Apple Silicon e Intel) e i corsi di esempio sono nella pagina
-[Releases](https://github.com/canardu1/scorminator/releases). Idee e voti nelle
+[Releases](https://github.com/canardu1/scorminator/releases). L'app non è firmata da Apple: al primo
+avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque* ([guida](docs/guida.md)). Idee e voti nelle
 [issue della roadmap](https://github.com/canardu1/scorminator/issues?q=label%3Aroadmap) (vota con 👍).
 
 ## Cosa fa già

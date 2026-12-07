@@ -84,11 +84,10 @@
       ],
       "category": "public.app-category.education",
       "icon": "build-resources/icon.png",
-      "hardenedRuntime": true,
+      "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "entitlements": "build-resources/entitlements.mac.plist",
-      "entitlementsInherit": "build-resources/entitlements.mac.plist",
-      "notarize": false
+      "notarize": false,
+      "identity": "-"
     },
     "dmg": {
       "title": "RQ Studio ${version}"

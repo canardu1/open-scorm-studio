@@ -8,8 +8,12 @@ Un corso è una cartella `.rqcourse` sul tuo computer: puoi copiarla, metterla i
 1. Scarica `RQ Studio-<versione>-universal.dmg` dalla pagina
    [Releases](https://github.com/canardu1/scorminator/releases) (va bene per Mac Apple Silicon e Intel).
 2. Apri il file .dmg e trascina RQ Studio nella cartella Applicazioni.
-3. Quando esce una nuova versione, l'app lo segnala all'avvio con un link per scaricarla.
-   Per aggiornare basta sostituire l'app: i corsi non cambiano.
+3. **Primo avvio.** L'app non è firmata con un certificato Apple, quindi macOS la blocca la prima volta
+   («Apple non può verificare…»). Chiudi l'avviso, poi apri *Impostazioni di Sistema → Privacy e sicurezza*,
+   scorri in fondo e scegli **Apri comunque** accanto a RQ Studio. Serve una volta sola.
+   In alternativa, dal Terminale: `xattr -dr com.apple.quarantine "/Applications/RQ Studio.app"`.
+4. Quando esce una nuova versione, l'app lo segnala all'avvio con un link per scaricarla.
+   Per aggiornare basta sostituire l'app (e ripetere il passo 3): i corsi non cambiano.
 
 ## Il primo corso
 
