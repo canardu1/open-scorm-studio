@@ -61,5 +61,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           npm run export:example
-          (cd examples && zip -qr ../out/corso-di-esempio.rqcourse.zip sicurezza-base.rqcourse catalogo-completo.rqcourse)
-          gh release upload "${GITHUB_REF_NAME}" out/catalogo-scorm2004.zip out/catalogo-scorm12.zip out/catalogo-html.zip out/corso-di-esempio.rqcourse.zip --clobber
+          (cd examples && zip -qr ../out/sample-courses.rqcourse.zip sicurezza-base.rqcourse catalogo-completo.rqcourse)
+          for t in scorm2004 scorm12 html; do cp "out/catalogo-$t.zip" "out/sample-all-blocks-$t.zip"; done
+          gh release upload "${GITHUB_REF_NAME}" out/sample-all-blocks-scorm2004.zip out/sample-all-blocks-scorm12.zip out/sample-all-blocks-html.zip out/sample-courses.rqcourse.zip --clobber

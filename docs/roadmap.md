@@ -95,7 +95,7 @@ Parte automatica superata: `test/translations.test.js` (CSV andata e ritorno), `
 stato provato nell'app con ripresa della sessione. Da fare a mano: Moodle con cambio di lingua a metà
 corso e l'export HTML su Safari iOS in modalità aereo.
 
-## Fase 5 — Rilascio 1.0
+## Fase 5 — Rilascio 1.0 ✅ (v1.0.0, 7 dicembre 2026)
 
 - [x] Build macOS universale (Apple Silicon e Intel): `npm run dist:mac`, electron-builder, icona
 - [x] ~~Firma e notarizzazione~~: scartata, l'app ha solo la firma ad-hoc e si distribuisce su GitHub (vedi decisioni)
