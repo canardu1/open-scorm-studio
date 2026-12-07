@@ -50,7 +50,11 @@ jobs:
           # Avviato a mano (senza tag): solo build, i file restano tra gli artifact del job.
           PUBLISH=never
           case "$GITHUB_REF" in refs/tags/v*) PUBLISH=always ;; esac
-          if [ -n "$CSC_LINK" ] && [ -n "$APPLE_ID" ]; then
+          # Un secret assente arriva come variabile vuota, che electron-builder leggerebbe come percorso.
+          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            [ -z "${!v}" ] && unset "$v"
+          done
+          if [ -n "${CSC_LINK:-}" ] && [ -n "${APPLE_ID:-}" ]; then
             npx electron-builder --mac --universal --publish "$PUBLISH" -c.mac.notarize=true
           else
             echo "::warning::Secret di firma assenti: l'app non è firmata né notarizzata."
