@@ -31,26 +31,31 @@ quiz, tempo minimo) e ripreso dallo stato salvato. Superato.
 Verifica manuale consigliata prima della fase 2: caricare `out/esempio-scorm12.zip` e
 `out/esempio-scorm2004.zip` (creati con `npm run export:example`) su SCORM Cloud.
 
-## Fase 2 — Editor
+## Fase 2 — Editor ✅
 
 L'app Electron e la schermata Contenuti del mockup.
 
-- [ ] Guscio Electron: `main.js` e `preload.js` sottili, tutto il resto in moduli riusabili (per un eventuale passaggio a Tauri)
-- [ ] Apri / nuovo progetto (cartella `.rqcourse`), progetti recenti
-- [ ] Stile del mockup: Archivo Black per i titoli, etichette monospazio in maiuscoletto, giallo primario, turchese accento, card grandi con numero in filigrana
-- [ ] Barra in alto: nome progetto, schede, stato salvataggio, annulla/ripristina, lingua, Anteprima, Export SCORM
-- [ ] Colonna lezioni: card numerate e trascinabili, scheda dati del corso, «+ Nuova lezione»
-- [ ] Colonna blocchi: card per blocco, «+» tra i blocchi con griglia dei tipi, trascinamento, duplica, elimina
-- [ ] Testo ricco TipTap direttamente nella card; «/» apre il menu dei blocchi
-- [ ] Pannello proprietà generato dallo `schema` dei blocchi (ogni blocco può sostituirlo con il suo `editor`)
-- [ ] Annulla/ripristina su tutto (pila di comandi sul modello del progetto)
-- [ ] Salvataggio automatico con `ProjectStore`; Cmd+S, Cmd+Z, Cmd+Shift+Z, Cmd+D, Cmd+P
-- [ ] Copia di blocchi tra lezioni
-- [ ] Anteprima a destra: lo stesso player del pacchetto in un iframe, desktop o mobile, sul blocco selezionato
-- [ ] Import media nella cartella `media/` del progetto (copia, nome univoco)
+- [x] Guscio Electron: `main.js` e `preload.js` sottili, tutto il resto in moduli riusabili (per un eventuale passaggio a Tauri)
+- [x] Apri / nuovo progetto (cartella `.rqcourse`), progetti recenti
+- [x] Stile del mockup: Archivo Black per i titoli, etichette monospazio in maiuscoletto, giallo primario, turchese accento, card grandi con numero in filigrana
+- [x] Barra in alto: nome progetto, schede, stato salvataggio, annulla/ripristina, lingua, Anteprima, Export SCORM
+- [x] Colonna lezioni: card numerate e trascinabili, scheda dati del corso, «+ Nuova lezione»
+- [x] Colonna blocchi: card per blocco, «+» tra i blocchi con griglia dei tipi, trascinamento, duplica, elimina
+- [x] Testo ricco TipTap direttamente nella card; «/» apre il menu dei blocchi
+- [x] Pannello proprietà generato dallo `schema` dei blocchi (ogni blocco può sostituirlo con il suo `editor`)
+- [x] Annulla/ripristina su tutto (pila di comandi sul modello del progetto)
+- [x] Salvataggio automatico con `ProjectStore`; Cmd+S, Cmd+Z, Cmd+Shift+Z, Cmd+D, Cmd+P
+- [x] Copia di blocchi tra lezioni
+- [x] Anteprima a destra: lo stesso player del pacchetto in un iframe, desktop o mobile, sul blocco selezionato
+- [x] Import media nella cartella `media/` del progetto (copia, nome univoco)
 
 **Gate 2** — Il corso di esempio si ricrea da zero nell'app, si esporta e passa lo stesso test
 del gate 1; dopo una modifica, `git diff` sulla cartella del progetto è leggibile.
+
+Versione automatica: `npm run test:ui` apre l'app vera su una copia del corso di esempio, crea
+una lezione con testo e quiz usando l'interfaccia (griglia dei blocchi, «/», annulla/ripristina,
+duplica, elimina, cambio lingua), controlla i file salvati su disco e li esporta. Superato.
+Da fare a mano: ricreare tutto il corso di esempio nell'app e caricarlo su SCORM Cloud.
 
 ## Fase 3 — Catalogo completo e regole LMS
 

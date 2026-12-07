@@ -23,8 +23,28 @@ function boot() {
   const api = version === 'none' ? null : findApi(window, version);
   const scorm = createScormClient({ version, api });
   const runtime = new CourseRuntime({ course, registry: blockDefinitions, scorm }).start();
-  const player = mountPlayer({ root, runtime, renderers: blockRenderers, noLms: !scorm.initialized });
+  const player = mountPlayer({ root, runtime, renderers: blockRenderers, noLms: !scorm.initialized && !course.preview });
   window.RQ_PLAYER = { runtime, player, scorm };
+  if (course.preview) listenToEditor(runtime, player);
+}
+
+/** Anteprima nell'editor: l'editor chiede di mostrare la lezione e il blocco selezionati. */
+function listenToEditor(runtime, player) {
+  const focus = (lessonId, blockId) => {
+    if (lessonId && runtime.state.current !== lessonId && runtime.setCurrentLesson(lessonId)) player.rerender();
+    const el = blockId && document.querySelector(`[data-block-id="${blockId}"]`);
+    document.querySelectorAll('.rq-block.is-focused').forEach((b) => b.classList.remove('is-focused'));
+    if (el) {
+      el.classList.add('is-focused');
+      el.scrollIntoView({ block: 'center' });
+    }
+  };
+  window.addEventListener('message', (event) => {
+    const data = event.data || {};
+    if (data.type === 'rq-preview-focus') focus(data.lessonId, data.blockId);
+  });
+  const initial = new URLSearchParams(window.location.search);
+  focus(initial.get('lesson'), initial.get('block'));
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

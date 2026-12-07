@@ -55,3 +55,33 @@ non valutati delle lezioni già completate. Completamenti delle lezioni, tempi a
 domande restano sempre.
 
 **Mockup.** Il blocco «Video + checkpoint» visibile nel mockup non fa parte della v1.
+
+## Fase 2 — Editor
+
+**Preact invece di React.** Stessa API con JSX, 4 kB, nessuna dipendenza in più. L'editor è un
+solo bundle esbuild (`scripts/build-editor.js`); i font (Archivo Black, Inter) sono inclusi
+localmente, l'app non scarica nulla.
+
+**Protocollo `rq://`.** L'interfaccia, i media del progetto e l'anteprima sono serviti da un
+protocollo privilegiato: `rq://app/` per l'editor, `rq://w<n>/media/…` per i file della
+finestra `n`, `rq://w<n>/preview/` per il player con un `course-data.js` generato al volo.
+Il renderer non ha accesso a Node (sandbox + `preload.cjs`), e l'anteprima usa lo stesso player
+del pacchetto esportato.
+
+**Annulla/ripristina nel modello.** Ogni modifica è una funzione pura sul progetto
+(`src/editor/model/commands.js`); lo store tiene la pila (300 passi). Le modifiche allo stesso
+campo entro 1,2 secondi diventano un solo passo, così annulla toglie una parola digitata e non
+una lettera. TipTap ha il suo annulla disattivato: c'è una sola pila per tutto.
+
+**Salvataggio automatico.** 700 ms dopo l'ultima modifica, con `ProjectStore` (riscrive solo i
+file cambiati). Alla chiusura della finestra l'editor salva prima di uscire.
+
+**Testi non tradotti.** Nella lingua secondaria un campo vuoto mostra come segnaposto il testo
+della lingua predefinita («IT: …»), invece di copiarlo: il file resta onesto su cosa è tradotto.
+
+**Corso di esempio dall'app.** «Apri il corso di esempio» ne crea una copia in
+`~/Documents/RQ Studio/`, così l'originale nel repository non viene modificato.
+
+**Prove dell'interfaccia.** Con le variabili `RQ_OPEN`, `RQ_SCREENSHOT`, `RQ_COMMANDS`,
+`RQ_SCRIPT` e `RQ_USER_DATA` l'app si apre su un progetto, esegue comandi o uno script nella
+finestra, salva una schermata ed esce, senza toccare i progetti recenti dell'utente.

@@ -5,10 +5,16 @@ export default {
   description: 'Con didascalia',
   scored: false,
   props: {
-    src: { kind: 'media', translatable: true, required: true, accept: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'] },
-    alt: { kind: 'text', translatable: true, default: '' },
-    caption: { kind: 'text', translatable: true, default: '' },
-    width: { kind: 'enum', values: ['medium', 'small', 'full'], default: 'medium' }
+    src: { kind: 'media', translatable: true, required: true, label: 'Immagine', accept: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'] },
+    alt: { kind: 'text', translatable: true, default: '', label: 'Testo alternativo' },
+    caption: { kind: 'text', translatable: true, default: '', label: 'Didascalia' },
+    width: {
+      kind: 'enum',
+      label: 'Larghezza',
+      values: ['medium', 'small', 'full'],
+      options: { medium: 'Media', small: 'Piccola', full: 'Piena' },
+      default: 'medium'
+    }
   },
   isComplete(block, state) {
     return Boolean(state?.viewed);

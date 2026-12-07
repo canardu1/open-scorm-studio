@@ -9,14 +9,29 @@
   "author": "canardu1",
   "scripts": {
     "build:player": "node scripts/build-player.js",
+    "build:editor": "node scripts/build-editor.js",
+    "build": "node scripts/build-player.js && node scripts/build-editor.js",
+    "start": "npm run build && env -u ELECTRON_RUN_AS_NODE electron .",
     "export:example": "node scripts/export-example.js",
-    "test": "node scripts/build-player.js && node --test \"test/**/*.test.js\""
+    "test": "node scripts/build-player.js && node --test \"test/**/*.test.js\"",
+    "test:ui": "npm run build && node scripts/ui-test.js"
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "devDependencies": {
+    "electron": "^45.6.1",
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1"
-  }
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "preact": "^11.3.0"
+  },
+  "main": "src/app/main.js"
 }

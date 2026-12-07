@@ -1,0 +1,210 @@
+/**
+ * Operazioni sul progetto in memoria. Ogni funzione riceve un progetto e ne
+ * restituisce uno nuovo, senza modificare l'originale (gli oggetti non toccati
+ * restano condivisi): così la pila di annulla/ripristina conserva semplici riferimenti.
+ *
+ * project = { course, lessons: [lesson, ...] }
+ */
+
+import { blockDefinitions } from '../../blocks/definitions.js';
+import { createBlock, generateId, createItem } from '../../blocks/schema.js';
+import { newLesson } from '../../core/format.js';
+
+const clone = (value) => JSON.parse(JSON.stringify(value));
+
+function lessonIndex(project, lessonId) {
+  const index = project.lessons.findIndex((l) => l.id === lessonId);
+  if (index < 0) throw new Error(`Lezione non trovata: ${lessonId}`);
+  return index;
+}
+
+function withLesson(project, lessonId, fn) {
+  const index = lessonIndex(project, lessonId);
+  const lessons = project.lessons.slice();
+  lessons[index] = fn(lessons[index]);
+  return { ...project, lessons };
+}
+
+function withBlocks(project, lessonId, fn) {
+  return withLesson(project, lessonId, (lesson) => ({ ...lesson, blocks: fn(lesson.blocks.slice()) }));
+}
+
+function move(list, from, to) {
+  const copy = list.slice();
+  const [item] = copy.splice(from, 1);
+  copy.splice(Math.max(0, Math.min(to, copy.length)), 0, item);
+  return copy;
+}
+
+/** Imposta un valore dentro un oggetto seguendo un percorso, es. ["answers", 2, "text", "it"]. */
+function setPath(target, path, value) {
+  let node = target;
+  for (let i = 0; i < path.length - 1; i += 1) {
+    const key = path[i];
+    if (node[key] == null || typeof node[key] !== 'object') node[key] = typeof path[i + 1] === 'number' ? [] : {};
+    node = node[key];
+  }
+  node[path[path.length - 1]] = value;
+}
+
+export function findBlock(project, blockId) {
+  for (const lesson of project.lessons) {
+    const index = lesson.blocks.findIndex((b) => b.id === blockId);
+    if (index >= 0) return { lesson, block: lesson.blocks[index], index };
+  }
+  return null;
+}
+
+function allBlockIds(project) {
+  return new Set(project.lessons.flatMap((l) => l.blocks.map((b) => b.id)));
+}
+
+function uniqueBlockId(project) {
+  const taken = allBlockIds(project);
+  let id;
+  do id = generateId('b'); while (taken.has(id));
+  return id;
+}
+
+// ------------------------------------------------------------------ lezioni
+
+export function addLesson(project, { title = 'Nuova lezione', language, index } = {}) {
+  const lang = language || project.course.defaultLanguage;
+  const lesson = newLesson({ title, language: lang, existingIds: project.lessons.map((l) => l.id) });
+  const lessons = project.lessons.slice();
+  lessons.splice(index ?? lessons.length, 0, lesson);
+  return { project: { ...project, lessons }, lessonId: lesson.id };
+}
+
+export function removeLesson(project, lessonId) {
+  lessonIndex(project, lessonId);
+  return { ...project, lessons: project.lessons.filter((l) => l.id !== lessonId) };
+}
+
+export function moveLesson(project, lessonId, toIndex) {
+  return { ...project, lessons: move(project.lessons, lessonIndex(project, lessonId), toIndex) };
+}
+
+export function setLessonField(project, lessonId, field, value, lang) {
+  return withLesson(project, lessonId, (lesson) => {
+    if (lang) return { ...lesson, [field]: { ...(lesson[field] || {}), [lang]: value } };
+    return { ...lesson, [field]: value };
+  });
+}
+
+// ------------------------------------------------------------------ blocchi
+
+export function addBlock(project, lessonId, type, { index, language } = {}) {
+  const def = blockDefinitions.get(type);
+  if (!def) throw new Error(`Tipo di blocco sconosciuto: ${type}`);
+  const lang = language || project.course.defaultLanguage;
+  const block = createBlock(def, { lang, id: uniqueBlockId(project) });
+  if (def.normalize) def.normalize(block, { lang });
+  const next = withBlocks(project, lessonId, (blocks) => {
+    blocks.splice(index ?? blocks.length, 0, block);
+    return blocks;
+  });
+  return { project: next, blockId: block.id };
+}
+
+export function removeBlock(project, blockId) {
+  const found = findBlock(project, blockId);
+  if (!found) return project;
+  return withBlocks(project, found.lesson.id, (blocks) => blocks.filter((b) => b.id !== blockId));
+}
+
+/** Sposta un blocco nella stessa lezione o in un'altra, alla posizione indicata. */
+export function moveBlock(project, blockId, toLessonId, toIndex) {
+  const found = findBlock(project, blockId);
+  if (!found) return project;
+  if (found.lesson.id === toLessonId) {
+    // toIndex è la posizione "tra i blocchi" prima dello spostamento
+    const target = toIndex > found.index ? toIndex - 1 : toIndex;
+    if (target === found.index) return project;
+    return withBlocks(project, toLessonId, (blocks) => move(blocks, found.index, target));
+  }
+  const without = withBlocks(project, found.lesson.id, (blocks) => blocks.filter((b) => b.id !== blockId));
+  return withBlocks(without, toLessonId, (blocks) => {
+    blocks.splice(toIndex ?? blocks.length, 0, found.block);
+    return blocks;
+  });
+}
+
+/** Copia un blocco con un nuovo id; senza lezione di destinazione lo mette subito dopo l'originale. */
+export function duplicateBlock(project, blockId, { toLessonId, toIndex } = {}) {
+  const found = findBlock(project, blockId);
+  if (!found) return { project, blockId: null };
+  const copy = clone(found.block);
+  copy.id = uniqueBlockId(project);
+  const lessonId = toLessonId || found.lesson.id;
+  const index = toIndex ?? (toLessonId && toLessonId !== found.lesson.id ? undefined : found.index + 1);
+  const next = withBlocks(project, lessonId, (blocks) => {
+    blocks.splice(index ?? blocks.length, 0, copy);
+    return blocks;
+  });
+  return { project: next, blockId: copy.id };
+}
+
+/**
+ * Modifica una proprietà del blocco. `path` parte dal blocco, es. ["question"] o
+ * ["answers", 1, "correct"]; con `lang` il valore va nella lingua indicata.
+ */
+export function setBlockValue(project, blockId, path, value, { lang } = {}) {
+  const found = findBlock(project, blockId);
+  if (!found) return project;
+  const block = clone(found.block);
+  setPath(block, lang ? path.concat(lang) : path, value);
+  const def = blockDefinitions.get(block.type);
+  if (def?.normalize) def.normalize(block, { lang: lang || project.course.defaultLanguage });
+  return withBlocks(project, found.lesson.id, (blocks) => {
+    blocks[found.index] = block;
+    return blocks;
+  });
+}
+
+export function addListItem(project, blockId, listName, { lang } = {}) {
+  const found = findBlock(project, blockId);
+  if (!found) return project;
+  const def = blockDefinitions.get(found.block.type);
+  const spec = def.props[listName];
+  const block = clone(found.block);
+  block[listName] = (block[listName] || []).concat(createItem(spec, lang || project.course.defaultLanguage));
+  return withBlocks(project, found.lesson.id, (blocks) => {
+    blocks[found.index] = block;
+    return blocks;
+  });
+}
+
+export function removeListItem(project, blockId, listName, itemIndex) {
+  const found = findBlock(project, blockId);
+  if (!found) return project;
+  const block = clone(found.block);
+  block[listName] = (block[listName] || []).filter((_item, i) => i !== itemIndex);
+  const def = blockDefinitions.get(block.type);
+  if (def?.normalize) def.normalize(block, { lang: project.course.defaultLanguage });
+  return withBlocks(project, found.lesson.id, (blocks) => {
+    blocks[found.index] = block;
+    return blocks;
+  });
+}
+
+// ------------------------------------------------------------------ corso
+
+export function setCourseField(project, path, value, { lang } = {}) {
+  const course = clone(project.course);
+  setPath(course, lang ? path.concat(lang) : path, value);
+  return { ...project, course };
+}
+
+export function addLanguage(project, code) {
+  const lang = String(code || '').trim().toLowerCase();
+  if (!lang || project.course.languages.includes(lang)) return project;
+  return { ...project, course: { ...project.course, languages: project.course.languages.concat(lang) } };
+}
+
+/** Rimuove una lingua dall'elenco; i testi restano nei file finché non si salva un corso che la reintroduce. */
+export function removeLanguage(project, code) {
+  const { languages, defaultLanguage } = project.course;
+  if (code === defaultLanguage || languages.length <= 1) return project;
+  return { ...project, course: { ...project.course, languages: languages.filter((l) => l !== code) } };
+}

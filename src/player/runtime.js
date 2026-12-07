@@ -42,7 +42,11 @@ export class CourseRuntime {
   }
 
   resolveLanguage() {
-    const { languages, defaultLanguage, languageSelection } = this.course;
+    const { languages, defaultLanguage, languageSelection, previewLanguage } = this.course;
+    if (previewLanguage && languages.includes(previewLanguage)) {
+      this.state.lang = previewLanguage;
+      return;
+    }
     if (this.state.lang && languages.includes(this.state.lang)) return;
     const fromLms = matchLanguage(this.scorm.getLanguage(), languages);
     if (fromLms) this.state.lang = fromLms;

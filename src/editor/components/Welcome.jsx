@@ -1,0 +1,34 @@
+/** Schermata iniziale: nuovo corso, apri, esempio, recenti. */
+export function Welcome({ recent, onNew, onOpen, onExample, error }) {
+  return (
+    <div class="welcome">
+      <div class="welcome-drag" />
+      <div class="welcome-inner">
+        <div class="kicker accent">SCORM // Editor</div>
+        <h1 class="display welcome-title">RQ Studio</h1>
+        <p class="welcome-lead">Corsi a blocchi per qualsiasi LMS. Più lingue in un solo pacchetto, tempo di fruizione credibile, progetti versionabili.</p>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-primary btn-lg" onClick={onNew}>Nuovo corso</button>
+          <button type="button" class="btn btn-lg" onClick={() => onOpen()}>Apri corso…</button>
+          <button type="button" class="btn-link" onClick={onExample}>Apri il corso di esempio</button>
+        </div>
+        {error && <div class="notice is-error" role="alert">{error}</div>}
+        {recent.length > 0 && (
+          <section class="recent">
+            <div class="kicker">Recenti</div>
+            <ul>
+              {recent.map((r) => (
+                <li>
+                  <button type="button" class="recent-item" onClick={() => onOpen(r.dir)}>
+                    <span class="recent-title">{r.title}</span>
+                    <span class="recent-path mono">{r.dir}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

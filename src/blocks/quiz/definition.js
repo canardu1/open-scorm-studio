@@ -32,24 +32,58 @@ export default {
   description: 'Singola, multipla, V/F',
   scored: true,
   props: {
-    variant: { kind: 'enum', values: ['single', 'multiple', 'truefalse'], default: 'single' },
-    question: { kind: 'richtext', translatable: true, required: true, default: '' },
+    variant: {
+      kind: 'enum',
+      label: 'Tipo',
+      values: ['single', 'multiple', 'truefalse'],
+      options: { single: 'Risposta singola', multiple: 'Risposta multipla', truefalse: 'Vero/falso' },
+      default: 'single'
+    },
+    question: { kind: 'richtext', translatable: true, required: true, default: '', label: 'Domanda' },
     answers: {
       kind: 'list',
+      label: 'Risposte',
       item: {
-        text: { kind: 'text', translatable: true, default: '' },
-        correct: { kind: 'boolean', default: false }
+        text: { kind: 'text', translatable: true, default: '', label: 'Risposta' },
+        correct: { kind: 'boolean', default: false, label: 'Corretta' }
       },
       default: () => [{ text: '', correct: true }, { text: '', correct: false }]
     },
-    feedbackCorrect: { kind: 'richtext', translatable: true, default: '' },
-    feedbackWrong: { kind: 'richtext', translatable: true, default: '' },
+    feedbackCorrect: { kind: 'richtext', translatable: true, default: '', label: 'Feedback se corretta' },
+    feedbackWrong: { kind: 'richtext', translatable: true, default: '', label: 'Feedback se errata' },
     /** 0 = tentativi illimitati */
-    attempts: { kind: 'number', min: 0, max: 20, default: 0 },
-    completeWhen: { kind: 'enum', values: ['answered', 'correct'], default: 'answered' },
+    attempts: { kind: 'number', min: 0, max: 20, default: 0, label: 'Tentativi', hint: '0 = illimitati' },
+    completeWhen: {
+      kind: 'enum',
+      label: 'Completato quando',
+      values: ['answered', 'correct'],
+      options: { answered: 'Risposto', correct: 'Risposto correttamente' },
+      default: 'answered'
+    },
     /** Peso nella media pesata del corso */
-    weight: { kind: 'number', min: 0, max: 100, default: 1 },
-    shuffle: { kind: 'boolean', default: false }
+    weight: { kind: 'number', min: 0, max: 100, default: 1, label: 'Peso nel punteggio' },
+    shuffle: { kind: 'boolean', default: false, label: 'Mescola le risposte' }
+  },
+
+  /**
+   * Mantiene coerente il blocco dopo una modifica nell'editor:
+   * vero/falso ha sempre le due risposte fisse, la risposta singola una sola corretta.
+   */
+  normalize(block, { lang }) {
+    if (block.variant === 'truefalse') {
+      const ids = (block.answers || []).map((a) => a.id).join(',');
+      if (ids !== 'true,false') {
+        const wasFalse = (block.answers || []).some((a) => a.id === 'false' && a.correct);
+        block.answers = TRUE_FALSE.map((a) => ({ id: a.id, text: { [lang]: a.text }, correct: a.id === 'false' ? wasFalse : !wasFalse }));
+      }
+    } else if (block.variant === 'single') {
+      let seen = false;
+      for (const answer of block.answers || []) {
+        if (answer.correct && seen) answer.correct = false;
+        if (answer.correct) seen = true;
+      }
+    }
+    return block;
   },
 
   /** Risposte predefinite per la variante vero/falso, usate dall'editor quando si cambia variante. */

@@ -7,5 +7,7 @@
 - Ogni file del player copiato nel pacchetto deve conservare la nota della Output Exception (lo controlla `test/export.test.js`).
 - Cambiare lo schema dei file di progetto significa: incrementare `SCHEMA_VERSION`, aggiungere una migrazione in `src/core/migrations.js` e un test con un file della versione precedente.
 - Nuovi tipi di blocco: vedi `docs/blocchi.md`. Gli id dei blocchi devono restare stabili: lo stato salvato e le interactions li usano.
-- Fase 2 (Electron): su questa macchina `ELECTRON_RUN_AS_NODE=1` è già impostato; avviare con `env -u ELECTRON_RUN_AS_NODE electron .`, altrimenti Electron parte in modalità Node e `app` è undefined.
+- Editor: `npm start` (build + Electron). Su questa macchina `ELECTRON_RUN_AS_NODE=1` è già impostato; avviare con `env -u ELECTRON_RUN_AS_NODE electron .`, altrimenti Electron parte in modalità Node e `app` è undefined.
+- Prova dell'interfaccia: `npm run test:ui` (script in `test/ui/editor-flow.js`). Per una schermata: `RQ_OPEN=<cartella.rqcourse> RQ_SCREENSHOT=out.png RQ_COMMANDS=select:<blockId>,tab:settings,lang:en,preview RQ_USER_DATA=<tmp>`; l'app salva la schermata ed esce.
+- L'editor modifica il progetto solo con funzioni pure in `src/editor/model/commands.js` passate a `store.apply`: è ciò che rende possibile annulla/ripristina.
 - Decisioni non ovvie: `docs/decisioni.md`. Aggiornare `docs/roadmap.md` quando una voce è fatta.

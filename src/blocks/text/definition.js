@@ -5,8 +5,14 @@ export default {
   description: 'Titoli e paragrafi',
   scored: false,
   props: {
-    html: { kind: 'richtext', translatable: true, default: '' },
-    layout: { kind: 'enum', values: ['standard', 'wide', 'highlight-title'], default: 'standard' }
+    html: { kind: 'richtext', translatable: true, default: '', label: 'Testo' },
+    layout: {
+      kind: 'enum',
+      label: 'Layout',
+      values: ['standard', 'wide', 'highlight-title'],
+      options: { standard: 'Standard', wide: 'Largo', 'highlight-title': 'Titolo evidenziato' },
+      default: 'standard'
+    }
   },
   isComplete(block, state) {
     return Boolean(state?.viewed);

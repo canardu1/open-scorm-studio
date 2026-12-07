@@ -40,10 +40,13 @@ function scriptSafeJson(data) {
   return JSON.stringify(data).replace(/[\u{2028}\u{2029}]/gu, (c) => '\\u' + c.charCodeAt(0).toString(16));
 }
 
-/** Dati del corso per il player: niente campi dell'editor (es. etichette interne). */
-export function courseData(project, scormVersion) {
+/**
+ * Dati del corso per il player: niente campi dell'editor (es. etichette interne).
+ * Con `preview` (anteprima dell'editor) tutte le lezioni sono aperte e la lingua è quella in modifica.
+ */
+export function courseData(project, scormVersion, { preview = false, previewLanguage } = {}) {
   const { course, lessons } = project;
-  return {
+  const data = {
     format: 'rq-course-data@1',
     id: course.id,
     title: course.title,
@@ -61,6 +64,12 @@ export function courseData(project, scormVersion) {
       blocks: lesson.blocks.map(({ label, ...block }) => block)
     }))
   };
+  if (preview) {
+    data.preview = true;
+    data.previewLanguage = previewLanguage || course.defaultLanguage;
+    for (const lesson of data.lessons) lesson.unlock = 'free';
+  }
+  return data;
 }
 
 export function collectMedia(project) {

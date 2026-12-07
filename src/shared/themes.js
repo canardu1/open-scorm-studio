@@ -136,7 +136,8 @@ export function buildThemeCss(inputTheme, extraCss = '') {
     '--rq-radius': Math.min(radius, 28) + 'px',
     '--rq-radius-small': (radius >= 999 ? 999 : Math.max(6, radius - 4)) + 'px'
   };
-  const body = Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+  const body = Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n') +
+    `\n  color-scheme: ${luminance(background) < 0.3 ? 'dark' : 'light'};`;
   const custom = [theme.customCss, extraCss].filter((css) => css && css.trim()).join('\n\n');
   return `/* Tema generato da RQ Studio. Vedi RUNTIME-LICENSE.txt (LICENSE-output-exception). */
 :root {
