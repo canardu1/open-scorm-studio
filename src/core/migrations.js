@@ -1,0 +1,40 @@
+/**
+ * Migrazioni dei file di progetto. Ogni volta che lo schema cambia:
+ *   1. incrementa SCHEMA_VERSION in format.js;
+ *   2. aggiungi qui una funzione che porta un file dalla versione N alla N+1;
+ *   3. aggiungi un test con un file della versione precedente.
+ * I file vengono migrati in memoria alla lettura e riscritti al primo salvataggio.
+ */
+
+import { SCHEMA_VERSION } from './format.js';
+
+/** migrations.course[N] porta course.json dalla versione N alla N+1. */
+export const migrations = {
+  course: {},
+  lesson: {}
+};
+
+function migrate(kind, data, label) {
+  const version = data?.schemaVersion;
+  if (!Number.isInteger(version) || version < 1) {
+    throw new Error(`${label}: schemaVersion mancante o non valido.`);
+  }
+  if (version > SCHEMA_VERSION) {
+    throw new Error(`${label}: creato con una versione più recente dell'app (schema ${version}, supportato fino a ${SCHEMA_VERSION}). Aggiorna l'app.`);
+  }
+  let current = data;
+  for (let v = version; v < SCHEMA_VERSION; v += 1) {
+    const step = migrations[kind][v];
+    if (!step) throw new Error(`${label}: manca la migrazione dallo schema ${v}.`);
+    current = { ...step(current), schemaVersion: v + 1 };
+  }
+  return current;
+}
+
+export function migrateCourse(data, label = 'course.json') {
+  return migrate('course', data, label);
+}
+
+export function migrateLesson(data, label = 'lezione') {
+  return migrate('lesson', data, label);
+}

@@ -1,0 +1,57 @@
+# Decisioni
+
+Scelte prese durante lo sviluppo che il documento di sviluppo lasciava aperte.
+Ogni voce dice cosa si è deciso e perché; si possono rimettere in discussione.
+
+## Fase 1
+
+**Nome.** Il pacchetto npm si chiama `scorminator` (come la cartella), il nome mostrato nell'app è
+«RQ Studio», come nel mockup. Si cambia in `package.json` (`productName`) e in `src/player/`.
+
+**File delle lezioni con il nome dell'id, non numerati.** Il documento mostrava `01-introduzione.json`.
+Con il numero nel nome, riordinare le lezioni rinominerebbe molti file e sporcherebbe le differenze
+in git. L'ordine sta in `course.json`; il file si chiama come l'id della lezione.
+
+**Moduli ES ovunque, player in un solo file.** Il codice è in moduli ES condivisi tra editor,
+export e player. Il player viene unito da esbuild in un unico script classico ES2017: niente
+`type="module"`, così funziona anche aperto da `file://` (export HTML) e negli LMS che caricano il
+pacchetto in iframe. Niente supporto per Internet Explorer.
+
+**ZIP scritto in casa.** L'app precedente usava il comando `zip` di macOS, che su Windows non c'è.
+`src/export/zip.js` scrive lo ZIP senza dipendenze, comprime i file di testo e legge i video a
+pezzi. Limite: 4 GB per pacchetto (niente ZIP64), più che sufficiente per un pacchetto SCORM.
+
+**Media traducibili.** Le proprietà `media` possono essere per lingua (un'immagine con testo in
+italiano e una in inglese), come `src` nell'esempio del documento.
+
+**Tempo attivo con video.** Il documento dice che il tempo attivo si ferma «quando un video è in
+pausa». Interpretazione: un video in riproduzione conta come attività continua (chi guarda 20
+minuti di video senza toccare nulla è attivo); quando il video è in pausa valgono le regole normali
+di inattività. Fermare il tempo a ogni pausa penalizzerebbe chi legge il testo sotto il video.
+
+**Salti di tempo.** Un intervallo lungo tra due conteggi (computer in stop) vale al massimo 5
+secondi, così il tempo minimo non si raggiunge chiudendo il portatile.
+
+**Quiz con «completato quando risposto correttamente».** Il blocco si completa anche quando i
+tentativi finiscono, altrimenti chi sbaglia resterebbe bloccato nel corso.
+
+**Superamento.** Il punteggio decide «superato/non superato» quando il corso è completato oppure
+quando tutte le domande che contano hanno un esito definitivo. Prima di allora lo stato resta
+`incomplete` / `unknown`.
+
+**Mancato superamento in SCORM 2004.** Con `onFail: incomplete`, in 2004 si invia
+`success_status = unknown` (il completamento resta quello reale); in 1.2 `lesson_status = incomplete`.
+
+**Interactions come registro.** Ogni tentativo aggiunge una nuova interaction (come prevede SCORM
+1.2 e come accetta il 2004), invece di sovrascrivere la precedente. Nelle risposte SCORM 1.2 le
+opzioni sono lettere (a, b, c…) nell'ordine dell'editor; in 2004 si usano gli id delle risposte.
+
+**Uscita.** Alla chiusura il player imposta `exit = suspend` se il corso non è completato, così
+l'LMS conserva lo stato per la ripresa.
+
+**Stato salvato.** Chiavi corte e compressione LZW (solo caratteri base64url). Se supera il limite,
+prima si rinuncia al tempo «corso aperto» e alle risposte selezionate, poi allo stato dei blocchi
+non valutati delle lezioni già completate. Completamenti delle lezioni, tempi attivi ed esiti delle
+domande restano sempre.
+
+**Mockup.** Il blocco «Video + checkpoint» visibile nel mockup non fa parte della v1.

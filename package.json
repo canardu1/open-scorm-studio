@@ -1,0 +1,22 @@
+{
+  "name": "scorminator",
+  "productName": "RQ Studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editor desktop open source per corsi SCORM a blocchi",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "canardu1",
+  "scripts": {
+    "build:player": "node scripts/build-player.js",
+    "export:example": "node scripts/export-example.js",
+    "test": "node scripts/build-player.js && node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1"
+  }
+}

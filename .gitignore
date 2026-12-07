@@ -1,0 +1,8 @@
+node_modules/
+build/
+dist/
+out/
+*.zip
+*.part
+.DS_Store
+.impeccable/

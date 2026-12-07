@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "corso-sicurezza-base",
+  "title": {
+    "it": "Sicurezza sul lavoro — Formazione generale",
+    "en": "Workplace safety — General training"
+  },
+  "description": {
+    "it": "Corso di esempio per RQ Studio.",
+    "en": "Sample course for RQ Studio."
+  },
+  "languages": [
+    "it",
+    "en"
+  ],
+  "defaultLanguage": "it",
+  "languageSelection": "ask",
+  "theme": {
+    "preset": "dark"
+  },
+  "scorm": {
+    "version": "2004",
+    "completion": "all-lessons",
+    "scoreSource": "weighted",
+    "passThreshold": 70,
+    "onFail": "failed",
+    "idleMinutes": 5,
+    "commitSeconds": 30
+  },
+  "lessons": [
+    "introduzione",
+    "dpi"
+  ]
+}

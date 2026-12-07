@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "dpi",
+  "title": {
+    "it": "DPI e rischi specifici",
+    "en": "PPE and specific risks"
+  },
+  "minTimeSeconds": 60,
+  "unlock": "after-previous",
+  "blocks": [
+    {
+      "id": "b-dpi-testo",
+      "type": "text",
+      "label": "Cosa sono i DPI",
+      "cssClass": "",
+      "html": {
+        "it": "<h2>Cosa sono i DPI</h2><p>I dispositivi di protezione individuale sono attrezzature che il lavoratore indossa per proteggersi da uno o più rischi.</p>",
+        "en": "<h2>What PPE is</h2><p>Personal protective equipment is worn by workers to protect themselves from one or more risks.</p>"
+      },
+      "layout": "standard"
+    },
+    {
+      "id": "b-dpi-quiz",
+      "type": "quiz",
+      "label": "Quiz marcatura",
+      "cssClass": "",
+      "variant": "single",
+      "question": {
+        "it": "<p>Quale requisito deve avere un DPI per poter essere utilizzato?</p>",
+        "en": "<p>Which requirement must PPE meet to be used?</p>"
+      },
+      "answers": [
+        {
+          "id": "a-ce",
+          "text": {
+            "it": "Marcatura CE",
+            "en": "CE marking"
+          },
+          "correct": true
+        },
+        {
+          "id": "a-colore",
+          "text": {
+            "it": "Colore ad alta visibilità",
+            "en": "High-visibility colour"
+          },
+          "correct": false
+        },
+        {
+          "id": "a-anno",
+          "text": {
+            "it": "Acquistato da meno di un anno",
+            "en": "Bought less than a year ago"
+          },
+          "correct": false
+        },
+        {
+          "id": "a-preposto",
+          "text": {
+            "it": "Approvato dal preposto",
+            "en": "Approved by the supervisor"
+          },
+          "correct": false
+        }
+      ],
+      "feedbackCorrect": {
+        "it": "<p>Esatto: senza marcatura CE il DPI non si può usare.</p>",
+        "en": "<p>Right: without CE marking PPE cannot be used.</p>"
+      },
+      "feedbackWrong": {
+        "it": "<p>Non proprio: conta la marcatura CE.</p>",
+        "en": "<p>Not quite: CE marking is what counts.</p>"
+      },
+      "attempts": 2,
+      "completeWhen": "answered",
+      "weight": 1,
+      "shuffle": false
+    },
+    {
+      "id": "b-dpi-vf",
+      "type": "quiz",
+      "label": "Vero/falso manutenzione",
+      "cssClass": "",
+      "variant": "truefalse",
+      "question": {
+        "it": "<p>Il lavoratore deve segnalare subito un DPI danneggiato.</p>",
+        "en": "<p>Workers must report damaged PPE immediately.</p>"
+      },
+      "answers": [
+        {
+          "id": "true",
+          "text": {
+            "it": "Vero",
+            "en": "True"
+          },
+          "correct": true
+        },
+        {
+          "id": "false",
+          "text": {
+            "it": "Falso",
+            "en": "False"
+          },
+          "correct": false
+        }
+      ],
+      "feedbackCorrect": {
+        "it": "",
+        "en": ""
+      },
+      "feedbackWrong": {
+        "it": "",
+        "en": ""
+      },
+      "attempts": 1,
+      "completeWhen": "answered",
+      "weight": 1,
+      "shuffle": false
+    }
+  ]
+}

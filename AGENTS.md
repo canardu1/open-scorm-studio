@@ -1,0 +1,11 @@
+# Note operative
+
+- Test: `npm test` (crea `build/player/` con esbuild, poi `node --test`). Il test end-to-end usa jsdom e il comando `unzip`.
+- Corso di esempio: `examples/sicurezza-base.rqcourse`; `npm run export:example` scrive i pacchetti in `out/`.
+- Il codice è in moduli ES. `src/core/format.js`, `src/blocks/**/definition.js`, `src/shared/` e `src/player/` non devono usare Node: girano anche nel browser.
+- Il player viene unito in un solo script ES2017 (`scripts/build-player.js`): niente `import()` dinamici né API più recenti senza verificare il bundle.
+- Ogni file del player copiato nel pacchetto deve conservare la nota della Output Exception (lo controlla `test/export.test.js`).
+- Cambiare lo schema dei file di progetto significa: incrementare `SCHEMA_VERSION`, aggiungere una migrazione in `src/core/migrations.js` e un test con un file della versione precedente.
+- Nuovi tipi di blocco: vedi `docs/blocchi.md`. Gli id dei blocchi devono restare stabili: lo stato salvato e le interactions li usano.
+- Fase 2 (Electron): su questa macchina `ELECTRON_RUN_AS_NODE=1` è già impostato; avviare con `env -u ELECTRON_RUN_AS_NODE electron .`, altrimenti Electron parte in modalità Node e `app` è undefined.
+- Decisioni non ovvie: `docs/decisioni.md`. Aggiornare `docs/roadmap.md` quando una voce è fatta.

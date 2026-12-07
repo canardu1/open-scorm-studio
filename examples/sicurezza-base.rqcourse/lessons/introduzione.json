@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "introduzione",
+  "title": {
+    "it": "Introduzione e normativa",
+    "en": "Introduction and regulations"
+  },
+  "minTimeSeconds": 0,
+  "unlock": "free",
+  "blocks": [
+    {
+      "id": "b-intro-testo",
+      "type": "text",
+      "label": "Apertura",
+      "cssClass": "",
+      "html": {
+        "it": "<h2>Perché questo corso</h2><p>La formazione generale spiega i concetti di <strong>rischio</strong>, <strong>danno</strong> e <strong>prevenzione</strong>.</p>",
+        "en": "<h2>Why this course</h2><p>General training explains the concepts of <strong>risk</strong>, <strong>harm</strong> and <strong>prevention</strong>.</p>"
+      },
+      "layout": "standard"
+    },
+    {
+      "id": "b-intro-img",
+      "type": "image",
+      "label": "Cartello",
+      "cssClass": "",
+      "src": {
+        "it": "media/cartello.svg"
+      },
+      "alt": {
+        "it": "Cartello di avvertimento giallo",
+        "en": "Yellow warning sign"
+      },
+      "caption": {
+        "it": "I cartelli gialli segnalano un pericolo.",
+        "en": "Yellow signs mark a hazard."
+      },
+      "width": "small"
+    }
+  ]
+}
