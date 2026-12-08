@@ -175,7 +175,9 @@ export function buildThemeCss(inputTheme, extraCss = '', { fontBase = 'fonts/' }
     '--oss-heading-font': heading.stack || FONT_STACKS[theme.font].stack,
     '--oss-heading-weight': String(heading.weight),
     '--oss-radius': Math.min(radius, 28) + 'px',
-    '--oss-radius-small': (radius >= 999 ? 999 : Math.max(6, radius - 4)) + 'px'
+    '--oss-radius-small': (radius >= 999 ? 999 : Math.max(6, radius - 4)) + 'px',
+    // Video, immagini e riquadri di testo: con «Pill» un raggio di 999px taglierebbe i bordi.
+    '--oss-radius-media': Math.min(Math.max(6, radius - 4), 20) + 'px'
   };
   const body = Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n') +
     `\n  color-scheme: ${luminance(background) < 0.3 ? 'dark' : 'light'};`;
