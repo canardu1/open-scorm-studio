@@ -99,12 +99,39 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
       state: () => runtime.blockState(block.id),
       update: (patch) => runtime.updateBlock(block.id, patch),
       markViewed: () => runtime.markViewed(block.id),
+      /** Audio e video: posizione e durata, per il pulsante «Lezione successiva». Non si salva. */
+      progress: ({ position, duration }) => { mediaProgress[block.id] = { position, duration }; },
       languageName,
       timer
     };
   }
 
   let announced = {};
+  let mediaProgress = {};
+
+  /**
+   * Se a una lezione mancano solo audio o video da finire: che cosa manca e quanto.
+   * { kind: 'video' | 'audio', remaining: secondi o null se la durata non è nota, fraction }
+   */
+  function missingMedia(lesson) {
+    const missing = lesson.blocks.filter((b) => !runtime.isBlockComplete(b));
+    if (!missing.length || !missing.every((b) => (b.type === 'video' || b.type === 'audio') && b.requireFull)) return null;
+    let remaining = 0;
+    let known = true;
+    let partial = 0;
+    for (const b of missing) {
+      const live = mediaProgress[b.id];
+      if (!live || !live.duration) { known = false; continue; }
+      remaining += Math.max(0, live.duration - live.position);
+      partial += Math.min(1, live.position / live.duration);
+    }
+    const done = lesson.blocks.length - missing.length;
+    return {
+      kind: missing.some((b) => b.type === 'video') ? 'video' : 'audio',
+      remaining: known ? remaining : null,
+      fraction: lesson.blocks.length ? (done + partial) / lesson.blocks.length : 1
+    };
+  }
 
   function renderLesson() {
     if (observer) observer.disconnect();
@@ -122,6 +149,7 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     els.announce = h('div', { class: 'oss-sr-only', role: 'status' });
     els.stage.appendChild(els.announce);
     announced = { lesson: lessonId };
+    mediaProgress = {};
     if (lesson.minTimeSeconds) {
       els.timeText = h('span', { class: 'oss-time-text' });
       els.timeFill = h('span', { class: 'oss-time-fill' });
@@ -188,12 +216,19 @@ export function mountPlayer({ root, runtime, renderers, win = window, noLms = fa
     if (els.next && next) {
       // Il pulsante spiega perché non si può ancora proseguire e si riempie man mano.
       const locked = runtime.isLocked(next.id);
-      const blocksFraction = progress.blocksTotal ? progress.blocksDone / progress.blocksTotal : 1;
+      const media = locked && !progress.blocksComplete ? missingMedia(course.lessons[index]) : null;
+      const blocksFraction = media ? media.fraction : progress.blocksTotal ? progress.blocksDone / progress.blocksTotal : 1;
       const counts = { done: progress.blocksDone, total: progress.blocksTotal, time: formatDuration(progress.remainingSeconds) };
       let label = ui('next');
       if (locked && !progress.timeOk && !progress.blocksComplete) label = ui('nextBoth', counts);
       else if (locked && !progress.timeOk) label = ui('nextIn', counts);
       else if (locked && !progress.blocksComplete) label = ui('nextBlocks', counts);
+      // Manca solo un video o un audio da finire: lo dice, con il tempo rimasto se si conosce.
+      if (media) {
+        const key = media.kind === 'video' ? 'nextVideo' : 'nextAudio';
+        const left = media.remaining === null ? 0 : Math.max(media.remaining, progress.timeOk ? 0 : progress.remainingSeconds);
+        label = media.remaining === null ? ui(key) : ui(key + 'Left', { time: formatDuration(left) });
+      }
       els.next.disabled = locked;
       els.next.classList.toggle('is-waiting', locked);
       if (els.nextLabel.textContent !== label) els.nextLabel.textContent = label;

@@ -12,6 +12,7 @@ export function trackMediaElement(media, ctx, { requireFull = false } = {}) {
     if (media.seeking) return;
     // Un salto in avanti produce timeupdate grandi: si conta solo l'avanzamento continuo.
     if (media.currentTime > furthest && media.currentTime - furthest < 2) furthest = media.currentTime;
+    ctx.progress?.({ position: furthest, duration: Number(media.duration) || 0 });
     if (furthest - saved >= 5) {
       saved = furthest;
       ctx.update({ position: Math.floor(furthest) });
@@ -28,6 +29,7 @@ export function trackMediaElement(media, ctx, { requireFull = false } = {}) {
     if (!requireFull || !duration || furthest >= duration - 2) ctx.update({ ended: true, position: Math.floor(duration || furthest) });
   });
   media.addEventListener('loadedmetadata', () => {
+    ctx.progress?.({ position: furthest, duration: Number(media.duration) || 0 });
     if (furthest > 1 && !ctx.state().ended && furthest < (media.duration || Infinity) - 1) {
       try { media.currentTime = furthest; } catch (_) { /* alcuni browser lo impediscono prima del play */ }
     }

@@ -22,7 +22,11 @@ function embed(container, block, ctx, parsed) {
       send({ event: 'listening', id: block.id, channel: 'widget' });
       send({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: block.id, channel: 'widget' });
     });
+    let furthest = 0;
     listenToFrame(iframe, (data) => {
+      const info = data.event === 'infoDelivery' ? data.info || {} : {};
+      if (info.currentTime > furthest) furthest = info.currentTime;
+      if (info.duration || info.currentTime) ctx.progress?.({ position: furthest, duration: Number(info.duration) || 0 });
       const state = data.event === 'onStateChange' ? data.info : data.event === 'infoDelivery' ? data.info?.playerState : undefined;
       if (state === 1) playing(true);
       else if (state === 2) playing(false);
@@ -31,7 +35,9 @@ function embed(container, block, ctx, parsed) {
   } else {
     // API di Vimeo via postMessage: al «ready» ci si iscrive agli eventi.
     listenToFrame(iframe, (data) => {
-      if (data.event === 'ready') for (const value of ['play', 'pause', 'ended']) send({ method: 'addEventListener', value });
+      // timeupdate (API attuale) e playProgress (vecchia) danno secondi e durata.
+      if (data.event === 'ready') for (const value of ['play', 'pause', 'ended', 'timeupdate', 'playProgress']) send({ method: 'addEventListener', value });
+      else if ((data.event === 'timeupdate' || data.event === 'playProgress') && data.data) ctx.progress?.({ position: Number(data.data.seconds) || 0, duration: Number(data.data.duration) || 0 });
       else if (data.event === 'play') playing(true);
       else if (data.event === 'pause') playing(false);
       else if (data.event === 'ended' || data.event === 'finish') ended();
