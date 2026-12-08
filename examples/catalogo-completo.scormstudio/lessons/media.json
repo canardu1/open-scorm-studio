@@ -1,12 +1,12 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "media",
   "title": {
     "it": "Video, audio e avvisi",
     "en": "Video, audio and notices"
   },
   "minTimeSeconds": 0,
-  "unlock": "free",
+  "advance": "after-complete",
   "blocks": [
     {
       "id": "b-media-testo",

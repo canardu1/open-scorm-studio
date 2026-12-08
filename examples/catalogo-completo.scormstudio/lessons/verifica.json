@@ -1,12 +1,12 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "verifica",
   "title": {
     "it": "Verifica finale",
     "en": "Final test"
   },
   "minTimeSeconds": 0,
-  "unlock": "after-previous",
+  "advance": "free",
   "blocks": [
     {
       "id": "b-verifica",

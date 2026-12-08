@@ -22,7 +22,7 @@ non segue i cambi di titolo.
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "id": "corso-sicurezza-base",
   "title": { "it": "Sicurezza sul lavoro", "en": "Workplace safety" },
   "description": { "it": "", "en": "" },
@@ -59,11 +59,11 @@ non segue i cambi di titolo.
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "id": "dpi",
   "title": { "it": "DPI e rischi specifici", "en": "PPE and specific risks" },
   "minTimeSeconds": 60,
-  "unlock": "after-previous",
+  "advance": "after-complete",
   "blocks": [
     { "id": "b-dpi-testo", "type": "text", "label": "", "cssClass": "", "html": { "it": "<h2>…</h2>" }, "layout": "standard" }
   ]
@@ -71,7 +71,7 @@ non segue i cambi di titolo.
 ```
 
 - `id` della lezione: minuscole, cifre e trattini; coincide con il nome del file.
-- `unlock`: `free` oppure `after-previous`.
+- `advance` (schema 4): per andare avanti. `free` (subito) oppure `after-complete`: le lezioni successive restano bloccate finché questa non è completata (tutti i blocchi e il tempo minimo). Fino allo schema 3 c'era `unlock` sulla lezione da aprire (`after-previous`); la conversione è in `linkLessons()` (`src/core/migrations.js`).
 - `minTimeSeconds`: tempo attivo minimo (0 = nessuno).
 
 Ogni blocco ha `id` (stabile: lo stato salvato e le interactions lo usano), `type`, `label`
@@ -86,7 +86,7 @@ lingua scelta viene mostrato nella lingua predefinita.
 
 ## Versioni dello schema
 
-Ogni file ha `schemaVersion` (attuale: 2; la 2 aggiunge `layout` al Quiz). Alla lettura i file vecchi vengono migrati in memoria
+Ogni file ha `schemaVersion` (attuale: 4; la 2 aggiunge `layout` al Quiz, la 3 i sottotitoli dei video, la 4 sostituisce `unlock` con `advance`). Alla lettura i file vecchi vengono migrati in memoria
 (`src/core/migrations.js`) e riscritti al primo salvataggio. Un file con una versione più recente
 di quella supportata viene rifiutato con un messaggio che invita ad aggiornare l'app.
 

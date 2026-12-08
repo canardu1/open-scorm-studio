@@ -161,3 +161,26 @@ test('migrazione 2 → 3: il video riceve i sottotitoli vuoti', async () => {
   assert.ok(videos.every((v) => JSON.stringify(v.captions) === '{}'));
   assert.deepEqual(validateProject(project, blockDefinitions), []);
 });
+
+test('migrazione 3 → 4: lo sblocco della lezione successiva diventa «per andare avanti» su questa', async () => {
+  const dir = path.join(await tempDir(), 'catalogo.scormstudio');
+  await fs.cp(path.join(path.dirname(EXAMPLE), 'catalogo-completo.scormstudio'), dir, { recursive: true });
+  const coursePath = path.join(dir, 'course.json');
+  const course = JSON.parse(await fs.readFile(coursePath, 'utf8'));
+  await fs.writeFile(coursePath, JSON.stringify({ ...course, schemaVersion: 3 }, null, 2));
+  // Schema 3: «unlock» sulla lezione che si apre. Anche sulla prima, dove non aveva effetto.
+  const unlocks = { media: 'after-previous', interattivi: 'free', verifica: 'after-previous' };
+  for (const [id, unlock] of Object.entries(unlocks)) {
+    const file = path.join(dir, 'lessons', id + '.json');
+    const { advance, blocks, ...lesson } = JSON.parse(await fs.readFile(file, 'utf8'));
+    await fs.writeFile(file, JSON.stringify({ ...lesson, schemaVersion: 3, unlock, blocks }, null, 2));
+  }
+  const { store, project } = await loadProject(dir);
+  assert.deepEqual(project.lessons.map((l) => [l.id, l.advance]), [['media', 'free'], ['interattivi', 'after-complete'], ['verifica', 'free']]);
+  assert.ok(project.lessons.every((l) => !('unlock' in l)));
+  assert.deepEqual(validateProject(project, blockDefinitions), []);
+  await store.save(project);
+  const saved = JSON.parse(await fs.readFile(path.join(dir, 'lessons', 'interattivi.json'), 'utf8'));
+  assert.equal(saved.schemaVersion, SCHEMA_VERSION);
+  assert.deepEqual(Object.keys(saved).slice(0, 6), ['schemaVersion', 'id', 'title', 'minTimeSeconds', 'advance', 'blocks'], '«advance» prende il posto di «unlock»');
+});

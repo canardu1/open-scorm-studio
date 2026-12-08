@@ -14,8 +14,9 @@ import { createBlock, validateBlock } from '../blocks/schema.js';
 import { missingLanguages, isLocalized } from '../shared/i18n.js';
 import { _ } from '../shared/ui-i18n.js';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 export const PROJECT_EXTENSION = '.scormstudio';
+export const ADVANCE_RULES = ['free', 'after-complete'];
 export const LESSON_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export const LANGUAGE_PATTERN = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 
@@ -83,8 +84,8 @@ export function newLesson({ title = 'Nuova lezione', language = 'it', existingId
     id: uniqueLessonId(title, existingIds),
     title: { [language]: title },
     minTimeSeconds: 0,
-    /** free | after-previous */
-    unlock: 'free',
+    /** Per andare avanti: free (subito) | after-complete (dopo aver completato questa lezione) */
+    advance: 'free',
     blocks: []
   };
 }
@@ -136,7 +137,7 @@ export function validateProject(project, registry) {
     lessonIds.add(lesson.id);
     if (missingLanguages(lesson.title, [defaultLanguage]).length) errors.push(_('{where}: manca il titolo.', { where: label }));
     if (!(lesson.minTimeSeconds >= 0)) errors.push(_('{where}: tempo minimo non valido.', { where: label }));
-    if (!['free', 'after-previous'].includes(lesson.unlock)) errors.push(_('{where}: regola di sblocco non valida.', { where: label }));
+    if (!ADVANCE_RULES.includes(lesson.advance)) errors.push(_('{where}: regola per andare avanti non valida.', { where: label }));
     (lesson.blocks || []).forEach((block, blockIndex) => {
       const blabel = _('Lezione {n}, blocco {b}', { n: index + 1, b: blockIndex + 1 });
       const def = registry.get(block.type);

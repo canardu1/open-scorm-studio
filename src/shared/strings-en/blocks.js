@@ -226,7 +226,7 @@ export default {
   '{where}: id duplicato "{id}".': '{where}: duplicate id "{id}".',
   '{where}: manca il titolo.': '{where}: the title is missing.',
   '{where}: tempo minimo non valido.': '{where}: invalid minimum time.',
-  '{where}: regola di sblocco non valida.': '{where}: invalid unlock rule.',
+  '{where}: regola per andare avanti non valida.': '{where}: invalid rule for moving on.',
   'Lezione {n}, blocco {b}': 'Lesson {n}, block {b}',
   '{where}: tipo sconosciuto "{type}".': '{where}: unknown type "{type}".',
   '{where}: id mancante.': '{where}: missing id.',

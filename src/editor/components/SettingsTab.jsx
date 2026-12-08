@@ -26,6 +26,7 @@ export function SettingsTab({ store, state }) {
   const hasFinalTest = state.project.lessons.some((l) => l.blocks.some((b) => b.type === 'final-test'));
   const needsFinalTest = !hasFinalTest && (scorm.completion !== 'all-lessons' || scorm.scoreSource === 'final-test');
   const lessonCount = state.project.lessons.length;
+  const sequential = lessonCount > 1 && state.project.lessons.slice(0, -1).every((l) => l.advance === 'after-complete');
   return (
     <div class="page">
       <section class="card panel page-section">
@@ -128,15 +129,19 @@ export function SettingsTab({ store, state }) {
           </p>
         )}
         <h3 class="subhead">{_('Lezioni')}</h3>
-        <p class="field-hint">{_('Tempo minimo e sblocco si impostano in ogni lezione, sotto il titolo.')}</p>
+        <label class="check-label">
+          <input type="checkbox" class="check" checked={sequential} onChange={(e) => store.apply((p) => cmd.setAllAdvance(p, e.currentTarget.checked ? 'after-complete' : 'free'))} />
+          {' '}{_('Lezioni in sequenza')}
+        </label>
+        <p class="field-hint">{_('Ogni lezione va completata (tutti i blocchi e il tempo minimo) prima di passare alla successiva. Puoi anche sceglierlo lezione per lezione, sotto il titolo.')}</p>
         <table class="lesson-rules">
-          <thead><tr><th>{_('Lezione')}</th><th>{_('Tempo minimo')}</th><th>{_('Sblocco')}</th></tr></thead>
+          <thead><tr><th>{_('Lezione')}</th><th>{_('Tempo minimo')}</th><th>{_('Per andare avanti')}</th></tr></thead>
           <tbody>
             {state.project.lessons.map((l, i) => (
               <tr>
                 <td>{String(i + 1).padStart(2, '0')} · {l.title[lang] || l.title[course.defaultLanguage] || l.id}</td>
                 <td>{l.minTimeSeconds ? _('{n} min', { n: Math.round(l.minTimeSeconds / 60 * 10) / 10 }) : '—'}</td>
-                <td>{l.unlock === 'after-previous' && i > 0 ? _('Dopo la precedente') : _('Libera')}</td>
+                <td>{i === lessonCount - 1 ? '—' : l.advance === 'after-complete' ? _('Dopo il completamento') : _('Subito')}</td>
               </tr>
             ))}
           </tbody>

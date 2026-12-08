@@ -10,7 +10,7 @@ import fs from 'node:fs/promises';
 import { _ } from '../shared/ui-i18n.js';
 import path from 'node:path';
 import { SCHEMA_VERSION, lessonFile, newCourse, newLesson } from './format.js';
-import { migrateCourse, migrateLesson } from './migrations.js';
+import { migrateCourse, migrateLesson, linkLessons } from './migrations.js';
 
 export function serialize(data) {
   return JSON.stringify(data, null, 2) + '\n';
@@ -73,7 +73,7 @@ export class ProjectStore {
       this.snapshot.set(rel, raw);
     }
     const { lessons: _order, ...rest } = course;
-    return { course: rest, lessons };
+    return { course: rest, lessons: linkLessons(lessons) };
   }
 
   /**

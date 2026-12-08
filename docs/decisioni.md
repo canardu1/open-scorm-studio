@@ -168,3 +168,18 @@ Electron per le due architetture).
 account Apple Developer. Ha la firma ad-hoc (necessaria su Apple Silicon) e senza runtime protetto, che
 servirebbe solo alla notarizzazione; al primo avvio l'utente conferma da *Privacy e sicurezza*. Il
 workflow non usa più secret di firma.
+
+## Dopo la 1.0
+
+**Per andare avanti (schema 4).** Fino alla 1.0.2 la regola stava sulla lezione da aprire
+(`unlock: after-previous`, «si apre dopo la precedente»). Provandola, l'autore l'ha messa sulla lezione
+da completare, che è il modo naturale di pensarla («questa va vista tutta prima di andare avanti»).
+Ora la regola è `advance` sulla lezione stessa: con `after-complete` tutte le lezioni successive restano
+bloccate finché questa non è completata, così non si salta passando dal menu. «Lezioni in sequenza»
+nelle Impostazioni la mette su tutte. La migrazione ha bisogno della lezione precedente, quindi non si
+fa file per file ma dopo la lettura di tutte le lezioni (`linkLessons()`).
+
+**Anteprima con le regole vere.** L'anteprima dell'editor apriva tutte le lezioni, quindi il blocco
+non si vedeva mai e l'autore pensava che non funzionasse. Ora mostra il pulsante in attesa e le lezioni
+bloccate come nel corso esportato; l'editor apre comunque la lezione selezionata
+(`setCurrentLesson(id, { force: true })`).

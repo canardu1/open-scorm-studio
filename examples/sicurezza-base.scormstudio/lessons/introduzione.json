@@ -1,12 +1,12 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "introduzione",
   "title": {
     "it": "Introduzione e normativa",
     "en": "Introduction and regulations"
   },
   "minTimeSeconds": 0,
-  "unlock": "free",
+  "advance": "after-complete",
   "blocks": [
     {
       "id": "b-intro-testo",

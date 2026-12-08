@@ -4,7 +4,7 @@
  *
  * course è il contenuto di course-data.js:
  *   { id, title, languages, defaultLanguage, languageSelection, scorm: {...},
- *     lessons: [{ id, title, minTimeSeconds, unlock, blocks: [...] }] }
+ *     lessons: [{ id, title, minTimeSeconds, advance, blocks: [...] }] }
  */
 
 import { matchLanguage } from '../shared/i18n.js';
@@ -162,13 +162,13 @@ export class CourseRuntime {
   isLocked(lessonId) {
     const index = this.course.lessons.findIndex((l) => l.id === lessonId);
     if (index <= 0) return false;
-    const lesson = this.course.lessons[index];
-    if (lesson.unlock !== 'after-previous') return false;
-    return !this.lessonState(this.course.lessons[index - 1].id).done;
+    // Bloccata se una lezione precedente chiede di essere completata prima di andare avanti.
+    return this.course.lessons.slice(0, index).some((l) => l.advance === 'after-complete' && !this.lessonState(l.id).done);
   }
 
-  setCurrentLesson(lessonId) {
-    if (!this.lesson(lessonId) || this.isLocked(lessonId)) return false;
+  /** `force`: l'anteprima dell'editor mostra la lezione selezionata anche se per l'utente sarebbe bloccata. */
+  setCurrentLesson(lessonId, { force = false } = {}) {
+    if (!this.lesson(lessonId) || (!force && this.isLocked(lessonId))) return false;
     if (this.state.current === lessonId) return true;
     this.state.current = lessonId;
     this.commit('lesson-change');

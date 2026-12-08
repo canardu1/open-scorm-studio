@@ -43,7 +43,8 @@ function scriptSafeJson(data) {
 
 /**
  * Dati del corso per il player: niente campi dell'editor (es. etichette interne).
- * Con `preview` (anteprima dell'editor) tutte le lezioni sono aperte e la lingua è quella in modifica.
+ * Con `preview` (anteprima dell'editor) la lingua è quella in modifica. Le regole per andare avanti
+ * restano quelle vere: l'editor apre comunque la lezione selezionata (main.js, listenToEditor).
  */
 export function courseData(project, scormVersion, { preview = false, previewLanguage } = {}) {
   const { course, lessons } = project;
@@ -61,15 +62,13 @@ export function courseData(project, scormVersion, { preview = false, previewLang
       id: lesson.id,
       title: lesson.title,
       minTimeSeconds: lesson.minTimeSeconds || 0,
-      unlock: lesson.unlock || 'free',
+      advance: lesson.advance || 'free',
       blocks: lesson.blocks.map(({ label, ...block }) => block)
     }))
   };
   if (preview) {
     data.preview = true;
-    data.previewLanguage = previewLanguage || course.defaultLanguage;
-    for (const lesson of data.lessons) lesson.unlock = 'free';
-  }
+    data.previewLanguage = previewLanguage || course.defaultLanguage;  }
   return data;
 }
 

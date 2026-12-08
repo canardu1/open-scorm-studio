@@ -182,6 +182,8 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
     }, 60);
   };
   const minutes = Math.round((lesson.minTimeSeconds || 0) / 60 * 10) / 10;
+  const isLast = index === project.lessons.length - 1;
+  const timeNotBinding = !isLast && lesson.minTimeSeconds > 0 && lesson.advance !== 'after-complete';
 
   return (
     <section class="lesson-view">
@@ -212,10 +214,15 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
           <span>{_('min')}</span>
         </label>
         <label class="meta-field">
-          <span>{_('Sblocco')}</span>
-          <select value={lesson.unlock} onChange={(e) => store.apply((p) => cmd.setLessonField(p, lesson.id, 'unlock', e.currentTarget.value))}>
-            <option value="free">{_('Libero')}</option>
-            <option value="after-previous">{_('Dopo la lezione precedente')}</option>
+          <span>{_('Per andare avanti')}</span>
+          <select
+            value={isLast ? 'free' : lesson.advance || 'free'}
+            disabled={isLast}
+            title={isLast ? _('È l\'ultima lezione: non c\'è una lezione successiva.') : undefined}
+            onChange={(e) => store.apply((p) => cmd.setLessonField(p, lesson.id, 'advance', e.currentTarget.value))}
+          >
+            <option value="free">{_('Subito')}</option>
+            <option value="after-complete">{_('Dopo aver completato questa lezione')}</option>
           </select>
         </label>
         <button
@@ -230,6 +237,12 @@ export function LessonView({ store, state, windowKey, ui, setUi }) {
           {_('Elimina lezione')}
         </button>
       </div>
+      {timeNotBinding && (
+        <p class="field-hint is-warning">
+          {_('Con «Subito» il tempo minimo conta solo per il completamento: si può passare alla lezione successiva prima.')}{' '}
+          <button type="button" class="btn-link" onClick={() => store.apply((p) => cmd.setLessonField(p, lesson.id, 'advance', 'after-complete'))}>{_('Blocca fino al completamento')}</button>
+        </p>
+      )}
       <p class="lesson-hint">{_('Trascina i blocchi per riordinarli. Clicca su un testo per modificarlo direttamente.')}</p>
 
       <div class="blocks">

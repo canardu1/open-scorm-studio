@@ -14,7 +14,9 @@ export const migrations = {
   course: {
     // 1 → 2: nessun cambiamento in course.json (la versione segue quella delle lezioni)
     1: (course) => course,
-    2: (course) => course
+    2: (course) => course,
+    // 3 → 4: nessun cambiamento in course.json
+    3: (course) => course
   },
   lesson: {
     // 1 → 2: il Quiz ha la proprietà «layout» (fase 3)
@@ -26,7 +28,10 @@ export const migrations = {
     2: (lesson) => ({
       ...lesson,
       blocks: (lesson.blocks || []).map((block) => (block.type === 'video' && !block.captions ? { ...block, captions: {} } : block))
-    })
+    }),
+    // 3 → 4: «unlock» (sulla lezione da aprire) diventa «advance» (sulla lezione da completare).
+    // Serve la lezione precedente: la conversione la fa linkLessons() dopo aver letto tutte le lezioni.
+    3: (lesson) => lesson
   }
 };
 
@@ -45,6 +50,21 @@ function migrate(kind, data, label) {
     current = { ...step(current), schemaVersion: v + 1 };
   }
   return current;
+}
+
+/**
+ * Dopo la lettura di tutte le lezioni, nell'ordine del corso: una lezione «unlock: after-previous»
+ * (schema 3) diventa «advance: after-complete» sulla lezione precedente. Sulla prima lezione non
+ * aveva effetto e si perde. Le lezioni senza «unlock» non cambiano.
+ */
+export function linkLessons(lessons) {
+  const locksPrevious = (i) => lessons[i + 1]?.unlock === 'after-previous';
+  return lessons.map((lesson, i) => {
+    if (!('unlock' in lesson)) return 'advance' in lesson ? lesson : { ...lesson, advance: 'free' };
+    // «advance» prende il posto di «unlock», così i file cambiano il meno possibile.
+    const advance = locksPrevious(i) ? 'after-complete' : 'free';
+    return Object.fromEntries(Object.entries(lesson).map(([key, value]) => (key === 'unlock' ? ['advance', advance] : [key, value])));
+  });
 }
 
 export function migrateCourse(data, label = 'course.json') {

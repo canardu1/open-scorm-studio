@@ -156,7 +156,7 @@ test('SCORM 1.2: lo stato resta sotto i 4.096 caratteri anche con un corso grand
   const big = JSON.parse(JSON.stringify(project));
   const template = big.lessons[0].blocks[0];
   for (let l = 0; l < 30; l += 1) {
-    const lesson = { ...big.lessons[0], id: 'lezione-' + l, unlock: 'free', blocks: [] };
+    const lesson = { ...big.lessons[0], id: 'lezione-' + l, advance: 'free', blocks: [] };
     for (let b = 0; b < 25; b += 1) lesson.blocks.push({ ...template, id: `b-${l}-${b}-${Math.random().toString(36).slice(2, 9)}` });
     big.lessons.push(lesson);
   }
@@ -179,4 +179,24 @@ test('senza LMS il player funziona comunque', () => {
   assert.ok(runtime.lessonProgress('introduzione').complete);
   assert.equal(runtime.commit(), false);
   runtime.finish();
+});
+
+test('«dopo aver completato questa lezione» blocca tutte le lezioni successive, non solo la prossima', () => {
+  const three = JSON.parse(JSON.stringify(project));
+  three.lessons.push({ ...three.lessons[1], id: 'terza', advance: 'free', blocks: [] });
+  three.lessons[1].advance = 'free';
+  const course = courseData(three, '2004');
+  const lms = createFakeLms('2004');
+  const runtime = new CourseRuntime({ course, registry: blockDefinitions, scorm: createScormClient({ version: '2004', api: lms.api }) }).start();
+  assert.ok(runtime.isLocked('dpi'));
+  assert.ok(runtime.isLocked('terza'), 'non si salta la lezione da completare passando dal menu');
+  runtime.markViewed('b-intro-testo');
+  runtime.markViewed('b-intro-img');
+  assert.equal(runtime.isLocked('dpi'), false);
+  assert.equal(runtime.isLocked('terza'), false, 'la lezione 2 è «subito»');
+  const preview = courseData(three, '2004', { preview: true });
+  assert.equal(preview.lessons[0].advance, 'after-complete', 'l\'anteprima mostra le regole vere');
+  const fresh = new CourseRuntime({ course: preview, registry: blockDefinitions, scorm: createScormClient({ version: '2004', api: createFakeLms('2004').api }) }).start();
+  assert.equal(fresh.setCurrentLesson('terza'), false);
+  assert.equal(fresh.setCurrentLesson('terza', { force: true }), true, 'l\'editor apre la lezione selezionata');
 });

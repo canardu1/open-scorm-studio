@@ -44,7 +44,7 @@ function boot() {
 /** Anteprima nell'editor: l'editor chiede di mostrare la lezione e il blocco selezionati. */
 function listenToEditor(runtime, player) {
   const focus = (lessonId, blockId) => {
-    if (lessonId && runtime.state.current !== lessonId && runtime.setCurrentLesson(lessonId)) player.rerender();
+    if (lessonId && runtime.state.current !== lessonId && runtime.setCurrentLesson(lessonId, { force: true })) player.rerender();
     const el = blockId && document.querySelector(`[data-block-id="${blockId}"]`);
     document.querySelectorAll('.oss-block.is-focused').forEach((b) => b.classList.remove('is-focused'));
     if (el) {

@@ -1,12 +1,12 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "dpi",
   "title": {
     "it": "DPI e rischi specifici",
     "en": "PPE and specific risks"
   },
   "minTimeSeconds": 60,
-  "unlock": "after-previous",
+  "advance": "free",
   "blocks": [
     {
       "id": "b-dpi-testo",

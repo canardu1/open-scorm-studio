@@ -73,8 +73,16 @@ export function addLesson(project, { title = _('Nuova lezione'), language, index
   const lang = language || project.course.defaultLanguage;
   const lesson = newLesson({ title, language: lang, existingIds: project.lessons.map((l) => l.id) });
   const lessons = project.lessons.slice();
-  lessons.splice(index ?? lessons.length, 0, lesson);
+  const at = index ?? lessons.length;
+  // Una lezione nuova segue la regola di quella prima: in un corso in sequenza resta in sequenza.
+  if (at > 0 && lessons[at - 1]) lesson.advance = lessons[at - 1].advance || 'free';
+  lessons.splice(at, 0, lesson);
   return { project: { ...project, lessons }, lessonId: lesson.id };
+}
+
+/** «Lezioni in sequenza»: la stessa regola per andare avanti su tutte le lezioni. */
+export function setAllAdvance(project, advance) {
+  return { ...project, lessons: project.lessons.map((l) => (l.advance === advance ? l : { ...l, advance })) };
 }
 
 export function removeLesson(project, lessonId) {
