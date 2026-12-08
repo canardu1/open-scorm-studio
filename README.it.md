@@ -30,7 +30,8 @@ avvio va confermata in *Impostazioni di Sistema → Privacy e sicurezza → Apri
 - Export SCORM 1.2, SCORM 2004 (4a edizione) e HTML (progressi salvati nel browser, funziona offline)
 - Test SCORM integrato nell'app, con le chiamate all'LMS in tempo reale
 - Controllo di cosa va all'LMS: completamento, punteggio pesato, soglia, failed oppure incomplete, `cmi.interactions`
-- Tempo attivo e tempo minimo per lezione
+- Tempo attivo e tempo minimo per lezione; lezioni in sequenza (si va avanti solo dopo aver completato
+  quella corrente), con il pulsante «Lezione successiva» che mostra cosa manca: tempo, attività, video da finire
 - Stato compresso che resta nei 4.096 caratteri di SCORM 1.2
 - LMS finto per i test, che registra e controlla ogni chiamata
 

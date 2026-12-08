@@ -66,7 +66,24 @@ the CSS. “Embedded” fonts are copied into the package, so the course downloa
 
 In **Settings** you choose when the course counts as completed (all lessons, final test passed or both),
 where the score comes from, the pass threshold, what to report when the learner fails, how often to save,
-after how many idle minutes time stops counting, and how lessons unlock.
+and after how many idle minutes time stops counting.
+
+## Lessons in sequence
+
+Below the title of each lesson:
+
+- **Minimum time**: how many minutes of activity the lesson needs to be completed (0.5 = 30 seconds).
+- **To move on**: *Right away*, or *After completing this lesson*. With the second, the following lessons
+  stay locked until the learner has seen every block and spent the minimum time.
+
+**Settings → Lessons in sequence** applies the second choice to every lesson.
+
+For a video or audio that must be followed in full, tick **Complete only when watched to the end** in the
+block: learners can't skip ahead and the lesson completes only when the video ends. No minimum time needed.
+
+In the course, the **Next lesson** button fills up and says what is missing (“Next lesson in 25s”,
+“Complete the activities (1/3)”, “Watch the video to the end (2:15 left)”). The editor preview shows the
+same rules.
 
 ## Testing and exporting
 

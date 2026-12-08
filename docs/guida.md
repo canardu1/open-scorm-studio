@@ -66,7 +66,24 @@ nulla da internet.
 
 In **Impostazioni** scegli quando il corso è completato (tutte le lezioni, verifica superata o entrambe),
 da dove viene il punteggio, la soglia di superamento, cosa inviare se l'utente non supera, ogni quanto
-salvare, dopo quanti minuti di inattività il tempo smette di contare e come si sbloccano le lezioni.
+salvare e dopo quanti minuti di inattività il tempo smette di contare.
+
+## Lezioni in sequenza
+
+Sotto il titolo di ogni lezione:
+
+- **Tempo minimo**: quanti minuti di attività servono per completare la lezione (0,5 = 30 secondi).
+- **Per andare avanti**: *Subito*, oppure *Dopo aver completato questa lezione*. Con la seconda le lezioni
+  successive restano bloccate finché l'utente non ha visto tutti i blocchi e passato il tempo minimo.
+
+**Impostazioni → Lezioni in sequenza** applica la seconda scelta a tutte le lezioni.
+
+Per un video o un audio da seguire per intero, spunta **Completato solo se visto fino alla fine** nel blocco:
+non si può saltare in avanti e la lezione si completa solo a fine video. Non serve un tempo minimo.
+
+Nel corso il pulsante **Lezione successiva** si riempie man mano e dice cosa manca («Lezione successiva
+tra 25s», «Completa le attività (1/3)», «Guarda il video fino alla fine (2:15 rimasti)»). L'anteprima
+dell'editor mostra le stesse regole.
 
 ## Provare ed esportare
 

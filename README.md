@@ -38,7 +38,8 @@ Ideas and votes: [roadmap issues](https://github.com/canardu1/open-scorm-studio/
 - Built-in SCORM test with a fake LMS that shows every call in real time
 - Full control over what goes to the LMS: completion, weighted score, pass threshold, failed or
   incomplete, `cmi.interactions`
-- Active time tracking and minimum time per lesson
+- Active time tracking and minimum time per lesson; lessons in sequence (move on only after completing
+  the current one), with a “Next lesson” button that shows what is missing: time left, activities, video to finish
 - Compressed state that fits the 4,096 characters of SCORM 1.2
 - Projects are folders of JSON files: readable and easy to version with git
 
