@@ -1,7 +1,7 @@
 {
   "name": "open-scorm-studio",
   "productName": "Open SCORM Studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Open source desktop editor for block-based SCORM courses",
   "type": "module",
