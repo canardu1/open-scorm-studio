@@ -104,6 +104,13 @@ Editor UI strings are written in Italian in the code and translated with `_()`
 Developer documentation is in Italian: [roadmap](docs/roadmap.md) · [format](docs/formato-progetto.md) ·
 [blocks](docs/blocchi.md) · [decisions](docs/decisioni.md) · [releasing](docs/rilascio.md).
 
+## Author
+
+Open SCORM Studio is made by **Carlo Anardu** of [Atlas Tech](https://www.atlastech.it/),
+who builds Moodle platforms, plugins and e-learning projects in Italy.
+Need help with a SCORM course, a Moodle site or a custom plugin?
+[Get in touch](https://www.atlastech.it/sviluppo-plugin-moodle.html).
+
 ## License
 
 The editor is licensed under the [GPLv3](LICENSE). The player and the generated files carry an

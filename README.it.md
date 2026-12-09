@@ -94,6 +94,13 @@ npm run dist:mac         # crea l'app per macOS in dist/ (vedi docs/rilascio.md)
 Documenti: [sviluppo-v1.md](docs/sviluppo-v1.md) · [roadmap.md](docs/roadmap.md) ·
 [formato-progetto.md](docs/formato-progetto.md) · [blocchi.md](docs/blocchi.md) · [decisioni.md](docs/decisioni.md)
 
+## Autore
+
+Open SCORM Studio è realizzato da **Carlo Anardu** di [Atlas Tech](https://www.atlastech.it/),
+che sviluppa piattaforme, plugin Moodle e progetti di e-learning.
+Ti serve aiuto con un corso SCORM, una piattaforma Moodle o un plugin su misura?
+[Contattami](https://www.atlastech.it/sviluppo-plugin-moodle.html).
+
 ## Licenza
 
 L'editor è distribuito con licenza [GPLv3](LICENSE). Il player e i file generati hanno
