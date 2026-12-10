@@ -5,6 +5,10 @@
 Editor desktop open source (GPLv3) per creare corsi SCORM a blocchi, nativo per Mac.
 Un'alternativa gratuita ad Articulate Rise: niente abbonamento, niente account, niente cloud obbligatorio.
 
+[![Open SCORM Studio in 30 secondi](docs/media/open-scorm-studio-promo.gif)](docs/media/open-scorm-studio-promo.mp4)
+
+**[▶ Guarda il video di 30 secondi, con l'audio](docs/media/open-scorm-studio-promo.mp4)** (in inglese)
+
 > Stato: **1.0 pronta**; manca la checklist manuale sugli LMS
 > ([roadmap](docs/roadmap.md)). Guida per chi crea i corsi: [docs/guida.md](docs/guida.md).
 

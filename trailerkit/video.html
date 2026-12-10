@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open SCORM Studio launch video</title>
+<!--
+  Made with trailerkit. Plan: storyboard.json in this folder.
+  Preview: open this file in a browser (?debug=1 adds a scrub bar, H toggles it).
+  Render:  npx @txyyxb/trailerkit render trailerkit/video.html --out trailerkit/out/video.mp4
+  The editor UI below is rebuilt from src/editor/styles/editor.css and the components in
+  src/editor/components/, with the English UI strings and the sample course in examples/.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=block">
+<link rel="stylesheet" href="runtime/trailerkit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="runtime/trailerkit.js"></script>
+<style>
+/* 1. Theme: the editor's own tokens (src/editor/styles/editor.css) */
+.tk-stage{
+  --bg:#0d0f14; --panel:#161a22; --panel-2:#1c212b; --recessed:#12151c;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --text:#f3efe6; --muted:#8d93a0; --faint:#5c6270;
+  --yellow:#ffb320; --yellow-soft:rgba(255,179,32,.12); --teal:#59d4c8; --teal-soft:rgba(89,212,200,.12); --green:#4fc46b;
+  --display:"Archivo Black",Inter,sans-serif; --body:Inter,system-ui,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --tk-ink:#f3efe6; --tk-paper:#0d0f14; --tk-accent:#ffb320; --tk-mark:rgba(255,179,32,.4);
+  --tk-pocket:rgba(13,15,20,.94); --tk-glow-1:rgba(89,212,200,.07); --tk-glow-2:rgba(255,179,32,.06);
+  --tk-sans:var(--body); --tk-display:var(--display); --tk-mono:var(--mono);
+}
+.tk-caption{letter-spacing:-.01em}
+
+/* 2. Frame */
+#app{left:100px;top:56px;width:1720px;height:968px;background:var(--bg);color:var(--text);
+  box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#app .tk-chrome{background:#161a22;border-color:rgba(255,255,255,.07);color:#8d93a0}
+.ed{position:relative;height:920px;padding:0 22px;font:18px/1.5 var(--body);overflow:hidden}
+
+/* 3. Editor UI, rebuilt */
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.92;margin:0}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
+.kicker.accent{color:var(--teal)}
+.mono{font-family:var(--mono);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:13px;border:1px solid var(--line-strong);background:var(--panel-2);font-weight:600;white-space:nowrap;color:var(--text);font-size:17px}
+.btn-primary{background:var(--yellow);color:#17130a;border-color:transparent}
+.btn-light{background:var(--text);color:#121318;border-color:transparent;border-radius:999px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.panel{padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);font-size:15px;white-space:nowrap}
+.chip.is-warning{color:var(--yellow);border-color:rgba(255,179,32,.5)}
+.check{width:20px;height:20px;border-radius:5px;border:2px solid var(--faint);display:inline-block}
+
+.topbar{display:flex;align-items:center;gap:18px;margin:14px 0 18px;padding:12px 14px 12px 22px;background:rgba(22,26,34,.92);border:1px solid var(--line);border-radius:22px}
+.brand{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.brand-name{font-size:25px}
+.brand .kicker{font-size:11px}
+.tabs{display:flex;gap:6px}
+.tab{padding:9px 16px;border-radius:13px;border:1px solid var(--line-strong);font-weight:600;font-size:17px}
+.tab.is-active{background:var(--text);color:#121318;border-color:transparent}
+.topbar-end{margin-left:auto;display:flex;align-items:center;gap:10px}
+.save-status{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-right:6px;white-space:nowrap}
+.save-status .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;color:var(--muted)}
+.lang-select{padding:8px 34px 8px 12px;font-size:15px;border-radius:11px;border:1px solid var(--line-strong);background:var(--recessed);position:relative}
+.lang-select::after{content:"";position:absolute;right:14px;top:13px;width:6px;height:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+
+.screen{position:absolute;left:22px;right:22px;top:108px;bottom:0}
+.workspace{display:grid;grid-template-columns:280px minmax(0,1fr) 330px;gap:22px;align-items:start}
+.col{display:grid;gap:18px}
+.panel-big{font-size:40px;margin:8px 0 18px}
+.lesson-list{display:grid;gap:10px;margin-bottom:14px}
+.lesson-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:15px;border:1px solid var(--line-strong);background:var(--recessed)}
+.lesson-card.is-selected{border-color:var(--yellow);background:rgba(255,179,32,.06)}
+.lesson-num{font-family:var(--display);font-size:26px;color:var(--faint);min-width:36px}
+.lesson-card.is-selected .lesson-num{color:var(--yellow)}
+.lesson-info{display:grid;gap:2px}
+.lesson-name{font-weight:600;line-height:1.25}
+.lesson-count{font-size:14px;color:var(--muted)}
+.btn-block{width:100%;padding:12px}
+.course-card .kicker{color:var(--muted)}
+.course-title{font-weight:700;font-size:19px;line-height:1.3;margin:10px 0 14px}
+
+.lesson-title{font-size:70px;margin:10px 0 0}
+.lesson-hint{color:var(--muted);margin:12px 0 18px;font-size:17px}
+.block-card{position:relative;padding:22px 26px 24px;overflow:hidden}
+.block-card.is-selected{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 0 6px rgba(89,212,200,.08)}
+.watermark{position:absolute;right:22px;top:-6px;font-family:var(--display);font-size:120px;line-height:1;color:rgba(255,255,255,.035)}
+.block-head{position:relative;display:flex;align-items:center;gap:12px;min-height:32px;margin-bottom:14px}
+.drag{width:12px;height:20px;background:radial-gradient(circle,var(--faint) 1.6px,transparent 2px) 0 0/6px 6.6px}
+.block-actions{margin-left:auto;display:flex;gap:14px;color:var(--muted);font-size:18px}
+.rt-toolbar{display:inline-flex;gap:2px;padding:4px;border-radius:13px;border:1px solid var(--line-strong);background:var(--recessed);margin-bottom:12px}
+.rt-btn{min-width:42px;height:38px;padding:0 10px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:16px}
+.rt-btn.i{font-style:italic;font-family:Georgia,serif}
+.rt h2{font-size:28px;margin:0 0 6px;font-weight:700}
+.rt p{margin:0 0 6px;color:#e6e2d8}
+.pline{min-height:1.5em;display:flex;align-items:center}
+.caret{display:inline-block;width:2px;height:1.2em;background:var(--teal);margin-left:1px;opacity:0}
+
+.gap-line{position:relative;height:44px;display:grid;place-items:center}
+.gap-line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line-strong)}
+#gapline{position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--yellow);opacity:0}
+.gap-btn{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--panel-2);font-size:22px;line-height:1}
+.slot{position:relative}
+.picker{border:1px solid rgba(255,179,32,.45);background:var(--panel);border-radius:20px;padding:22px;visibility:hidden}
+.picker-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.picker-title{font-size:32px}
+.picker-hint{color:var(--muted);font-size:16px}
+.picker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.picker-tile{display:grid;gap:2px;padding:12px 14px;border-radius:13px;border:1px solid var(--line-strong);background:var(--recessed)}
+.picker-name{font-weight:700}
+.picker-desc{font-size:14px;color:var(--muted)}
+#b2{position:absolute;left:0;right:0;top:0;visibility:hidden}
+.q{font-size:22px;font-weight:600;margin:0 0 4px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.answer{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:13px;border:1px solid var(--line-strong);background:var(--recessed)}
+.answer .tog{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--faint)}
+.answer.ok{border-color:var(--teal);background:var(--teal-soft)}
+.answer.ok .tog{border-color:var(--teal);background:var(--teal);display:grid;place-items:center;color:#0d1513;font-size:14px;font-weight:800}
+
+.segmented{display:inline-flex;padding:3px;border-radius:13px;background:var(--recessed);border:1px solid var(--line)}
+.segmented span{padding:6px 13px;border-radius:9px;color:var(--muted);font-weight:600;font-size:15px}
+.segmented span.on{background:var(--panel-2);color:var(--text);box-shadow:0 0 0 1px var(--line-strong)}
+.preview-stage{height:200px;border-radius:15px;background:var(--recessed);border:1px solid var(--line);margin-top:14px;padding:16px;display:grid;grid-template-columns:70px 1fr;gap:12px}
+.pv-nav{display:grid;gap:8px;align-content:start}
+.pv-nav i{height:20px;border-radius:6px;background:#262b36}
+.pv-nav i.on{background:#2d6e68;border:1px solid var(--teal)}
+.pv-main{border-radius:10px;background:#0b0d11;padding:14px;display:grid;gap:9px;align-content:start}
+.pv-main b{height:14px;border-radius:4px;background:#2a2f3a}
+.pv-main b.t{height:20px;width:70%;background:#3a3f4b}
+.pv-main b.s{width:55%}
+.props-title{font-size:30px;margin:8px 0 16px;line-height:.95}
+.field-label{font-size:15px;color:var(--muted);margin-bottom:6px}
+.input{padding:10px 12px;border-radius:11px;border:1px solid var(--line-strong);background:var(--recessed);margin-bottom:14px}
+
+/* translations */
+.page{max-width:1240px;margin:0 auto;display:grid;gap:18px}
+.page-section{padding:26px 30px}
+.panel-title{font-size:40px;margin:6px 0 18px}
+.bar{display:flex;align-items:center;gap:12px}
+.bar .spacer{flex:1}
+.check-label{display:inline-flex;gap:9px;align-items:center;font-size:16px}
+.tr-group{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:6px 0 6px;font-weight:600}
+.tr-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.tr-label{grid-column:1/-1;font-size:14px;color:var(--faint);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tr-src{color:var(--muted);padding-top:9px}
+.tr-tgt{min-height:46px;padding:9px 13px;border-radius:13px;border:1px solid var(--line-strong);background:var(--recessed);display:flex;align-items:center}
+.tr-row.is-missing .tr-tgt{border-color:rgba(255,179,32,.6)}
+
+/* export */
+.export-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.export-tile{display:grid;gap:12px;align-content:start;padding:20px;border-radius:15px;border:1px solid var(--line-strong);background:var(--recessed)}
+.export-tile h3{margin:0;font-size:21px}
+.export-tile p{margin:0;color:var(--muted);font-size:16px;min-height:72px}
+.export-tile .btn{justify-self:start}
+.notice{margin-top:16px;padding:14px 18px;border-radius:12px;border:1px solid rgba(79,196,107,.45);background:rgba(79,196,107,.08);display:flex;gap:14px;align-items:baseline;visibility:hidden}
+.notice .lnk{color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:15px;margin-left:auto}
+.lead{color:#d9d5cb;max-width:900px;margin:0 0 16px}
+
+/* SCORM test overlay */
+#lms{position:absolute;inset:0;z-index:30;display:grid;grid-template-rows:auto 1fr;gap:12px;padding:16px 22px 22px;background:rgba(8,9,12,.96);visibility:hidden}
+.ov-bar{display:flex;align-items:center;gap:12px}
+.ov-bar .spacer{flex:1}
+.lms-body{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:16px;min-height:0}
+.player{border-radius:20px;border:1px solid var(--line-strong);background:#101217;overflow:hidden;display:grid;grid-template-columns:250px 1fr}
+.pl-side{border-right:1px solid var(--line);padding:26px 20px;display:grid;gap:10px;align-content:start}
+.pl-side .k{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.pl-l{padding:11px 13px;border-radius:12px;font-size:16px;color:var(--muted);border:1px solid var(--line)}
+.pl-l.on{color:var(--text);border-color:var(--teal);background:var(--teal-soft)}
+.pl-main{padding:36px 44px}
+.pl-main h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:46px;line-height:.95;margin:6px 0 26px}
+.pl-q{font-size:21px;font-weight:600;margin:0 0 14px}
+.pl-a{padding:12px 16px;border-radius:12px;border:1px solid var(--line-strong);margin-bottom:10px;font-size:17px;display:flex;gap:12px;align-items:center}
+.pl-a.ok{border-color:var(--green);background:rgba(79,196,107,.12)}
+.pl-a .tog{width:20px;height:20px;border-radius:50%;border:2px solid var(--faint)}
+.pl-a.ok .tog{border-color:var(--green);background:var(--green)}
+.pl-fb{margin-top:6px;color:var(--green);font-weight:600;visibility:hidden}
+.lms-panel{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:0}
+.lms-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.lms-summary>div{display:grid;gap:2px}
+.lms-summary .kicker{font-size:12px}
+.lms-summary strong{font-size:18px}
+.lms-head{display:flex;justify-content:space-between;align-items:center}
+.lms-calls{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);font-size:15px;overflow:hidden;flex:1}
+.lms-calls li{display:none;gap:2px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.lms-calls .m{color:var(--teal);font-weight:600;font-family:var(--mono)}
+.lms-calls .a{font-family:var(--mono);color:var(--text)}
+.lms-calls .r{font-family:var(--mono);color:var(--muted)}
+.lms-calls li.mk .m{color:var(--yellow)}
+
+/* 4. Captions */
+#c1,#c2{left:50%;top:430px;transform:translateX(-50%)}
+.cap{left:96px;top:930px}
+
+/* 5. End card */
+#end{position:absolute;inset:0;z-index:51;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;color:#0d0f14}
+#endlogo{width:190px;height:190px;border-radius:42px;margin-bottom:34px;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#end .name{font:400 124px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+#end .tagline{margin-top:30px;font:600 56px var(--body);color:#17130a}
+#end .sm{margin-top:34px;font:500 30px var(--body);color:rgba(13,15,20,.7)}
+</style>
+</head>
+<body>
+<div class="tk-stage dark">
+  <div class="tk-world">
+    <div class="tk-window" id="app" data-title="Open SCORM Studio — workplace-safety.scormstudio">
+      <div class="ed">
+        <header class="topbar">
+          <div class="brand"><span class="display brand-name">Open SCORM Studio</span><span class="kicker accent">SCORM // Editor</span></div>
+          <nav class="tabs">
+            <span class="tab is-active" id="t-content">Content</span>
+            <span class="tab">Design</span>
+            <span class="tab" id="t-tr">Translations</span>
+            <span class="tab">Settings</span>
+            <span class="tab" id="t-export">Export</span>
+          </nav>
+          <div class="topbar-end">
+            <span class="save-status"><span class="dot"></span>Saved automatically</span>
+            <span class="icon-btn">↶</span><span class="icon-btn">↷</span>
+            <span class="lang-select">EN · English</span>
+            <span class="btn">Preview</span>
+            <span class="btn btn-primary">Export SCORM</span>
+          </div>
+        </header>
+
+        <!-- Content tab -->
+        <div class="screen" id="s-content">
+          <div class="workspace">
+            <aside class="col">
+              <section class="card panel">
+                <div class="kicker accent">Curriculum</div>
+                <h2 class="display panel-big">Lessons</h2>
+                <div class="lesson-list">
+                  <div class="lesson-card"><span class="lesson-num">01</span><span class="lesson-info"><span class="lesson-name">Introduction and regulations</span><span class="lesson-count">2 blocks</span></span></div>
+                  <div class="lesson-card is-selected"><span class="lesson-num">02</span><span class="lesson-info"><span class="lesson-name">PPE and specific risks</span><span class="lesson-count" id="l2count">1 block</span></span></div>
+                </div>
+                <span class="btn btn-light btn-block">+ New lesson</span>
+              </section>
+              <section class="card panel course-card">
+                <div class="kicker">Course</div>
+                <div class="course-title">Workplace safety — General training</div>
+                <div class="chips"><span class="chip">SCORM 2004</span><span class="chip">Pass threshold 70%</span><span class="chip">IT · EN</span></div>
+              </section>
+            </aside>
+
+            <main>
+              <div class="kicker">Lesson 02</div>
+              <h1 class="display lesson-title">PPE and specific risks</h1>
+              <p class="lesson-hint">Drag blocks to reorder them. Click any text to edit it in place.</p>
+
+              <div class="card block-card is-selected" id="b1">
+                <div class="watermark">01</div>
+                <div class="block-head"><span class="drag"></span><span class="kicker">Block // Text</span><span class="block-actions"><span>⧉</span><span>⌃</span><span>✕</span></span></div>
+                <div class="rt-toolbar"><span class="rt-btn">B</span><span class="rt-btn i">I</span><span class="rt-btn">H2</span><span class="rt-btn">☰</span><span class="rt-btn">🔗︎</span></div>
+                <div class="rt">
+                  <h2>What PPE is</h2>
+                  <p>Personal protective equipment is worn by workers to protect themselves from one or more risks.</p>
+                  <div class="pline" id="pline"><span id="slash"></span><span class="caret" id="caret"></span></div>
+                </div>
+              </div>
+
+              <div class="gap-line"><i id="gapline"></i><span class="gap-btn" id="gapbtn">+</span></div>
+
+              <div class="slot">
+                <div class="picker" id="picker">
+                  <div class="picker-head"><h2 class="display picker-title">Add block</h2><span class="picker-hint">or type / inside a text</span></div>
+                  <div class="picker-grid">
+                    <div class="picker-tile"><span class="picker-name">Text</span><span class="picker-desc">Headings and paragraphs</span></div>
+                    <div class="picker-tile"><span class="picker-name">Image</span><span class="picker-desc">With caption</span></div>
+                    <div class="picker-tile"><span class="picker-name">Video</span><span class="picker-desc">MP4, Vimeo or YouTube</span></div>
+                    <div class="picker-tile"><span class="picker-name">Audio</span><span class="picker-desc">With transcript</span></div>
+                    <div class="picker-tile"><span class="picker-name">Callout</span><span class="picker-desc">Note or warning</span></div>
+                    <div class="picker-tile"><span class="picker-name">Accordion</span><span class="picker-desc">Expandable sections</span></div>
+                    <div class="picker-tile"><span class="picker-name">Tabs</span><span class="picker-desc">Tabbed content</span></div>
+                    <div class="picker-tile"><span class="picker-name">Flashcards</span><span class="picker-desc">Front and back</span></div>
+                    <div class="picker-tile" id="tile-quiz"><span class="picker-name" id="tile-quiz-name">Quiz</span><span class="picker-desc">Single, multiple, T/F</span></div>
+                    <div class="picker-tile"><span class="picker-name">Final test</span><span class="picker-desc">With pass threshold</span></div>
+                    <div class="picker-tile"><span class="picker-name">Custom HTML</span><span class="picker-desc">Sandboxed code</span></div>
+                  </div>
+                </div>
+
+                <div class="card block-card" id="b2">
+                  <div class="watermark">02</div>
+                  <div class="block-head"><span class="drag"></span><span class="kicker">Block // Quiz · Single answer</span><span class="block-actions"><span>⧉</span><span>⌃</span><span>✕</span></span></div>
+                  <p class="q">Which requirement must PPE meet to be used?</p>
+                  <div class="answers">
+                    <div class="answer ok"><span class="tog">✓</span>CE marking</div>
+                    <div class="answer"><span class="tog"></span>High-visibility colour</div>
+                    <div class="answer"><span class="tog"></span>Bought less than a year ago</div>
+                    <div class="answer"><span class="tog"></span>Approved by the supervisor</div>
+                  </div>
+                </div>
+              </div>
+            </main>
+
+            <aside class="col">
+              <section class="card panel">
+                <div class="kicker">Preview // Player</div>
+                <div style="margin-top:12px"><span class="segmented"><span class="on">Desktop</span><span>Mobile</span></span></div>
+                <div class="preview-stage">
+                  <div class="pv-nav"><i></i><i class="on"></i><i></i></div>
+                  <div class="pv-main"><b class="t"></b><b></b><b class="s"></b><b id="pvq" style="height:34px;background:#1d3b39;border:1px solid #2f6e67;opacity:0"></b></div>
+                </div>
+              </section>
+              <section class="card panel">
+                <div class="kicker">Selected block</div>
+                <h3 class="display props-title" id="props">Text</h3>
+                <div class="field-label">Layout</div>
+                <div class="input">Standard</div>
+                <div class="field-label">Label</div>
+                <div class="input" id="propslabel">What PPE is</div>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Translations tab -->
+        <div class="screen" id="s-tr" style="display:none">
+          <div class="page">
+            <section class="card page-section">
+              <div class="kicker accent">Translations</div>
+              <h2 class="display panel-title">Italiano → English</h2>
+              <div class="bar">
+                <span class="chip is-warning" id="chip">2 texts to translate</span>
+                <label class="check-label"><span class="check"></span>Untranslated only</label>
+                <span class="spacer"></span>
+                <span class="btn">Export CSV…</span><span class="btn">Import CSV…</span>
+              </div>
+            </section>
+            <section class="card page-section" id="trtable">
+              <div class="tr-group">Lesson 02 · PPE and specific risks</div>
+              <div class="tr-row"><span class="tr-label">Lesson title</span><span class="tr-src">DPI e rischi specifici</span><span class="tr-tgt">PPE and specific risks</span></div>
+              <div class="tr-row"><span class="tr-label">Text · What PPE is</span><span class="tr-src">I dispositivi di protezione individuale sono attrezzature che il lavoratore indossa per proteggersi da uno o più rischi.</span><span class="tr-tgt">Personal protective equipment is worn by workers to protect themselves from one or more risks.</span></div>
+              <div class="tr-row is-missing" id="rq"><span class="tr-label">Quiz · Question</span><span class="tr-src">Quale requisito deve avere un DPI per poter essere utilizzato?</span><span class="tr-tgt" id="tq-box"><span id="tq"></span></span></div>
+              <div class="tr-row is-missing" id="ra"><span class="tr-label">Quiz · Answer 1</span><span class="tr-src">Marcatura CE</span><span class="tr-tgt" id="ta-box"><span id="ta"></span></span></div>
+              <div class="tr-row"><span class="tr-label">Quiz · Answer 2</span><span class="tr-src">Colore ad alta visibilità</span><span class="tr-tgt">High-visibility colour</span></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Export tab -->
+        <div class="screen" id="s-export" style="display:none">
+          <div class="page">
+            <section class="card page-section">
+              <div class="kicker accent">Export</div>
+              <h2 class="display panel-title">Course package</h2>
+              <div class="export-grid" id="exportgrid">
+                <div class="export-tile"><h3>SCORM 1.2</h3><p>The most widely supported version. Saved state must fit in 4,096 characters.</p><span class="btn btn-primary">Export SCORM 1.2</span></div>
+                <div class="export-tile"><h3>SCORM 2004</h3><p>4th edition. Saved state up to 64,000 characters, separate completion and success status.</p><span class="btn btn-primary" id="btn-2004">Export SCORM 2004</span></div>
+                <div class="export-tile"><h3>HTML</h3><p>A package without an LMS, to open in a browser, even offline. Progress is saved in the learner's browser.</p><span class="btn btn-primary">Export HTML</span></div>
+              </div>
+              <div class="notice" id="notice"><strong>Package created.</strong><span class="mono">~/Courses/workplace-safety-scorm2004.zip</span><span class="lnk">Show in Finder</span></div>
+            </section>
+            <section class="card page-section">
+              <div class="kicker accent">SCORM test</div>
+              <h2 class="display panel-title">Try it with a mock LMS</h2>
+              <p class="lead">Opens the course as the LMS will see it, with the real unlock rules, and shows every SCORM call live: status, score, interactions, saved state.</p>
+              <span class="btn btn-primary" id="btn-test">Start the SCORM test</span>
+            </section>
+          </div>
+        </div>
+
+        <!-- SCORM test overlay -->
+        <div id="lms">
+          <div class="ov-bar">
+            <span class="kicker accent">SCORM test // Mock LMS</span>
+            <span class="segmented"><span class="on">SCORM 2004</span><span>SCORM 1.2</span></span>
+            <span class="spacer"></span>
+            <span class="btn">Exit and resume</span><span class="btn">Start over</span><span class="btn" id="lmsclose">Close (Esc)</span>
+          </div>
+          <div class="lms-body">
+            <div class="player">
+              <div class="pl-side"><div class="k">Lessons</div><div class="pl-l">01 · Introduction and regulations</div><div class="pl-l on">02 · PPE and specific risks</div></div>
+              <div class="pl-main">
+                <div class="kicker">Lesson 02</div>
+                <h1>PPE and specific risks</h1>
+                <p class="pl-q">Which requirement must PPE meet to be used?</p>
+                <div class="pl-a" id="pla"><span class="tog"></span>CE marking</div>
+                <div class="pl-a"><span class="tog"></span>High-visibility colour</div>
+                <div class="pl-a"><span class="tog"></span>Bought less than a year ago</div>
+                <div class="pl-fb" id="plfb">✓ Correct</div>
+              </div>
+            </div>
+            <aside class="card lms-panel" id="lmspanel">
+              <div class="lms-summary">
+                <div><span class="kicker">Completion</span><strong id="sv-comp">—</strong></div>
+                <div><span class="kicker">Success</span><strong id="sv-succ">—</strong></div>
+                <div><span class="kicker">Score</span><strong id="sv-score">—</strong></div>
+                <div><span class="kicker">Location</span><strong id="sv-loc">—</strong></div>
+                <div><span class="kicker">Interactions</span><strong id="sv-int">0</strong></div>
+                <div><span class="kicker">Session</span><strong>1</strong></div>
+              </div>
+              <div class="lms-head"><span class="kicker">SCORM calls</span><label class="check-label"><span class="check"></span>Hide reads</label></div>
+              <ol class="lms-calls" id="calls">
+                <!-- newest first, as in the app; revealed from the bottom up -->
+                <li><span class="m">Commit</span><span class="r">→ true</span></li>
+                <li><span class="m">SetValue</span><span class="a">cmi.completion_status = completed</span><span class="r">→ true</span></li>
+                <li><span class="m">SetValue</span><span class="a">cmi.success_status = passed</span><span class="r">→ true</span></li>
+                <li><span class="m">SetValue</span><span class="a">cmi.score.raw = 100</span><span class="r">→ true</span></li>
+                <li><span class="m">SetValue</span><span class="a">cmi.interactions.0.result = correct</span><span class="r">→ true</span></li>
+                <li><span class="m">SetValue</span><span class="a">cmi.interactions.0.id = b-dpi-quiz</span><span class="r">→ true</span></li>
+                <li><span class="m">SetValue</span><span class="a">cmi.location = dpi</span><span class="r">→ true</span></li>
+                <li><span class="m">Initialize</span><span class="r">→ true</span></li>
+                <li class="mk"><span class="m">— new session</span></li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tk-hud">
+    <div class="tk-caption lg" id="c1"><span class="txt">Need a SCORM course?</span></div>
+    <div class="tk-caption lg" id="c2"><span class="txt">Skip the subscription</span></div>
+    <div class="tk-caption sm cap" id="c3"><span class="txt">Build it block by block</span></div>
+    <div class="tk-caption sm cap" id="c4"><span class="txt">Every language in one package</span></div>
+    <div class="tk-caption sm cap" id="c5"><span class="txt">Test it before your LMS does</span></div>
+    <div class="tk-caption sm cap" id="c6"><span class="txt">SCORM 1.2, 2004 or HTML</span></div>
+    <div id="end">
+      <img id="endlogo" src="../build-resources/icon.png" alt="">
+      <div class="name" id="endname">Open SCORM Studio</div>
+      <div class="tagline" id="endtag"><span class="txt">Free, open source SCORM editor</span></div>
+      <div class="sm" id="endsm">For macOS · GPLv3 · github.com/canardu1/open-scorm-studio</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const reel = Trailerkit.create({
+  duration: 30,
+  score: { bpm: 96, key: 'D', sections: [{ at: 0, mood: 'tense' }, { at: 4.5, mood: 'lift' }, { at: 25.5, mood: 'resolve' }] },
+});
+const { tl, sfx, camera, cursor, caption, title, type, text, blink, pop, appear, vanish, press, wipe, rect } = reel;
+reel.backdrop();
+
+const show = (sel, at, display = 'block') => tl.set(sel, { display }, at);
+const hide = (sel, at) => tl.set(sel, { display: 'none' }, at);
+const tabOn = (sel, at) => tl.set(sel, { backgroundColor: '#f3efe6', color: '#121318', borderColor: 'transparent' }, at);
+const tabOff = (sel, at) => tl.set(sel, { backgroundColor: 'transparent', color: '#f3efe6', borderColor: 'rgba(255,255,255,.16)' }, at);
+
+// rect() of an element on a hidden screen: show it for the measurement only
+const measure = (screen, sel) => {
+  const scr = document.querySelector(screen), cur = document.querySelector('#s-content');
+  const prev = scr.style.display; cur.style.display = 'none'; scr.style.display = 'block';
+  const r = rect(sel); scr.style.display = prev; cur.style.display = ''; return r;
+};
+
+reel.start(() => {
+  /* 0–4.5 hook */
+  caption('#c1', 0.4, 2.3, { enter: 'up', exit: 'up' });
+  caption('#c2', 2.5, 4.4, { enter: 'words', exit: 'down' });
+  sfx('swell', 0, { dur: 4 });
+
+  /* 4.5–10.5 build it block by block */
+  appear('#app', 4.3, { y: 110, scale: 0.95, dur: 0.8, sound: 'whoosh' });
+  const p = rect('#pline');
+  camera.move(5.3, 1.1, { x: p.x + 420, y: p.y + 40 }, { zoom: 1.4 });
+  cursor.place(0, { x: 1600, y: 980 });
+  cursor.show(5.4);
+  cursor.move(5.5, 0.8, '#pline', { dx: -380 });
+  cursor.click(6.4, '#pline', { dx: -380 });
+  tl.set('#caret', { opacity: 1 }, 6.45);
+  type('#slash', '/', 6.8, { dur: 0.15 });
+  tl.set('#gapbtn', { backgroundColor: '#ffb320', color: '#17130a', borderColor: 'transparent', rotate: 45 }, 7.05);
+  tl.set('#gapline', { opacity: 1 }, 7.05);
+  pop('#picker', 7.1);
+  const pk = rect('#picker');
+  camera.move(7.1, 1.0, { x: pk.cx, y: pk.cy + 190 }, { zoom: 1.3 });
+  caption('#c3', 6.2, 10.0, { enter: 'left', exit: 'left' });
+  cursor.move(7.8, 0.7, '#tile-quiz');
+  tl.set('#tile-quiz', { borderColor: '#59d4c8' }, 8.2);
+  tl.set('#tile-quiz-name', { color: '#59d4c8' }, 8.2);
+  cursor.click(8.7, '#tile-quiz');
+  press('#tile-quiz', 8.7, { sound: false });
+  tl.set('#picker', { visibility: 'hidden' }, 8.9);
+  text('#slash', 8.9, '');
+  tl.set('#caret', { opacity: 0 }, 8.9);
+  tl.set('#gapbtn', { backgroundColor: '#1c212b', color: '#f3efe6', borderColor: 'rgba(255,255,255,.16)', rotate: 0 }, 8.9);
+  tl.set('#gapline', { opacity: 0 }, 8.9);
+  appear('#b2', 8.92, { y: 30, dur: 0.5 });
+  sfx('pop', 8.95);
+  tl.set('#b1', { borderColor: 'rgba(255,255,255,.08)', boxShadow: 'none' }, 8.92);
+  tl.set('#b2', { borderColor: '#59d4c8', boxShadow: '0 0 0 1px #59d4c8, 0 0 0 6px rgba(89,212,200,.08)' }, 8.92);
+  text('#l2count', 9.0, '2 blocks');
+  text('#props', 9.0, 'Quiz');
+  text('#propslabel', 9.0, 'Which requirement…');
+  tl.to('#pvq', { opacity: 1, duration: 0.3 }, 9.1);
+  cursor.move(9.0, 0.6, '#b2', { dx: 200, dy: 140, ease: 'sine.inOut' });
+
+  /* 10.5–15.5 translations */
+  camera.move(9.9, 1.0, { x: 1100, y: 420 }, { zoom: 1.12 });
+  cursor.move(10.0, 0.7, '#t-tr');
+  cursor.click(10.8, '#t-tr');
+  tabOff('#t-content', 10.95); tabOn('#t-tr', 10.95);
+  hide('#s-content', 10.95); show('#s-tr', 10.95);
+  sfx('whoosh', 10.95, { dur: 0.4 });
+  const tq = measure('#s-tr', '#tq-box');
+  camera.move(11.05, 1.0, { x: tq.x + 120, y: tq.cy - 40 }, { zoom: 1.3 });
+  caption('#c4', 11.3, 15.0, { enter: 'up', exit: 'down' });
+  cursor.move(11.2, 0.6, '#tq-box', { dx: -200 });
+  cursor.click(11.9, '#tq-box', { dx: -200 });
+  tl.set('#tq-box', { borderColor: '#59d4c8' }, 11.95);
+  const tqEnd = type('#tq', 'Which requirement must PPE meet to be used?', 12.05, { dur: 1.3 });
+  tl.set('#tq-box', { borderColor: 'rgba(255,255,255,.16)' }, tqEnd + 0.1);
+  text('#chip', tqEnd + 0.1, '1 text to translate');
+  cursor.move(tqEnd + 0.05, 0.4, '#ta-box', { dx: -200 });
+  cursor.click(tqEnd + 0.5, '#ta-box', { dx: -200 });
+  tl.set('#ta-box', { borderColor: '#59d4c8' }, tqEnd + 0.55);
+  const taEnd = type('#ta', 'CE marking', tqEnd + 0.6, { dur: 0.5 });
+  tl.set('#ta-box', { borderColor: 'rgba(255,255,255,.16)' }, taEnd + 0.1);
+  const ch = measure('#s-tr', '#chip');
+  camera.move(taEnd + 0.05, 0.8, { x: ch.x + 420, y: ch.cy + 160 }, { zoom: 1.3 });
+  text('#chip', taEnd + 0.45, 'All translated');
+  tl.set('#chip', { color: '#59d4c8', borderColor: 'rgba(255,255,255,.16)' }, taEnd + 0.45);
+  pop('#chip', taEnd + 0.45, { soft: true });
+  sfx('rise', taEnd + 0.5);
+
+  /* 15.5–22 SCORM test */
+  camera.move(15.0, 0.9, { x: 1100, y: 420 }, { zoom: 1.12 });
+  cursor.move(15.1, 0.6, '#t-export');
+  cursor.click(15.8, '#t-export');
+  tabOff('#t-tr', 15.95); tabOn('#t-export', 15.95);
+  hide('#s-tr', 15.95); show('#s-export', 15.95);
+  sfx('whoosh', 15.95, { dur: 0.4 });
+  const bt = measure('#s-export', '#btn-test');
+  camera.move(16.0, 0.8, { x: bt.cx + 200, y: bt.cy - 120 }, { zoom: 1.3 });
+  cursor.move(16.1, 0.6, '#btn-test');
+  cursor.click(16.85, '#btn-test');
+  press('#btn-test', 16.85, { sound: false });
+  appear('#lms', 17.05, { y: 0, scale: 0.98, dur: 0.45, sound: 'whoosh' });
+  camera.move(17.1, 1.0, { x: 1000, y: 560 }, { zoom: 1.0 });
+  cursor.hide(17.2);
+  caption('#c5', 17.6, 21.7, { enter: 'left', exit: 'left' });
+
+  // the learner answers in the player, the calls stream into the panel
+  const calls = [...document.querySelectorAll('#calls li')].reverse(); // oldest first
+  const t0 = 17.7, step = 0.42;
+  calls.forEach((li, i) => { tl.set(li, { display: 'grid' }, t0 + i * step); sfx('click', t0 + i * step, { soft: true }); });
+  const at = (n) => t0 + n * step; // n-th call (0 = new session)
+  text('#sv-loc', at(2), 'dpi');
+  tl.set('#pla', { borderColor: '#4fc46b', backgroundColor: 'rgba(79,196,107,.12)' }, at(3) - 0.15);
+  tl.set('#pla .tog', { borderColor: '#4fc46b', backgroundColor: '#4fc46b' }, at(3) - 0.15);
+  tl.set('#plfb', { visibility: 'visible' }, at(3));
+  text('#sv-int', at(3), '1');
+  text('#sv-score', at(5), '100');
+  text('#sv-succ', at(6), 'passed');
+  text('#sv-comp', at(7), 'completed');
+  sfx('rise', at(7) + 0.05);
+  const lp = rect('#lmspanel');
+  camera.move(18.4, 1.4, { x: lp.cx - 150, y: lp.cy - 40 }, { zoom: 1.35, ease: 'sine.inOut' });
+
+  /* 22–25.5 export */
+  camera.move(21.6, 0.9, { x: 1000, y: 470 }, { zoom: 1.05 });
+  cursor.show(21.6);
+  cursor.place(21.55, { x: 1300, y: 600 });
+  cursor.move(21.65, 0.5, '#lmsclose');
+  cursor.click(22.2, '#lmsclose');
+  vanish('#lms', 22.35, { y: 0, dur: 0.3 });
+  cursor.move(22.6, 0.6, '#btn-2004');
+  cursor.click(23.3, '#btn-2004');
+  press('#btn-2004', 23.3, { sound: false });
+  pop('#notice', 23.6);
+  sfx('rise', 23.65);
+  const eg = measure('#s-export', '#exportgrid');
+  camera.move(22.6, 1.2, { x: eg.cx, y: eg.cy + 40 }, { zoom: 1.25 });
+  caption('#c6', 22.7, 25.3, { enter: 'up', exit: 'up' });
+  cursor.move(23.8, 0.8, { x: eg.cx + 300, y: eg.y + eg.h + 160 }, { ease: 'sine.inOut' });
+  cursor.hide(24.6);
+
+  /* 25.5–30 end card */
+  wipe(25.2);
+  tl.set('#end', { visibility: 'visible' }, 25.8);
+  tl.fromTo('#endlogo', { opacity: 0, scale: 0.6, rotate: -8 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(1.8)', immediateRender: false }, 25.9);
+  title('#endname', 26.1, { enter: 'up', dur: 0.9 });
+  title('#endtag', 26.9, { enter: 'words' });
+  appear('#endsm', 27.7, { y: 16 });
+  tl.fromTo('#end', { scale: 1 }, { scale: 1.035, duration: 4.2, ease: 'sine.inOut', immediateRender: false }, 25.8);
+  sfx('chime', 26.0);
+});
+</script>
+</body>
+</html>
