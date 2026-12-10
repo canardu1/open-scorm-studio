@@ -6,6 +6,10 @@ An open source (GPLv3) desktop app for building block-based SCORM courses, nativ
 A free alternative to tools like Articulate Rise: no subscription, no account, no mandatory cloud.
 The editor is available in English and Italian.
 
+[![Open SCORM Studio in 30 seconds](docs/media/open-scorm-studio-promo.gif)](docs/media/open-scorm-studio-promo.mp4)
+
+**[▶ Watch the 30-second video, with sound](docs/media/open-scorm-studio-promo.mp4)**
+
 > Status: **1.0**. User guide: [docs/guide.md](docs/guide.md).
 
 ## Download

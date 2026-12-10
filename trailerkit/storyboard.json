@@ -1,0 +1,48 @@
+{
+  "product": {
+    "name": "Open SCORM Studio",
+    "promise": "Block-based SCORM courses, free and on your Mac",
+    "audience": "Course authors and trainers who need SCORM packages without a subscription tool",
+    "surface": "desktop",
+    "evidence": [
+      "README.md: 'A free alternative to tools like Articulate Rise: no subscription, no account, no mandatory cloud.'",
+      "README.md features: block editor with '/' to add a block, eleven blocks, Translations tab, built-in SCORM test with a fake LMS, export to SCORM 1.2 / 2004 / HTML",
+      "src/editor/components/TopBar.jsx, LessonsColumn.jsx, BlockPicker.jsx, TranslationsTab.jsx, ExportTab.jsx, LmsTest.jsx",
+      "examples/sicurezza-base.scormstudio: sample course 'Workplace safety — General training' (it/en), SCORM 2004, pass threshold 70"
+    ]
+  },
+  "brand": {
+    "ink": "#0d0f14",
+    "paper": "#f3efe6",
+    "accent": "#ffb320",
+    "accent2": "#59d4c8",
+    "display": "Archivo Black",
+    "ui": "Inter Variable",
+    "logo": "build-resources/icon.png"
+  },
+  "format": { "width": 1920, "height": 1080, "duration": 30 },
+  "music": { "mode": "generate", "bpm": 96, "key": "D" },
+  "beats": [
+    { "at": 0, "end": 4.5, "role": "hook", "mood": "tense",
+      "caption": ["Need a SCORM course?", "Skip the subscription."],
+      "shows": "dark empty stage, captions only" },
+    { "at": 4.5, "end": 10.5, "role": "moment", "mood": "lift",
+      "caption": "Build it block by block",
+      "shows": "macOS window with the editor (Content tab): lessons column, lesson 'PPE and specific risks', a Text block; cursor types '/', the Add block grid pops, click Quiz, a quiz card slides in with four answers and one marked correct",
+      "camera": "start at 1.0 on the window, zoom 1.4 on the text block and picker" },
+    { "at": 10.5, "end": 15.5, "role": "moment", "mood": "lift",
+      "caption": "Every language in one package",
+      "shows": "click the Translations tab: Italian and English side by side, chip '2 texts to translate', the two missing English texts type in, chip turns to 'All translated'",
+      "camera": "drift across the two columns, zoom 1.3" },
+    { "at": 15.5, "end": 22, "role": "moment", "mood": "lift",
+      "caption": "Test it before your LMS does",
+      "shows": "Export tab, click 'Start the SCORM test': fake LMS overlay, course on the left, SCORM calls stream in on the right (Initialize, cmi.location, cmi.score.scaled 0.8, cmi.success_status passed, cmi.completion_status completed, Commit)",
+      "camera": "zoom 1.5 on the call list as it fills" },
+    { "at": 22, "end": 25.5, "role": "proof", "mood": "lift",
+      "caption": "SCORM 1.2, 2004 or HTML",
+      "shows": "back on Export: three format tiles, click 'Export SCORM 2004', green notice 'Package created.' with a .zip path",
+      "camera": "pull back to 1.0, drift to the notice" },
+    { "at": 25.5, "end": 30, "role": "end", "mood": "resolve",
+      "shows": "wipe to end card: app icon, 'Open SCORM Studio', tagline 'Free, open source SCORM editor', small line 'For macOS · GPLv3 · github.com/canardu1/open-scorm-studio'" }
+  ]
+}
